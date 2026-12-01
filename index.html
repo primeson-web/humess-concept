@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUMESS · Hero прототип</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Токени — з дизайн-системи HUMESS V5 */
+:root{
+  --ink:#003F70; --ink-2:#53687D; --ink-3:#8798A8;
+  --accent-dark:#16714B; --accent:#1E8F5E; --edge:#E4E8EC;
+  --brand-gradient:linear-gradient(96deg,#16714B 0%,#2AA872 52%,#85C776 100%);
+  --ease:cubic-bezier(.16,1,.3,1);
+  /* поточні кольори hero — оновлюються з JS під час переходу */
+  --a:#3A70A9; --b:#13A1C8; --c:#19945F; --d:#7FB13B; --e:#E29915;
+  --pack:linear-gradient(135deg,var(--a) 0%,var(--b) 30%,var(--c) 55%,var(--d) 76%,var(--e) 100%);
+  /* кольори коробок (V5: Complex #3A70A9 #13A1C8 #19945F #E29915; Disease #E5AB10 #DE7B1C) */
+  --g-complex:linear-gradient(135deg,#3A70A9 0%,#13A1C8 30%,#19945F 55%,#7FB13B 76%,#E29915 100%);
+  --g-wellness:linear-gradient(135deg,#85C776 0%,#4DB36B 30%,#2AA872 55%,#1E8F5E 76%,#16714B 100%);
+  --g-disease:linear-gradient(135deg,#F2C94C 0%,#E5AB10 30%,#E39A16 55%,#DE7B1C 76%,#D46A12 100%);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:400 15px/1.6 Montserrat,system-ui,Arial,sans-serif;color:var(--ink-2);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+.frame{max-width:1400px;margin:0 auto;padding:0 28px}
+
+.concept{background:#003F70;color:#fff;text-align:center;font:700 12px/1.3 Montserrat,Arial,sans-serif;letter-spacing:.04em;padding:8px 16px}
+
+/* ---------- Шапка (окремо від hero, відступ 8 px) ---------- */
+.top{display:flex;align-items:center;gap:28px;height:76px;padding:0 8px}
+.top .logo{height:30px;width:auto;display:block}
+.top nav{display:flex;gap:26px;font-size:14px;font-weight:600;color:var(--ink);margin-left:18px}
+.top nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.top .tel{margin-left:auto;text-align:right;font-weight:700;font-size:14px;color:var(--ink)}
+.top .tel small{display:block;font-weight:500;font-size:11px;color:var(--ink-3)}
+.top .burger{display:none;margin-left:auto;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--edge);background:#fff;color:var(--ink);font-size:18px}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;margin-top:8px;border-radius:26px;overflow:hidden;min-height:720px;isolation:isolate;display:flex;flex-direction:column;
+  background:#f3f6fa;clip-path:circle(150% at 70% 50%)}
+.hero.pre{clip-path:circle(0% at 70% 50%)}
+.hero.reveal{transition:clip-path 1.1s cubic-bezier(.7,0,.2,1)}
+#bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+.hero-in{flex:1;display:grid;grid-template-columns:minmax(0,700px) 1fr;align-items:center;gap:20px;padding:68px 40px 68px 78px}
+.copy{max-width:620px}
+
+.tabs{display:inline-flex;gap:4px;padding:5px;border-radius:40px;background:rgba(255,255,255,.75);border:1px solid var(--edge);margin-bottom:30px;box-shadow:0 6px 18px rgba(0,63,112,.06)}
+.tab{position:relative;overflow:hidden;display:flex;align-items:center;gap:8px;border:0;background:transparent;color:var(--ink);font:700 14px Montserrat,Arial;padding:10px 18px;border-radius:30px;cursor:pointer;transition:background .25s,color .25s}
+.tab .dot{width:12px;height:12px;border-radius:50%}
+.tab[data-k=complex] .dot{background:var(--g-complex)}
+.tab[data-k=wellness] .dot{background:var(--g-wellness)}
+.tab[data-k=disease] .dot{background:var(--g-disease)}
+.tab[aria-selected=true]{background:var(--ink);color:#fff}
+.tab .bar{position:absolute;left:14px;right:14px;bottom:4px;height:2px;border-radius:2px;background:rgba(255,255,255,.6);transform-origin:left;transform:scaleX(0)}
+.tab:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+
+.swap{transition:opacity .28s ease,transform .28s ease}
+.swap.out{opacity:0;transform:translateY(10px)}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.eyebrow i{font-style:normal;color:var(--ink-3);font-weight:700}
+.hero h1{font-size:clamp(38px,4.6vw,58px);font-weight:800;line-height:1.06;letter-spacing:-.035em;color:var(--ink);margin:18px 0 24px;text-wrap:balance}
+.hero h1 em{font-style:normal;background:var(--hl);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:17px;line-height:27.2px;max-width:600px;color:var(--ink-2)}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 27px;border-radius:100px;font:800 15px/1.25 Montserrat,Arial;cursor:pointer;border:1.5px solid transparent;transition:transform .25s var(--ease),box-shadow .25s}
+.btn.primary{background:var(--brand-gradient);color:#fff;box-shadow:0 10px 24px rgba(22,113,75,.25)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(22,113,75,.32)}
+.btn.ghost{border-color:var(--ink);color:var(--ink);background:#fff}
+.btn.ghost:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+
+.finder{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font-size:14px;color:var(--ink-2)}
+.finder b{color:var(--ink);font-weight:800}
+.finder:hover b{text-decoration:underline;text-underline-offset:4px}
+.finder .spark{width:12px;height:12px;border-radius:50%;background:var(--g-complex);box-shadow:0 0 0 4px rgba(19,161,200,.15)}
+
+/* ---------- 3D коробка ---------- */
+.stage{position:relative;height:520px;display:grid;place-items:center;perspective:1300px}
+.box{--bw:290px;--bh:330px;--bd:82px;position:relative;width:var(--bw);height:var(--bh);transform-style:preserve-3d;will-change:transform}
+.face{position:absolute;backface-visibility:hidden;overflow:hidden}
+.front{inset:0;transform:translateZ(calc(var(--bd)/2));background:var(--pack);border-radius:5px}
+.right{width:var(--bd);height:var(--bh);left:calc((var(--bw) - var(--bd))/2);transform:rotateY(90deg) translateZ(calc(var(--bw)/2));background:linear-gradient(180deg,var(--c),var(--e))}
+.right::after{content:"";position:absolute;inset:0;background:rgba(0,20,40,.28)}
+.topf{width:var(--bw);height:var(--bd);top:calc((var(--bh) - var(--bd))/2);transform:rotateX(90deg) translateZ(calc(var(--bh)/2));background:linear-gradient(90deg,var(--a),var(--b))}
+.topf::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.25)}
+.front .gloss{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,0) 40%);pointer-events:none}
+.front .tag{position:absolute;right:16px;top:16px;background:#fff;color:var(--ink);font-size:8px;font-weight:800;letter-spacing:.12em;padding:4px 8px;border-radius:10px}
+.front .blogo{position:absolute;left:50%;top:68px;transform:translateX(-50%);width:128px}
+.front .slogan{position:absolute;left:0;right:0;top:108px;text-align:center;font-size:8.5px;font-weight:700;letter-spacing:.08em;color:#fff}
+.front svg{position:absolute;left:0;bottom:0;width:100%;height:56%}
+.shadow{position:absolute;bottom:40px;left:50%;width:330px;height:50px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,25,50,.42),transparent);filter:blur(6px)}
+
+/* ---------- Стрічка довіри: біла, 4 рівні комірки з розділювачами ---------- */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--edge)}
+.trust div{padding:18px 26px;font-size:13px;line-height:18.85px;color:var(--ink);font-weight:700}
+.trust div+div{border-left:1px solid var(--edge)}
+.trust small{display:block;font-weight:500;color:var(--ink-3);font-size:12px}
+
+/* ---------- Інтро ---------- */
+.intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#fff;transition:opacity .5s ease .5s}
+.intro.done{opacity:0;pointer-events:none}
+.intro svg{width:120px;height:120px;overflow:visible}
+.intro .hex{fill:none;stroke:url(#hexg);stroke-width:16;stroke-linejoin:round;stroke-dasharray:640;stroke-dashoffset:640;animation:draw 1s cubic-bezier(.6,0,.2,1) forwards}
+.intro.grow svg{transition:transform 1s cubic-bezier(.7,0,.2,1),opacity .6s ease .35s;transform:scale(14) rotate(30deg);opacity:0}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* ---------- Секції нижче ---------- */
+.sec{padding:88px 0 0}
+.sec h2{font-size:clamp(30px,3.4vw,46px);font-weight:800;letter-spacing:-.035em;line-height:1.08;color:var(--ink)}
+.sec .sub{font-size:17px;margin:12px 0 32px}
+.goals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.goal{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:#fff;border:1px solid var(--edge);transition:transform .25s var(--ease),box-shadow .25s}
+.goal:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(0,63,112,.12)}
+.goal .art{position:relative;height:150px;background:var(--g)}
+.goal .art svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:80%;transition:transform .6s var(--ease)}
+.goal:hover .art svg{transform:translateX(-12px)}
+.goal .art em{position:absolute;left:16px;top:16px;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.1em;background:#fff;color:var(--ink);padding:5px 10px;border-radius:12px}
+.goal .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:18px;flex:1}
+.goal h3{font-size:20px;font-weight:800;line-height:1.22;letter-spacing:-.02em;color:var(--ink)}
+.goal .go{margin-top:auto;display:flex;justify-content:space-between;font-size:14px;font-weight:800;color:var(--ink)}
+.p-complex{--g:var(--g-complex)}
+.p-wellness{--g:var(--g-wellness)}
+.p-disease{--g:var(--g-disease)}
+
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pack{border-radius:28px;overflow:hidden;background:#fff;border:1px solid var(--edge);display:flex;flex-direction:column}
+.pack .media{height:240px;background:var(--shelf);display:grid;place-items:center}
+.p-complex .media{--shelf:linear-gradient(115deg,#EDF7FB 0%,#EDF9F3 53%,#FFF2E5 100%)}
+.p-wellness .media{--shelf:linear-gradient(180deg,#E9F8F0 0%,#F3FBF7 100%)}
+.p-disease .media{--shelf:linear-gradient(180deg,#FFF1E7 0%,#FFF8F3 100%)}
+.mini{width:140px;height:158px;border-radius:5px;background:var(--g);box-shadow:14px 14px 0 -4px rgba(0,30,60,.1),0 16px 30px rgba(0,30,60,.2);transform:rotate(-6deg);position:relative;overflow:hidden;transition:transform .4s var(--ease)}
+.pack:hover .mini{transform:rotate(-2deg) translateY(-6px)}
+.mini svg{position:absolute;left:0;bottom:0;width:100%;height:56%}
+.mini img{position:absolute;left:50%;top:32px;width:70px;transform:translateX(-50%)}
+.pack .info{padding:24px 28px 28px;display:flex;flex-direction:column;flex:1}
+.pack h3{font-size:25px;line-height:1;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.pack .n{align-self:flex-start;margin:12px 0;font-size:9.5px;font-weight:800;letter-spacing:.08em;color:var(--ink);background:#fff;border:1px solid var(--edge);border-radius:14px;padding:6px 10px}
+.pack p{font-size:14px;line-height:21px}
+.pack .btn{margin-top:auto;align-self:flex-start;font-size:14px}
+.pack .info>p{margin-bottom:22px}
+.note{padding:60px 0 70px;color:var(--ink-3);font-size:13px}
+
+/* ---------- Панель для презентації ---------- */
+.demo{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;gap:6px;align-items:center;padding:6px;background:rgba(255,255,255,.94);border:1px solid var(--edge);border-radius:30px;box-shadow:0 8px 24px rgba(0,30,60,.15);font:700 12px Montserrat,Arial;color:var(--ink)}
+.demo b{padding:0 8px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.demo button{font:inherit;color:inherit;border:1px solid var(--edge);background:#fff;border-radius:20px;padding:7px 12px;cursor:pointer}
+.demo button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* ---------- Адаптація ---------- */
+@media (max-width:1120px){
+  .top nav,.top .tel{display:none}
+  .top .burger{display:block}
+  .hero h1{font-size:clamp(31px,4.6vw,48px)}
+  .hero-in{padding:48px 40px}
+  .goals{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .frame{padding:0 16px}
+  .hero{min-height:0}
+  .hero-in{grid-template-columns:1fr;gap:0}
+  .stage{height:330px}
+  .box{--bw:186px;--bh:212px;--bd:52px}
+  .front .blogo{top:44px;width:82px}
+  .front .slogan{top:70px;font-size:6px}
+  .shadow{width:210px;bottom:18px}
+  .trust{grid-template-columns:1fr 1fr}
+  .trust div:nth-child(3){border-left:0}
+  .trust div:nth-child(n+3){border-top:1px solid var(--edge)}
+  .packs{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .top{height:64px}
+  .top .logo{height:24px}
+  .hero-in{padding:32px 22px 0}
+  .hero h1{font-size:31px;margin:14px 0 20px}
+  .lead{font-size:16px;line-height:25.6px}
+  .tabs{margin-bottom:22px;max-width:100%}
+  .tab{padding:9px 11px;font-size:13px;gap:6px}
+  .actions{flex-direction:column;gap:12px;margin-top:24px}
+  .actions .btn{padding:0 20px}
+  .trust{grid-template-columns:1fr}
+  .trust div+div{border-left:0;border-top:1px solid var(--edge)}
+  .sec{padding-top:60px}
+  .goals{grid-template-columns:1fr;gap:14px}
+  .goal .art{height:110px}
+  .demo b{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .swap,.goal,.goal .art svg,.btn,.mini{transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="intro" id="intro" aria-hidden="true">
+  <svg viewBox="-60 -60 120 120">
+    <defs>
+      <linearGradient id="hexg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#0aa0e6"/><stop offset=".35" stop-color="#22a98a"/>
+        <stop offset=".6" stop-color="#7cc25a"/><stop offset=".8" stop-color="#f7c21c"/><stop offset="1" stop-color="#f6921e"/>
+      </linearGradient>
+    </defs>
+    <path class="hex" d="M0,-50 L43.3,-25 L43.3,25 L0,50 L-43.3,25 L-43.3,-25 Z"/>
+  </svg>
+</div>
+
+<div class="concept" role="note">Концепт-прототип · не офіційний сайт HUMESS</div>
+
+<div class="frame">
+  <header class="top">
+    <a href="#"><img class="logo" src="assets/humess-logo-brand-web.png" alt="HUMESS"></a>
+    <nav aria-label="Основна навігація">
+      <a href="#">Продукти</a><a href="#">Ціни</a><a href="#">Про нас</a><a href="#">Лабораторії</a><a href="#">Контакти</a>
+    </nav>
+    <div class="tel">+380 (67) 497 04 17<small>Пн–Пт з 10:00 до 18:30</small></div>
+    <button class="burger" aria-label="Меню">☰</button>
+  </header>
+
+  <section class="hero pre" id="hero" aria-label="Головний екран">
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <div class="hero-in">
+      <div class="copy">
+        <div class="tabs" role="tablist" aria-label="Пакети">
+          <button class="tab" role="tab" data-k="complex" aria-selected="true"><span class="dot"></span>Complex<i class="bar"></i></button>
+          <button class="tab" role="tab" data-k="wellness" aria-selected="false"><span class="dot"></span>Wellness<i class="bar"></i></button>
+          <button class="tab" role="tab" data-k="disease" aria-selected="false"><span class="dot"></span>Disease<i class="bar"></i></button>
+        </div>
+        <div class="swap" id="swap">
+          <p class="eyebrow" data-f="eyebrow"></p>
+          <h1 data-f="title"></h1>
+          <p class="lead" data-f="lead"></p>
+          <div class="actions">
+            <a class="btn primary" href="#packs" data-f="cta"></a>
+            <a class="btn ghost" href="#">Переглянути приклад звіту</a>
+          </div>
+        </div>
+        <a class="finder" href="dna-finder.html"><span class="spark"></span>Не знаєте, що обрати? <b>Підібрати тест за 30 секунд →</b></a>
+      </div>
+
+      <div class="stage" aria-hidden="true">
+        <div class="shadow"></div>
+        <div class="box" id="box">
+          <div class="face front">
+            <span class="tag" data-f="tag"></span>
+            <img class="blogo" src="assets/humess-logo-white-web.png" alt="">
+            <div class="slogan">ОДИН ТЕСТ – ЗМІНИ НА ВСЕ ЖИТТЯ</div>
+            <svg class="strands"></svg>
+            <div class="gloss"></div>
+          </div>
+          <div class="face right"></div>
+          <div class="face topf"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trust">
+      <div>Лабораторія-партнер<small>ISO 15189:2022</small></div>
+      <div>Ліцензія МОЗ<small>на медичну практику</small></div>
+      <div>Зразок слини<small>збираєте вдома</small></div>
+      <div>Звіт разом із лікарем<small>консультація за результатами</small></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>З чого почати саме вам?</h2>
+    <p class="sub">Колір картки — це колір пакета, який відповість на ваш запит.</p>
+    <div class="goals">
+      <a class="goal p-complex" href="#" data-go="complex"><div class="art"><em>COMPLEX</em><svg class="strands"></svg></div>
+        <div class="body"><h3>Що моя ДНК може розповісти про здоров’я?</h3><span class="go">Що покаже Complex <span>→</span></span></div></a>
+      <a class="goal p-wellness" href="#" data-go="wellness"><div class="art"><em>WELLNESS</em><svg class="strands"></svg></div>
+        <div class="body"><h3>Хочу розібратися з вітамінами</h3><span class="go">Що покаже Wellness <span>→</span></span></div></a>
+      <a class="goal p-wellness" href="#" data-go="wellness"><div class="art"><em>WELLNESS</em><svg class="strands"></svg></div>
+        <div class="body"><h3>Хочу підібрати навантаження під себе</h3><span class="go">Що покаже Wellness <span>→</span></span></div></a>
+      <a class="goal p-disease" href="#" data-go="disease"><div class="art"><em>DISEASE</em><svg class="strands"></svg></div>
+        <div class="body"><h3>У родині були хвороби. Що це означає для мене?</h3><span class="go">Що покаже Disease <span>→</span></span></div></a>
+    </div>
+  </section>
+
+  <section class="sec" id="packs">
+    <h2>Три пакети — три кольори</h2>
+    <p class="sub">Кожен продукт впізнається за кольором упаковки — на сайті так само.</p>
+    <div class="packs">
+      <div class="pack p-wellness"><div class="media"><div class="mini"><img src="assets/humess-logo-white-web.png" alt=""><svg class="strands"></svg></div></div>
+        <div class="info"><h3>Wellness</h3><span class="n">238 ПОКАЗНИКІВ</span><p>Харчування, вітаміни та фізична активність — для тих, хто хоче краще зрозуміти власні звички.</p>
+        <button class="btn primary" data-go="wellness">Обрати Wellness</button></div></div>
+      <div class="pack p-disease"><div class="media"><div class="mini"><img src="assets/humess-logo-white-web.png" alt=""><svg class="strands"></svg></div></div>
+        <div class="info"><h3>Disease</h3><span class="n">124–128 ПОКАЗНИКІВ</span><p>Спадкові схильності до захворювань — щоб обговорити сімейну історію з лікарем.</p>
+        <button class="btn primary" data-go="disease">Обрати Disease</button></div></div>
+      <div class="pack p-complex"><div class="media"><div class="mini"><img src="assets/humess-logo-white-web.png" alt=""><svg class="strands"></svg></div></div>
+        <div class="info"><h3>Complex</h3><span class="n">361–365 ПОКАЗНИКІВ</span><p>Поєднує Wellness і Disease — повна картина в одному пакеті.</p>
+        <button class="btn primary" data-go="complex">Обрати Complex</button></div></div>
+    </div>
+  </section>
+
+  <p class="note">Прототип для обговорення. Токени, типографіка й кнопки — за дизайн-системою HUMESS V5; кольори Complex і Disease — з V5, Wellness — з фірмового зеленого градієнта (окремого кольору коробки Wellness у V5 немає).</p>
+</div>
+
+<div class="demo" role="group" aria-label="Керування демо">
+  <b>Демо</b>
+  <button id="replay">↺ Інтро</button>
+  <button id="auto" aria-pressed="true">Автозміна</button>
+</div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // c — кольори коробки (ліворуч → праворуч; праворуч, біля коробки, найнасиченіше)
+  const STATES = {
+    complex: {
+      c: ['#3A70A9','#13A1C8','#19945F','#7FB13B','#E29915'],
+      hl: 'linear-gradient(96deg,#3A70A9,#13A1C8 45%,#19945F)',
+      tag: 'COMPLEX', eyebrow: 'HUMESS Complex <i>· 361–365 показників</i>',
+      title: 'Ваше здоров’я <em>в&nbsp;деталях</em>',
+      lead: 'Один зразок слини — і повна картина: харчування, вітаміни, фізична активність і спадкові схильності. Звіт ви обговорюєте з лікарем.',
+      cta: 'Обрати Complex'
+    },
+    wellness: {
+      c: ['#85C776','#4DB36B','#2AA872','#1E8F5E','#16714B'],
+      hl: 'linear-gradient(96deg,#16714B,#2AA872)',
+      tag: 'WELLNESS', eyebrow: 'HUMESS Wellness <i>· 238 показників</i>',
+      title: 'Харчування і&nbsp;рух <em>під&nbsp;вашу&nbsp;ДНК</em>',
+      lead: 'Дізнайтеся, які вітаміни, раціон і навантаження підходять саме вам — персональні поради на основі ваших генів.',
+      cta: 'Обрати Wellness'
+    },
+    disease: {
+      c: ['#F2C94C','#E5AB10','#E39A16','#DE7B1C','#D46A12'],
+      hl: 'linear-gradient(96deg,#C9650F,#DE7B1C 50%,#D9970C)',
+      tag: 'DISEASE', eyebrow: 'HUMESS Disease <i>· 124–128 показників</i>',
+      title: 'Знати наперед, <em>діяти вчасно</em>',
+      lead: 'Зрозумійте свої спадкові схильності заздалегідь і разом із лікарем HUMESS складіть план профілактики.',
+      cta: 'Обрати Disease'
+    }
+  };
+  const ORDER = ['complex','wellness','disease'];
+  const AUTO_MS = 7000, FADE_MS = 1100, SPIN_MS = 1000;
+
+  const hex = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16));
+  const rgb = c => `rgb(${c[0]|0},${c[1]|0},${c[2]|0})`;
+  const ease = t => t<.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2;
+
+  const root = document.documentElement;
+  const hero = document.getElementById('hero');
+  const swap = document.getElementById('swap');
+  const box = document.getElementById('box');
+  const tabs = [...document.querySelectorAll('.tab')];
+
+  let current = 'complex';
+  let cur = STATES.complex.c.map(hex), from = cur, to = cur, tStart = -1e9, spinStart = -1e9;
+  let auto = !reduce, autoT = 0;
+
+  function fill(k){
+    const s = STATES[k];
+    document.querySelectorAll('[data-f]').forEach(el => { el.innerHTML = s[el.dataset.f]; });
+    root.style.setProperty('--hl', s.hl);
+  }
+  function applyVars(){
+    ['--a','--b','--c','--d','--e'].forEach((v,i) => root.style.setProperty(v, rgb(cur[i])));
+  }
+
+  function setState(k, byUser){
+    if (byUser) setAuto(false);
+    autoT = 0;
+    if (k === current) return;
+    current = k;
+    from = cur.map(x => x.slice());
+    to = STATES[k].c.map(hex);
+    const now = performance.now();
+    tStart = now; spinStart = reduce ? -1e9 : now;
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.k === k));
+    swap.classList.add('out');
+    setTimeout(() => { fill(k); swap.classList.remove('out'); }, reduce ? 0 : 280);
+  }
+  tabs.forEach(t => t.addEventListener('click', () => setState(t.dataset.k, true)));
+  document.querySelectorAll('[data-go]').forEach(el => el.addEventListener('click', e => {
+    e.preventDefault();
+    setState(el.dataset.go, true);
+    hero.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'});
+  }));
+
+  const autoBtn = document.getElementById('auto');
+  function setAuto(on){ auto = on; autoBtn.setAttribute('aria-pressed', on); if(!on) tabs.forEach(t => t.querySelector('.bar').style.transform = 'scaleX(0)'); }
+  autoBtn.addEventListener('click', () => { setAuto(!auto); autoT = 0; });
+
+  /* ---------- нитки ДНК з упаковки: SVG у реальних пікселях блока ---------- */
+  function strandsSVG(svg, seed){
+    const r = svg.getBoundingClientRect();
+    const W = Math.max(60, Math.round(r.width)), H = Math.max(40, Math.round(r.height));
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const n = Math.max(10, Math.round(W / 13)); let out = '';
+    for (let i = 0; i < n; i++){
+      const x = 10 + i * (W - 20) / (n - 1);
+      const base = H - 4 - (i / n) * H * .18;
+      const len = H * (.22 + .5 * Math.abs(Math.sin(i * .42 + seed)));
+      const top = base - len;
+      const tilt = Math.sin(i * .3 + seed) * 6;
+      const big = i % 7 === 3;
+      out += `<line x1="${x}" y1="${base}" x2="${x+tilt}" y2="${top}" stroke="rgba(255,255,255,.75)" stroke-width="1.5"/>`;
+      out += `<circle cx="${x+tilt}" cy="${top}" r="${big ? 4.5 : 2.6}" fill="#fff" opacity="${big ? 1 : .85}"/>`;
+    }
+    svg.innerHTML = out;
+  }
+  const drawStrands = () => document.querySelectorAll('svg.strands').forEach((s,i) => strandsSVG(s, i * .9));
+  let rsT; addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(drawStrands, 150); });
+
+  /* ---------- Canvas фон: колір коробки + світла зона біля тексту + спіралі ---------- */
+  const cv = document.getElementById('bg');
+  const ctx = cv.getContext('2d');
+  let W = 0, H = 0, dpr = 1;
+  function resize(){
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = hero.clientWidth; H = hero.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+  }
+  new ResizeObserver(resize).observe(hero);
+
+  const mouse = {x: -9999, y: -9999, tx: -9999, ty: -9999, nx: 0, ny: 0, tnx: 0, tny: 0};
+  hero.addEventListener('pointermove', e => {
+    const r = hero.getBoundingClientRect();
+    mouse.tx = e.clientX - r.left; mouse.ty = e.clientY - r.top;
+    mouse.tnx = (mouse.tx / r.width) * 2 - 1; mouse.tny = (mouse.ty / r.height) * 2 - 1;
+    if (mouse.x < -999){ mouse.x = mouse.tx; mouse.y = mouse.ty; }
+  });
+  hero.addEventListener('pointerleave', () => { mouse.tx = mouse.ty = -9999; mouse.tnx = mouse.tny = 0; });
+
+  const ripples = [];
+  hero.addEventListener('pointerdown', e => {
+    if (e.target.closest('a,button')) return;
+    const r = hero.getBoundingClientRect();
+    ripples.push({x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now()});
+  });
+
+  const parts = Array.from({length: 30}, () => ({x: .45 + Math.random() * .55, y: Math.random(), r: .8 + Math.random() * 2.4, v: .00002 + Math.random() * .00005, a: .15 + Math.random() * .3}));
+
+  function displace(x, y, now){
+    let dx = 0, dy = 0;
+    if (mouse.x > -999){
+      const ex = x - mouse.x, ey = y - mouse.y, d = Math.hypot(ex, ey) || 1, R = 160;
+      if (d < R){ const f = Math.pow(1 - d / R, 2) * 50; dx += ex / d * f; dy += ey / d * f; }
+    }
+    for (const rp of ripples){
+      const age = now - rp.t; if (age > 1400) continue;
+      const ex = x - rp.x, ey = y - rp.y, d = Math.hypot(ex, ey) || 1, rr = age * .7;
+      const f = 26 * (1 - age / 1400) * Math.exp(-Math.pow((d - rr) / 45, 2));
+      dx += ex / d * f; dy += ey / d * f;
+    }
+    return [x + dx, y + dy];
+  }
+
+  function dot(x, y, r, a){ ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill(); }
+
+  function helix(o, now){
+    ctx.lineCap = 'round';
+    for (let i = 0; i < o.n; i++){
+      const u = i / (o.n - 1);
+      const x = o.x0 + (o.x1 - o.x0) * u, yc = o.y0 + (o.y1 - o.y0) * u;
+      const t = o.phase + i * .38, s = Math.sin(t), dpt = Math.cos(t);
+      const sway = reduce ? 0 : Math.sin(now * .0011 + i * .5) * 3;
+      const [ax, ay] = displace(x + sway, yc + o.A * s, now);
+      const [bx, by] = displace(x - sway * .5, yc - o.A * s, now);
+      const k = (dpt + 1) / 2;
+      // нитки зникають у світлій зоні біля тексту
+      const fade = Math.min(1, Math.max(0, (x / W - o.fadeFrom) / .18));
+      const al = o.alpha * fade;
+      if (al <= 0.01) continue;
+      ctx.globalAlpha = al * (.25 + .55 * k);
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = o.lw;
+      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+      ctx.fillStyle = '#fff';
+      const front = dpt > 0;
+      const [fx, fy] = front ? [ax, ay] : [bx, by];
+      const [kx, ky] = front ? [bx, by] : [ax, ay];
+      dot(fx, fy, (2 + 3.4 * Math.abs(dpt)) * o.s, al * (.55 + .45 * Math.abs(dpt)));
+      dot(kx, ky, 1.5 * o.s, al * .4);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  let visible = true;
+  new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(hero);
+
+  let last = performance.now();
+  function frame(now){
+    const dt = Math.min(64, now - last); last = now;
+
+    const k = ease(Math.min(1, (now - tStart) / (reduce ? 1 : FADE_MS)));
+    cur = from.map((c, i) => c.map((v, j) => v + (to[i][j] - v) * k));
+    applyVars();
+
+    if (auto && visible){
+      autoT += dt;
+      const bar = tabs.find(t => t.dataset.k === current).querySelector('.bar');
+      bar.style.transform = `scaleX(${Math.min(1, autoT / AUTO_MS)})`;
+      if (autoT >= AUTO_MS){
+        bar.style.transform = 'scaleX(0)';
+        setState(ORDER[(ORDER.indexOf(current) + 1) % 3], false);
+      }
+    }
+
+    const sm = Math.min(1, (1 - Math.pow(.001, dt / 1000)) * 6);
+    if (mouse.tx > -999){ mouse.x += (mouse.tx - mouse.x) * sm; mouse.y += (mouse.ty - mouse.y) * sm; }
+    else { mouse.x = mouse.y = -9999; }
+    mouse.nx += (mouse.tnx - mouse.nx) * sm * .5;
+    mouse.ny += (mouse.tny - mouse.ny) * sm * .5;
+
+    const sp = Math.min(1, (now - spinStart) / SPIN_MS);
+    const spin = sp < 1 ? 360 * ease(sp) : 0;
+    const fl = reduce ? 0 : Math.sin(now / 1400) * 8;
+    box.style.transform = `translateY(${fl}px) rotateX(${-9 - mouse.ny * 8}deg) rotateY(${-26 + mouse.nx * 14 + spin}deg)`;
+
+    while (ripples.length && now - ripples[0].t > 1400) ripples.shift();
+
+    if (visible && W){
+      const mob = W < 900;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // 1) повний колір коробки
+      const g = mob ? ctx.createLinearGradient(0, 0, W * .4, H) : ctx.createLinearGradient(0, H * .2, W, H * .8);
+      [0, .3, .55, .76, 1].forEach((p, i) => g.addColorStop(p, rgb(cur[i])));
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      // 2) «світліше біля тексту, насиченіше біля коробки»
+      const l = mob ? ctx.createLinearGradient(0, 0, 0, H) : ctx.createLinearGradient(0, 0, W, 0);
+      if (mob){ l.addColorStop(0, 'rgba(255,255,255,.95)'); l.addColorStop(.42, 'rgba(255,255,255,.86)'); l.addColorStop(.62, 'rgba(255,255,255,.15)'); l.addColorStop(.75, 'rgba(255,255,255,0)'); }
+      else { l.addColorStop(0, 'rgba(255,255,255,.95)'); l.addColorStop(.3, 'rgba(255,255,255,.86)'); l.addColorStop(.5, 'rgba(255,255,255,.35)'); l.addColorStop(.68, 'rgba(255,255,255,0)'); }
+      ctx.fillStyle = l; ctx.fillRect(0, 0, W, H);
+
+      if (mouse.x > -999){
+        const r = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, Math.max(W, H) * .3);
+        r.addColorStop(0, 'rgba(255,255,255,.18)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = r; ctx.fillRect(0, 0, W, H);
+      }
+
+      ctx.fillStyle = '#fff';
+      for (const p of parts){
+        if (!reduce){ p.y -= p.v * dt; if (p.y < -.02){ p.y = 1.02; p.x = .45 + Math.random() * .55; } }
+        dot(p.x * W + Math.sin(now * .0006 + p.r * 9) * 8, p.y * H, p.r, p.a * (mob ? (p.y > .6 ? 1 : 0) : 1));
+      }
+      ctx.globalAlpha = 1;
+
+      const ph = reduce ? 0 : now;
+      if (mob){
+        helix({x0: -W * .05, y0: H * .98, x1: W * 1.05, y1: H * .8, n: 26, A: H * .06, phase: ph * .00045, alpha: 1, lw: 1.5, s: .8, fadeFrom: -1}, now);
+      } else {
+        helix({x0: W * .4, y0: H * .9, x1: W * 1.05, y1: H * .5, n: 44, A: H * .13, phase: ph * .00045, alpha: 1, lw: 1.6, s: 1, fadeFrom: .42}, now);
+        helix({x0: W * .5, y0: H * .22, x1: W * 1.1, y1: H * .04, n: 28, A: H * .08, phase: -ph * .0003 + 2, alpha: .4, lw: 1.1, s: .8, fadeFrom: .5}, now);
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------- Інтро ---------- */
+  const intro = document.getElementById('intro');
+  function playIntro(){
+    if (reduce){ intro.classList.add('done'); hero.classList.remove('pre'); return; }
+    hero.classList.remove('reveal'); hero.classList.add('pre');
+    intro.classList.remove('done', 'grow');
+    const p = intro.querySelector('.hex'); p.style.animation = 'none'; p.offsetWidth; p.style.animation = '';
+    setTimeout(() => intro.classList.add('grow'), 950);
+    setTimeout(() => { hero.classList.add('reveal'); hero.classList.remove('pre'); intro.classList.add('done'); }, 1150);
+  }
+  document.getElementById('replay').addEventListener('click', () => { scrollTo(0, 0); playIntro(); });
+
+  fill('complex'); applyVars(); resize(); drawStrands();
+  if (reduce) setAuto(false);
+  requestAnimationFrame(frame);
+  playIntro();
+})();
+</script>
+</body>
+</html>
