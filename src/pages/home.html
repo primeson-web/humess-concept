@@ -1,0 +1,112 @@
+
+  <section class="hero" id="hero" aria-label="Головний екран">
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <div class="hero-in">
+      <div class="tabs" role="tablist" aria-label="Пакети">
+        <button class="tab" role="tab" data-k="complex" aria-selected="true"><span class="dot"></span>Complex</button>
+        <button class="tab" role="tab" data-k="wellness" aria-selected="false"><span class="dot"></span>Wellness</button>
+        <button class="tab" role="tab" data-k="disease" aria-selected="false"><span class="dot"></span>Disease</button>
+      </div>
+
+      <div class="copy swap">
+        <p class="eyebrow" data-f="eyebrow"></p>
+        <h1 data-f="title"></h1>
+        <p class="lead"><span class="short" data-f="short"></span><span class="full" data-f="lead"></span></p>
+      </div>
+
+      <div class="stage" id="stage">
+        <button class="nav-arrow prev" id="prev" aria-label="Попередній пакет"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <div class="shadow" aria-hidden="true"></div>
+        <div class="box" id="box" aria-hidden="true">
+          <div class="face front">
+            <span class="tag" data-f="tag"></span>
+            <img class="blogo" src="assets/humess-logo-white-web.png" alt="">
+            <div class="slogan">ОДИН ТЕСТ – ЗМІНИ НА ВСЕ ЖИТТЯ</div>
+            <svg class="strands"></svg>
+            <div class="gloss"></div>
+          </div>
+          <div class="face right"></div>
+          <div class="face topf"></div>
+        </div>
+        <button class="nav-arrow next" id="next" aria-label="Наступний пакет"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+
+      <div class="actions swap" id="heroActions" data-dock-after>
+        <a class="btn primary" id="heroCta" href="complex.html" data-f="cta"></a>
+        <a class="btn soft" href="#faq">Приклад звіту</a>
+        <a class="btn soft" href="dna-finder.html"><span class="spark"></span>Підібрати тест</a>
+      </div>
+    </div>
+
+    <div class="trust">
+      <div>{{icon:flask}}<span>Лабораторія-партнер<small>ISO 15189:2022</small></span></div>
+      <div>{{icon:shield}}<span>Ліцензія МОЗ<small>на медичну практику</small></span></div>
+      <div>{{icon:home}}<span>Зразок слини<small>збираєте вдома</small></span></div>
+      <div>{{icon:chat}}<span>Звіт разом із лікарем<small>консультація за результатами</small></span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="goals">
+    <h2>З чого почати саме вам?</h2>
+    <p class="sub">Оберіть своє питання — підкажемо, який пакет на нього відповість.</p>
+    <div class="rail">
+      <a class="goal p-complex" href="complex.html">
+        <div class="photo"><img src="assets/b/kit.jpg" alt="Набір HUMESS у руках" loading="lazy" width="360" height="480"><span class="chip">COMPLEX</span></div>
+        <div class="body"><h3>Що моя ДНК може розповісти про здоров’я?</h3><span class="go">Повна картина · Complex <span class="arr">{{icon:arrow}}</span></span></div></a>
+      <a class="goal p-wellness" href="wellness.html">
+        <div class="photo"><img src="assets/b/vitamins.jpg" alt="Вітаміни на долоні" loading="lazy" width="360" height="480"><span class="chip">WELLNESS</span></div>
+        <div class="body"><h3>Хочу розібратися з вітамінами</h3><span class="go">Що покаже Wellness <span class="arr">{{icon:arrow}}</span></span></div></a>
+      <a class="goal p-wellness" href="wellness.html">
+        <div class="photo"><img src="assets/b/weight.jpg" alt="Контроль ваги" loading="lazy" width="360" height="480"><span class="chip">WELLNESS</span></div>
+        <div class="body"><h3>Хочу схуднути або набрати вагу</h3><span class="go">Що покаже Wellness <span class="arr">{{icon:arrow}}</span></span></div></a>
+      <a class="goal p-wellness" href="wellness.html">
+        <div class="photo"><img src="assets/b/sport.jpg" alt="Тренування" loading="lazy" width="360" height="480"><span class="chip">WELLNESS</span></div>
+        <div class="body"><h3>Хочу підібрати навантаження під себе</h3><span class="go">Що покаже Wellness <span class="arr">{{icon:arrow}}</span></span></div></a>
+      <a class="goal p-disease" href="disease.html">
+        <div class="photo"><img src="assets/b/tube.jpg" alt="Пробірка зі зразком слини" loading="lazy" width="1240" height="1120"><span class="chip">DISEASE</span></div>
+        <div class="body"><h3>У родині були хвороби. Що це означає для мене?</h3><span class="go">Що покаже Disease <span class="arr">{{icon:arrow}}</span></span></div></a>
+    </div>
+    <div class="pager" aria-hidden="true"></div>
+  </section>
+
+  <section class="sec" id="packs">
+    <h2>Три пакети — три кольори</h2>
+    <p class="sub">Кожен продукт впізнається за кольором упаковки.</p>
+    <div class="packs">{{packs}}</div>
+  </section>
+{{steps}}
+  <section class="sec" id="why">
+    <span class="kicker">Чому HUMESS</span>
+    <h2>Точність, якій можна довіряти</h2>
+    <p class="sub">Науковці й лікарі з Данії та України, обладнання Illumina.</p>
+    <div class="tiles">
+      <div class="tile"><span class="ic">{{icon:target}}</span><span><b class="big">99%</b><h3>точність результатів</h3><p>Лабораторія-партнер у Данії акредитована за ISO 15189:2022.</p></span></div>
+      <div class="tile"><span class="ic">{{icon:layers}}</span><span><h3>Триетапна перевірка</h3><p>Дані обробляють генетики в Данії, перевіряють британські лікарі, а потім — українські спеціалісти.</p></span></div>
+      <div class="tile"><span class="ic">{{icon:flask}}</span><span><h3>Медичний стандарт</h3><p>Пробірка GeneFix GFX-01 (Велика Британія) з декларацією відповідності в Україні.</p></span></div>
+      <div class="tile"><span class="ic">{{icon:lock}}</span><span><h3>Дані захищені</h3><p>Шифрування, відповідність GDPR. Тест можна пройти анонімно.</p></span></div>
+    </div>
+
+    <div class="banner">
+      <div><h2>Не знаєте, що обрати?</h2><p>Дайте відповідь на кілька запитань — підберемо тест за 30 секунд.</p></div>
+      <a class="btn light" href="dna-finder.html"><span class="spark"></span>Підібрати тест</a>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="split">
+      <div>
+        <span class="kicker">Питання та відповіді</span>
+        <h2>Часті запитання</h2>
+        <p class="sub">Не знайшли відповідь? Напишіть нам у Telegram — відповімо в робочий час.</p>
+      </div>
+      <div class="faq">
+        <details><summary>Як це працює?<i></i></summary><div class="ans">Ви залишаєте заявку, отримуєте поштою набір з інструкцією, збираєте слину і відправляєте зразок назад. Через кілька тижнів отримуєте результати і безкоштовну консультацію лікаря.</div></details>
+        <details><summary>Скільки чекати результати?<i></i></summary><div class="ans">Від 5 до 8 тижнів з моменту, коли зразок надійшов до лабораторії.</div></details>
+        <details><summary>Наскільки точні аналізи?<i></i></summary><div class="ans">Перші 3 тижні зразок обробляють спеціалісти в Данії, ще 2 тижні результати перевіряють генетики, дієтологи та фізіологи, наприкінці — українські фахівці. На цьому ґрунтується гарантія точності 99%.</div></details>
+        <details><summary>Навіщо ДНК-тест, якщо є аналіз крові?<i></i></summary><div class="ans">Показники крові змінюються навіть протягом дня, а ДНК — ні. Тест робиться один раз на все життя.</div></details>
+        <details><summary>Чи буде консультація після результатів?<i></i></summary><div class="ans">Так, кожен клієнт отримує безкоштовну консультацію лікаря — 60 хвилин, телефоном або відео.</div></details>
+        <details><summary>Чи можна здавати тест дитині?<i></i></summary><div class="ans">Так, з народження. Якщо дитина ще не вміє спльовувати, ми надішлемо інший набір.</div></details>
+        <details><summary>Наскільки захищені мої дані?<i></i></summary><div class="ans">Дані зашифровані й анонімні навіть для компанії, обробка відповідає GDPR. Тест можна пройти анонімно.</div></details>
+      </div>
+    </div>
+  </section>

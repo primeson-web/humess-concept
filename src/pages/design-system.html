@@ -1,0 +1,321 @@
+
+  <section class="page-hero" aria-label="Дизайн-система">
+    <div class="ph-in" style="min-height:0">
+      <div class="info">
+        <nav class="crumbs" aria-label="Навігація"><a href="v2.html">Головна</a><span aria-hidden="true">/</span><span>Дизайн-система</span></nav>
+        <span class="kicker">Дизайн-система · версія 1.0 · грудень 2026</span>
+        <h1>HUMESS: кольори, шрифти, кнопки й компоненти</h1>
+        <p class="lead">Усе, з чого зібраний сайт. Компоненти на цій сторінці — живі: вони працюють на тому самому файлі <code>assets/site.css</code>, що й сайт.</p>
+        <nav class="ds-toc" aria-label="Розділи">
+          <a href="#principles">Принципи</a><a href="#colors">Кольори</a><a href="#type">Типографіка</a><a href="#grid">Сітка</a>
+          <a href="#shape">Радіуси й тіні</a><a href="#buttons">Кнопки</a><a href="#chips">Чіпи</a><a href="#cards">Картки</a>
+          <a href="#forms">Форми</a><a href="#icons">Іконки</a><a href="#motion">Рух</a><a href="#mobile">Телефон</a><a href="#tokens">Токени</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Принципи ===== -->
+  <section class="sec" id="principles">
+    <span class="kicker">01 · Принципи</span>
+    <h2>Чотири правила, з яких усе випливає</h2>
+    <div class="tiles" style="margin-top:20px">
+      <div class="tile"><span class="ic">{{icon:phone}}</span><span><h3>Спершу телефон</h3><p>90% відвідувачів — з телефона. Кожен блок проєктуємо на 360–390 px, десктоп — розширення.</p></span></div>
+      <div class="tile"><span class="ic">{{icon:box}}</span><span><h3>Колір = пакет</h3><p>Кольори сайту — це кольори коробок. Complex, Wellness і Disease впізнаються за градієнтом.</p></span></div>
+      <div class="tile"><span class="ic">{{icon:target}}</span><span><h3>Одна головна дія</h3><p>На екрані — одна зелена кнопка. Решта дій — другорядні стилі.</p></span></div>
+      <div class="tile"><span class="ic">{{icon:clock}}</span><span><h3>Спокійний рух</h3><p>Анімації повільні й легкі. На телефоні нічого не залежить від курсора.</p></span></div>
+    </div>
+  </section>
+
+  <!-- ===== Кольори ===== -->
+  <section class="sec" id="colors">
+    <span class="kicker">02 · Кольори</span>
+    <h2>Палітра</h2>
+    <p class="sub">Натисніть на HEX, щоб скопіювати. У коді завжди використовуйте змінну, а не HEX.</p>
+
+    <h3 class="ds-h3">Текст і нейтральні</h3>
+    <div class="sw-grid">
+      <div class="swatch"><span class="chipc" style="background:#003F70"></span><b>Ink</b><code>--ink</code><button data-value="#003F70">#003F70</button><small>Заголовки, важливий текст, активні вкладки</small></div>
+      <div class="swatch"><span class="chipc" style="background:#53687D"></span><b>Ink 2</b><code>--ink-2</code><button data-value="#53687D">#53687D</button><small>Основний текст, описи</small></div>
+      <div class="swatch"><span class="chipc" style="background:#8798A8"></span><b>Ink 3</b><code>--ink-3</code><button data-value="#8798A8">#8798A8</button><small>Підписи, другорядні мітки</small></div>
+      <div class="swatch"><span class="chipc" style="background:#0E2A44"></span><b>Navy</b><code>--navy</code><button data-value="#0E2A44">#0E2A44</button><small>Темні банери, підвал</small></div>
+      <div class="swatch"><span class="chipc line" style="background:#E4E8EC"></span><b>Edge</b><code>--edge</code><button data-value="#E4E8EC">#E4E8EC</button><small>Рамки карток і полів, розділювачі</small></div>
+      <div class="swatch"><span class="chipc line" style="background:#F3F6FA"></span><b>Mist</b><code>--mist</code><button data-value="#F3F6FA">#F3F6FA</button><small>Фон плиток і шапок сторінок</small></div>
+    </div>
+
+    <h3 class="ds-h3">Дія та стани</h3>
+    <div class="sw-grid">
+      <div class="swatch"><span class="chipc" style="background:var(--brand-gradient)"></span><b>Brand gradient</b><code>--brand-gradient</code><button data-value="linear-gradient(96deg,#16714B 0%,#2AA872 52%,#85C776 100%)">#16714B → #2AA872 → #85C776</button><small>Лише головна кнопка (primary)</small></div>
+      <div class="swatch"><span class="chipc" style="background:#1E8F5E"></span><b>Accent</b><code>--accent</code><button data-value="#1E8F5E">#1E8F5E</button><small>Фокус, галочки, надзаголовки (kicker)</small></div>
+      <div class="swatch"><span class="chipc" style="background:#16714B"></span><b>Accent dark</b><code>--accent-dark</code><button data-value="#16714B">#16714B</button><small>Текст на світло-зеленому фоні</small></div>
+      <div class="swatch"><span class="chipc line" style="background:#E9F8F0"></span><b>Accent soft</b><code>--accent-soft</code><button data-value="#E9F8F0">#E9F8F0</button><small>Фон бейджів і галочок</small></div>
+      <div class="swatch"><span class="chipc" style="background:#DE7B1C"></span><b>Warn</b><code>--warn</code><button data-value="#DE7B1C">#DE7B1C</button><small>Помилка в полі форми</small></div>
+    </div>
+
+    <h3 class="ds-h3">Кольори пакетів</h3>
+    <p class="ds-note">Клас <code>.p-complex</code>, <code>.p-wellness</code>, <code>.p-disease</code> або <code>.p-care</code> на будь-якому блоці задає йому <code>--g</code> (градієнт), <code>--tone</code> (текст на білому) і <code>--tint</code> (світлий фон).</p>
+    <div class="pk-grid">
+      <div class="pk p-complex"><span class="bar"></span><b>Complex</b><span class="stops"><i style="background:#3A70A9"></i><i style="background:#13A1C8"></i><i style="background:#19945F"></i><i style="background:#7FB13B"></i><i style="background:#E29915"></i></span><small>#3A70A9 · #13A1C8 · #19945F · #7FB13B · #E29915</small><span class="tt"><span class="chip tone">tone #1D86B5</span><span class="chip">tint #EAF6FB</span></span></div>
+      <div class="pk p-wellness"><span class="bar"></span><b>Wellness</b><span class="stops"><i style="background:#85C776"></i><i style="background:#4DB36B"></i><i style="background:#2AA872"></i><i style="background:#1E8F5E"></i><i style="background:#16714B"></i></span><small>#85C776 · #4DB36B · #2AA872 · #1E8F5E · #16714B</small><span class="tt"><span class="chip tone">tone #1E8F5E</span><span class="chip">tint #E9F8F0</span></span></div>
+      <div class="pk p-disease"><span class="bar"></span><b>Disease</b><span class="stops"><i style="background:#F2C94C"></i><i style="background:#E5AB10"></i><i style="background:#E39A16"></i><i style="background:#DE7B1C"></i><i style="background:#D46A12"></i></span><small>#F2C94C · #E5AB10 · #E39A16 · #DE7B1C · #D46A12</small><span class="tt"><span class="chip tone">tone #C2620E</span><span class="chip">tint #FFF3E6</span></span></div>
+      <div class="pk p-care"><span class="bar"></span><b>Ведення з лікарем</b><span class="stops"><i style="background:#0E2A44"></i><i style="background:#003F70"></i><i style="background:#1E8F5E"></i></span><small>#0E2A44 · #003F70 · #1E8F5E</small><span class="tt"><span class="chip tone">tone #003F70</span><span class="chip">tint #EAF1F8</span></span></div>
+    </div>
+    <ul class="checks ds-rules">
+      <li><span><b>Градієнт пакета</b> — лише на «обличчі» продукту: коробка, шапка сторінки продукту, смужка картки, кружок зі стрілкою.</span></li>
+      <li><span><b>Не</b> використовуйте градієнт пакета як фон під текстом без світлого шару — текст стає нечитабельним.</span></li>
+      <li><span><b>Салатовий</b> (з чужих референсів) не є кольором HUMESS — не використовуємо.</span></li>
+    </ul>
+  </section>
+
+  <!-- ===== Типографіка ===== -->
+  <section class="sec" id="type">
+    <span class="kicker">03 · Типографіка</span>
+    <h2>Montserrat</h2>
+    <p class="sub">Один шрифт, ваги 400–800. Заголовки — 800 з від’ємним трекінгом, підписи — 800 великими літерами.</p>
+    <div class="type-table">
+      <div class="trow"><div class="tmeta"><b>H1</b><span>30 → 40 → 58 px · 800 · −0.035em · 1.08</span></div><div class="tsample" style="font-size:clamp(30px,4.4vw,58px);font-weight:800;letter-spacing:-.035em;line-height:1.08;color:var(--ink)">Ваше здоров’я в деталях</div></div>
+      <div class="trow"><div class="tmeta"><b>H2</b><span>27 → 46 px · 800 · −0.03em · 1.1</span></div><div class="tsample h2">Три пакети — три кольори</div></div>
+      <div class="trow"><div class="tmeta"><b>H3 картки</b><span>17–21 px · 800 · −0.02em · 1.22</span></div><div class="tsample" style="font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--ink)">Хочу розібратися з вітамінами</div></div>
+      <div class="trow"><div class="tmeta"><b>Lead</b><span>15 → 17 px · 400 · 1.5–1.6</span></div><div class="tsample" style="font-size:16px;line-height:1.55">Один зразок слини — і повна картина: харчування, вітаміни, фізична активність.</div></div>
+      <div class="trow"><div class="tmeta"><b>Текст</b><span>14–15 px · 400 · 1.5–1.6</span></div><div class="tsample" style="font-size:15px;line-height:1.6">Показники крові змінюються навіть протягом дня, а ДНК — ні.</div></div>
+      <div class="trow"><div class="tmeta"><b>Підпис</b><span>12–13 px · 500–600</span></div><div class="tsample" style="font-size:12.5px;color:var(--ink-3)">Пн–Пт з 10:00 до 18:30</div></div>
+      <div class="trow"><div class="tmeta"><b>Kicker / чіп</b><span>10–11 px · 800 · UPPERCASE · +0.1em</span></div><div class="tsample"><span class="kicker" style="margin:0">Як це працює</span></div></div>
+      <div class="trow"><div class="tmeta"><b>Ціна</b><span>30 px · 800 · −0.03em</span></div><div class="tsample"><div class="price-line"><b>23 600 грн</b><s>33 800 грн</s></div></div></div>
+    </div>
+    <ul class="checks ds-rules">
+      <li><span>Рядок тексту — <b>не довше 640 px</b> (≈ 70 знаків).</span></li>
+      <li><span>Заголовки — з <code>text-wrap: balance</code>, без крапки в кінці.</span></li>
+      <li><span>Акцентне слово в H1 — <code>&lt;em&gt;</code> з градієнтом пакета.</span></li>
+    </ul>
+  </section>
+
+  <!-- ===== Сітка ===== -->
+  <section class="sec" id="grid">
+    <span class="kicker">04 · Сітка та відступи</span>
+    <h2>Три ширини екрана</h2>
+    <div class="bp">
+      <div><b>Телефон</b><span>0–699 px</span><small>Поля 16 px · 1 колонка · каруселі свайпом · липка панель знизу</small></div>
+      <div><b>Планшет</b><span>700–999 px</span><small>Поля 28 px · 2–3 колонки · без липкої панелі</small></div>
+      <div><b>Десктоп</b><span>від 1000 px</span><small>Контейнер до 1400 px · повне меню в шапці · 4–5 колонок</small></div>
+    </div>
+    <div class="space-scale" aria-label="Шкала відступів">
+      <div><i style="width:4px"></i>4</div><div><i style="width:8px"></i>8</div><div><i style="width:12px"></i>12</div><div><i style="width:16px"></i>16</div>
+      <div><i style="width:20px"></i>20</div><div><i style="width:28px"></i>28</div><div><i style="width:40px"></i>40</div><div><i style="width:56px"></i>56</div><div><i style="width:96px"></i>96</div>
+    </div>
+    <ul class="checks ds-rules">
+      <li><span><b>Між секціями:</b> 56 px на телефоні, 96 px на десктопі (<code>.sec</code>).</span></li>
+      <li><span><b>Між картками:</b> 10–12 px на телефоні, 14–20 px на десктопі.</span></li>
+      <li><span><b>Внутрішні поля карток:</b> 16 px на телефоні, 24–28 px на десктопі.</span></li>
+    </ul>
+  </section>
+
+  <!-- ===== Радіуси й тіні ===== -->
+  <section class="sec" id="shape">
+    <span class="kicker">05 · Радіуси й тіні</span>
+    <h2>М’які форми</h2>
+    <div class="shapes">
+      <div><span class="shape" style="border-radius:100px;height:54px"></span><b>Pill · 100 px</b><code>--r-pill</code><small>Кнопки, вкладки, теги</small></div>
+      <div><span class="shape" style="border-radius:24px"></span><b>Hero · 24 / 26 px</b><code>--r-hero</code><small>Перший екран, шапки сторінок</small></div>
+      <div><span class="shape" style="border-radius:22px"></span><b>Card · 22 px</b><code>--r-card</code><small>Картки цілей, пакетів, цін</small></div>
+      <div><span class="shape" style="border-radius:18px"></span><b>Tile · 18 px</b><code>--r-tile</code><small>FAQ, рядки-посилання, пункти меню</small></div>
+      <div><span class="shape" style="border-radius:14px"></span><b>Input · 14 px</b><code>--r-input</code><small>Поля форм, мініатюри</small></div>
+      <div><span class="shape" style="border-radius:12px"></span><b>Chip · 12 px</b><code>--r-chip</code><small>Чіпи, бейджі</small></div>
+    </div>
+    <div class="shadows">
+      <div style="box-shadow:var(--sh-card)"><b>Card</b><code>--sh-card</code><small>Картка при наведенні, виділена ціна</small></div>
+      <div style="box-shadow:var(--sh-btn)"><b>Button</b><code>--sh-btn</code><small>Лише головна кнопка</small></div>
+      <div style="box-shadow:var(--sh-float)"><b>Float</b><code>--sh-float</code><small>Плаваючі кнопки (стрілки в hero)</small></div>
+    </div>
+  </section>
+
+  <!-- ===== Кнопки ===== -->
+  <section class="sec" id="buttons">
+    <span class="kicker">06 · Кнопки</span>
+    <h2>Кнопки</h2>
+    <p class="sub">Завжди повністю закруглені. Мінімальна зона натискання — 44 × 44 px.</p>
+
+    <div class="btn-table">
+      <div class="brow"><div class="demo"><a class="btn primary" href="#buttons">Замовити тест</a></div><div class="bmeta"><b>Primary</b><code>.btn.primary</code><span>54 px · градієнт бренду · тінь. Одна на екран: замовити, залишити заявку.</span></div></div>
+      <div class="brow"><div class="demo"><a class="btn ghost" href="#buttons">Отримати консультацію</a></div><div class="bmeta"><b>Ghost</b><code>.btn.ghost</code><span>54 px · рамка Ink. Друга за важливістю дія поруч із primary.</span></div></div>
+      <div class="brow"><div class="demo"><a class="btn soft" href="#buttons"><span class="spark"></span>Підібрати тест</a></div><div class="bmeta"><b>Soft</b><code>.btn.soft</code><span>46 px · напівпрозора біла. Допоміжні дії на кольоровому фоні.</span></div></div>
+      <div class="brow"><div class="demo dark"><a class="btn light" href="#buttons">Підібрати тест</a></div><div class="bmeta"><b>Light</b><code>.btn.light</code><span>54 px · біла. Лише на темних банерах.</span></div></div>
+      <div class="brow"><div class="demo"><a class="btn tg" href="#buttons">{{icon:tg}}Написати в Telegram</a></div><div class="bmeta"><b>З іконкою</b><code>.btn.tg</code><span>Іконка 18 px зліва від тексту, відступ 8 px.</span></div></div>
+    </div>
+
+    <h3 class="ds-h3">Розміри</h3>
+    <div class="size-row">
+      <div><a class="btn primary" href="#buttons">54 px</a><small>За замовчуванням</small></div>
+      <div><a class="btn primary" style="min-height:48px;font-size:14px" href="#buttons">48 px</a><small>Липка панель</small></div>
+      <div><a class="btn primary sm" href="#buttons">46 px</a><small><code>.sm</code> — шапка, другорядні</small></div>
+    </div>
+
+    <h3 class="ds-h3">Стани</h3>
+    <div class="size-row">
+      <div><a class="btn primary" href="#buttons">Звичайна</a><small>default</small></div>
+      <div><a class="btn primary" href="#buttons" style="transform:translateY(-2px);box-shadow:0 14px 30px rgba(22,113,75,.32)">Наведення</a><small>hover (десктоп): −2 px, більша тінь</small></div>
+      <div><a class="btn primary" href="#buttons" style="outline:3px solid var(--accent);outline-offset:3px">Фокус</a><small>focus-visible: рамка 3 px Accent</small></div>
+      <div><button class="btn primary" disabled>Недоступна</button><small>disabled: 45% непрозорості</small></div>
+    </div>
+    <ul class="checks ds-rules">
+      <li><span>На телефоні головна кнопка — <b>на всю ширину</b>, другорядні — по дві в ряд.</span></li>
+      <li><span>Текст — дієслово, яке пояснює результат: «Замовити тест», а не «Далі».</span></li>
+      <li><span>Градієнт кнопки задаємо з <code>background-origin: border-box</code>, інакше біля краю видно «обрізок».</span></li>
+    </ul>
+    <pre class="code" id="btnCode">&lt;a class="btn primary" href="#consult"&gt;Замовити тест&lt;/a&gt;
+&lt;a class="btn ghost" href="#"&gt;Отримати консультацію&lt;/a&gt;
+&lt;a class="btn soft" href="#"&gt;&lt;span class="spark"&gt;&lt;/span&gt;Підібрати тест&lt;/a&gt;</pre>
+    <button class="copy-btn" data-copy="#btnCode">Скопіювати код</button>
+  </section>
+
+  <!-- ===== Чіпи ===== -->
+  <section class="sec" id="chips">
+    <span class="kicker">07 · Чіпи, теги, вкладки</span>
+    <h2>Дрібні елементи</h2>
+    <div class="ds-panel">
+      <div class="tags" style="align-items:center">
+        <span class="chip" style="border:1px solid var(--edge)">COMPLEX</span>
+        <span class="chip tone p-wellness">238 ПОКАЗНИКІВ</span>
+        <span class="chip tone p-disease">−30%</span>
+        <span class="chip dark">НОВЕ</span>
+        <span class="tag">Вітамін D</span><span class="tag">Хронотип</span>
+        <span class="steps-tag">5–8 ТИЖНІВ</span>
+      </div>
+      <div class="ds-tabs" role="tablist" aria-label="Приклад вкладок">
+        <span class="t on"><i style="background:var(--g-complex)"></i>Complex</span><span class="t"><i style="background:var(--g-wellness)"></i>Wellness</span><span class="t"><i style="background:var(--g-disease)"></i>Disease</span>
+      </div>
+    </div>
+    <ul class="checks ds-rules">
+      <li><span><b>Чіп</b> <code>.chip</code> — категорія або кількість. <code>.chip.tone</code> — у кольорі пакета.</span></li>
+      <li><span><b>Тег</b> <code>.tag</code> — приклади показників, цілі. Не клікабельний, якщо не посилання.</span></li>
+      <li><span><b>Вкладки пакетів</b> — активна заливається Ink. Без індикатора прогресу.</span></li>
+    </ul>
+  </section>
+
+  <!-- ===== Картки ===== -->
+  <section class="sec" id="cards">
+    <span class="kicker">08 · Картки</span>
+    <h2>Картки та блоки</h2>
+
+    <h3 class="ds-h3">Картка цілі <code>.goal</code> — фото + смужка пакета</h3>
+    <div class="ds-cols">
+      <a class="goal p-wellness" href="wellness.html">
+        <div class="photo"><img src="assets/b/vitamins.jpg" alt="" loading="lazy" width="360" height="480"><span class="chip">WELLNESS</span></div>
+        <div class="body"><h3>Хочу розібратися з вітамінами</h3><span class="go">Що покаже Wellness <span class="arr">{{icon:arrow}}</span></span></div></a>
+      <ul class="checks"><li><span>Фото 4:3, смужка пакета 5 px знизу.</span></li><li><span>Заголовок — питання клієнта, від першої особи.</span></li><li><span>На телефоні — у каруселі <code>.rail</code> шириною 78%.</span></li></ul>
+    </div>
+
+    <h3 class="ds-h3">Картка пакета <code>.pack</code> — рядок на телефоні, картка на десктопі</h3>
+    <div class="packs" style="max-width:none">
+      <a class="pack p-disease" href="disease.html"><div class="shot"><img src="assets/b/disease.png" alt="" loading="lazy" width="320" height="320"></div><div class="txt"><h3>Disease</h3><span class="n">124–128 ПОКАЗНИКІВ</span><p>Генетична схильність до захворювань.</p><span class="price">16 900 грн</span></div><span class="arr" aria-hidden="true">{{icon:arrow}}</span><span class="btn primary cta">Детальніше</span></a>
+    </div>
+
+    <h3 class="ds-h3">Плитка <code>.tile</code> і цифра <code>.stat</code></h3>
+    <div class="ds-cols">
+      <div class="tile"><span class="ic">{{icon:lock}}</span><span><h3>Дані захищені</h3><p>Шифрування, відповідність GDPR.</p></span></div>
+      <div class="stat"><b>99%</b><span>точність результатів</span></div>
+    </div>
+
+    <h3 class="ds-h3">Картка ціни <code>.price-card</code></h3>
+    <div class="ds-cols">
+      <article class="price-card p-complex featured">
+        <div class="head"><img src="assets/b/complex.png" alt="" width="64" height="64"><div><h3>Complex</h3><span class="n">361–365 ПОКАЗНИКІВ</span></div></div>
+        <div><div class="price-line"><b>23 600 грн</b><s>33 800 грн</s><span class="chip tone">−30%</span></div><p class="price-note">або <b>3 × 7 867 грн</b> частинами</p></div>
+        <a class="btn primary" href="pricing.html">Замовити Complex</a>
+      </article>
+      <ul class="checks"><li><span><code>.featured</code> — рамка 2 px у кольорі пакета й тінь. Лише одна на сторінці.</span></li><li><span>Стара ціна — закреслена, Ink 3; знижка — чіп у кольорі пакета.</span></li></ul>
+    </div>
+  </section>
+
+  <!-- ===== Форми ===== -->
+  <section class="sec" id="forms">
+    <span class="kicker">09 · Форми та FAQ</span>
+    <h2>Поля, форма, акордеон</h2>
+    <div class="ds-cols">
+      <div class="form" style="border:1px solid var(--edge)">
+        <label class="field">Ім’я<input class="input" placeholder="Ваше ім’я"></label>
+        <label class="field">Телефон — помилка<input class="input is-error" value="" placeholder="+380"></label>
+        <button class="btn primary" type="button">Залишити заявку</button>
+      </div>
+      <ul class="checks">
+        <li><span>Поле — <b>52 px</b>, радіус 14 px, рамка 1.5 px Edge; у фокусі — Accent, з помилкою — Warn.</span></li>
+        <li><span>Розмір тексту в полі — <b>16 px</b>, інакше iPhone збільшує сторінку.</span></li>
+        <li><span>Підпис над полем, не всередині. <code>autocomplete</code> і <code>inputmode="tel"</code> для телефону.</span></li>
+        <li><span>Мінімум полів: ім’я і телефон. Альтернатива — Telegram.</span></li>
+      </ul>
+    </div>
+    <div class="faq" style="margin-top:20px;max-width:720px">
+      <details open><summary>Приклад відкритого питання<i></i></summary><div class="ans">Відповідь — 14 px, до 4–5 рядків. Довгі відповіді розбивайте або давайте посилання.</div></details>
+      <details><summary>Закрите питання<i></i></summary><div class="ans">Текст відповіді.</div></details>
+    </div>
+  </section>
+
+  <!-- ===== Іконки ===== -->
+  <section class="sec" id="icons">
+    <span class="kicker">10 · Іконки</span>
+    <h2>Лінійні іконки</h2>
+    <p class="sub">Сітка 24 × 24, лінія 2 px, закруглені кінці, колір — <code>currentColor</code>. Розмір на сторінці — 18–22 px.</p>
+    <div class="icons">
+      <div>{{icon:phone}}<small>phone</small></div><div>{{icon:chat}}<small>chat</small></div><div>{{icon:flask}}<small>flask</small></div><div>{{icon:shield}}<small>shield</small></div>
+      <div>{{icon:home}}<small>home</small></div><div>{{icon:target}}<small>target</small></div><div>{{icon:layers}}<small>layers</small></div><div>{{icon:lock}}<small>lock</small></div>
+      <div>{{icon:doc}}<small>doc</small></div><div>{{icon:box}}<small>box</small></div><div>{{icon:truck}}<small>truck</small></div><div>{{icon:card}}<small>card</small></div>
+      <div>{{icon:clock}}<small>clock</small></div><div>{{icon:mail}}<small>mail</small></div><div>{{icon:pin}}<small>pin</small></div><div>{{icon:heart}}<small>heart</small></div>
+      <div>{{icon:user}}<small>user</small></div><div>{{icon:arrow}}<small>arrow</small></div><div>{{icon:chev}}<small>chev</small></div><div>{{icon:check}}<small>check</small></div>
+    </div>
+  </section>
+
+  <!-- ===== Рух ===== -->
+  <section class="sec" id="motion">
+    <span class="kicker">11 · Рух</span>
+    <h2>Анімація: легко і повільно</h2>
+    <div class="mtable">
+      <div><b>.25 с</b><span>Кнопки, наведення, кольори</span></div>
+      <div><b>.28 с</b><span>Зміна тексту в hero (згасання + зсув 8 px)</span></div>
+      <div><b>.35 с</b><span>Меню, липка панель, картки</span></div>
+      <div><b>.9–1.1 с</b><span>Оберт коробки, перетікання кольору фону</span></div>
+      <div><b>7 с</b><span>Автозміна пакетів у hero, зупиняється після дії користувача</span></div>
+      <div><b>ease</b><span><code>cubic-bezier(.16,1,.3,1)</code> — <code>--ease</code></span></div>
+    </div>
+    <ul class="checks ds-rules">
+      <li><span>На телефоні <b>немає ефектів від курсора</b>: замість них — повільний рух і хвиля від дотику.</span></li>
+      <li><span>Фонова анімація на телефоні — ~30 кадрів/с і зупиняється, коли блок поза екраном.</span></li>
+      <li><span>Поважаємо <code>prefers-reduced-motion</code>: анімації вимикаються.</span></li>
+    </ul>
+  </section>
+
+  <!-- ===== Телефон ===== -->
+  <section class="sec" id="mobile">
+    <span class="kicker">12 · Правила для телефона</span>
+    <h2>Чекліст перед публікацією</h2>
+    <ul class="checks" style="margin-top:20px;max-width:760px">
+      <li><span><b>Перший екран</b> (390 × 844) містить заголовок, продукт і головну кнопку.</span></li>
+      <li><span><b>Липка панель</b> з’являється після першого екрана і ховається біля форми заявки.</span></li>
+      <li><span><b>Каруселі</b> показують край наступної картки і мають крапки-індикатор.</span></li>
+      <li><span><b>Безпечні зони</b> iPhone: <code>env(safe-area-inset-bottom)</code> для нижньої панелі й меню.</span></li>
+      <li><span><b>Без горизонтальної прокрутки</b> на 360 px.</span></li>
+      <li><span><b>Телефон і Telegram</b> — в один дотик із шапки, меню і контактів.</span></li>
+    </ul>
+  </section>
+
+  <!-- ===== Токени ===== -->
+  <section class="sec" id="tokens">
+    <span class="kicker">13 · Токени</span>
+    <h2>CSS-змінні</h2>
+    <p class="sub">Повний набір — у <a href="assets/site.css" style="text-decoration:underline">assets/site.css</a>. Скопіюйте блок у новий проєкт.</p>
+    <pre class="code" id="tokenCode">:root{
+  --ink:#003F70; --ink-2:#53687D; --ink-3:#8798A8; --navy:#0E2A44;
+  --edge:#E4E8EC; --mist:#F3F6FA; --white:#FFFFFF;
+  --accent-dark:#16714B; --accent:#1E8F5E; --accent-soft:#E9F8F0; --warn:#DE7B1C;
+  --brand-gradient:linear-gradient(96deg,#16714B 0%,#2AA872 52%,#85C776 100%);
+  --g-complex:linear-gradient(135deg,#3A70A9 0%,#13A1C8 30%,#19945F 55%,#7FB13B 76%,#E29915 100%);
+  --g-wellness:linear-gradient(135deg,#85C776 0%,#4DB36B 30%,#2AA872 55%,#1E8F5E 76%,#16714B 100%);
+  --g-disease:linear-gradient(135deg,#F2C94C 0%,#E5AB10 30%,#E39A16 55%,#DE7B1C 76%,#D46A12 100%);
+  --g-care:linear-gradient(135deg,#0E2A44 0%,#003F70 45%,#1E8F5E 100%);
+  --r-pill:100px; --r-hero:24px; --r-card:22px; --r-tile:18px; --r-input:14px; --r-chip:12px;
+  --sh-card:0 18px 40px rgba(0,63,112,.14);
+  --sh-btn:0 10px 24px rgba(22,113,75,.25);
+  --sh-float:0 6px 16px rgba(0,30,60,.12);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --font:Montserrat, system-ui, Arial, sans-serif; /* 400 500 600 700 800 */
+}</pre>
+    <button class="copy-btn" data-copy="#tokenCode">Скопіювати токени</button>
+  </section>

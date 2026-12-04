@@ -1,0 +1,7 @@
+.care-row{margin-top:14px;display:grid;grid-template-columns:48px 1fr auto;gap:14px;align-items:center;padding:16px;border-radius:var(--r-card);background:var(--navy);color:#fff}
+.care-row .sw{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--g-care);color:#fff}
+.care-row .sw svg{width:22px;height:22px}
+.care-row b{display:block;font-size:17px;font-weight:800}
+.care-row small{display:block;font-size:13px;line-height:1.45;color:rgba(255,255,255,.75);margin-top:2px}
+.care-row .arr{background:#fff;color:var(--ink)}
+.price-card .btn.ghost.sm{margin-top:-4px}
