@@ -53,7 +53,7 @@ I = {
     "tg": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 4.3 2.9 11.5c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.1c.3-1.3-.5-1.9-1.8-1.6zM8.3 14.1l9.6-6.1c.5-.3.9-.1.5.2l-8 7.3-.3 3.3-1.8-4.7z"/></svg>',
 }
 
-NAV = [("home", "v2.html#packs", "Продукти"), ("pricing", "pricing.html", "Ціни"), ("about", "about.html", "Про нас"),
+NAV = [("home", "index.html#packs", "Продукти"), ("pricing", "pricing.html", "Ціни"), ("about", "about.html", "Про нас"),
        ("labs", "laboratories.html", "Лабораторії"), ("blog", "blog.html", "Блог"), ("contacts", "contacts.html", "Контакти")]
 
 # ---------- дані продуктів ----------
@@ -142,7 +142,7 @@ def header(active):
     nav = "".join(f'<a href="{h}"{CUR if k == active else ""}>{t}</a>' for k, h, t in NAV)
     return f"""<div class="frame">
   <header class="top">
-    <a href="v2.html" aria-label="HUMESS — на головну"><img class="logo" src="assets/humess-logo-brand-web.png" alt="HUMESS" width="120" height="30"></a>
+    <a href="index.html" aria-label="HUMESS — на головну"><img class="logo" src="assets/humess-logo-brand-web.png" alt="HUMESS" width="120" height="30"></a>
     <nav aria-label="Основна навігація">{nav}</nav>
     <div class="tel"><a href="tel:{TEL}">{PHONE}</a><small>{HOURS}</small></div>
     <a class="btn primary head-cta" href="#consult">Безкоштовна консультація</a>
@@ -157,7 +157,7 @@ def menu(active):
         f'<small>{PRODUCTS[k]["n"].upper()}</small></span>{I["chev"]}</a>' for k in ORDER)
     prods += f'<a class="prod p-care" href="care.html"><span class="sw"></span><span><b>Ведення з лікарем</b><small>ПРОГРАМА ~2 МІСЯЦІ</small></span>{I["chev"]}</a>'
     links = [("pricing", "pricing.html", "Ціни"), ("about", "about.html", "Про нас"), ("labs", "laboratories.html", "Лабораторії"),
-             ("blog", "blog.html", "Блог"), ("faq", "v2.html#faq", "Питання та відповіді"), ("contacts", "contacts.html", "Контакти")]
+             ("blog", "blog.html", "Блог"), ("faq", "index.html#faq", "Питання та відповіді"), ("contacts", "contacts.html", "Контакти")]
     lk = "".join(f'<a href="{h}"{CUR if k == active else ""}>{t}{I["chev"]}</a>' for k, h, t in links)
     return f"""
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Меню" aria-hidden="true">
@@ -312,7 +312,7 @@ def product_page(k):
     <svg class="strands" aria-hidden="true"></svg>
     <div class="ph-in">
       <div class="info">
-        <nav class="crumbs" aria-label="Навігація"><a href="v2.html">Головна</a><span aria-hidden="true">/</span><a href="v2.html#packs">ДНК-тести</a><span aria-hidden="true">/</span><span>{p['name']}</span></nav>
+        <nav class="crumbs" aria-label="Навігація"><a href="index.html">Головна</a><span aria-hidden="true">/</span><a href="index.html#packs">ДНК-тести</a><span aria-hidden="true">/</span><span>{p['name']}</span></nav>
         <span class="chip tone">HUMESS {p['name'].upper()} · {p['n'].upper()}</span>
         <h1 style="margin-top:12px">{p['h1']}</h1>
         <p class="lead">{p['lead']}</p>
@@ -486,7 +486,7 @@ def article_page(a):
     page_body = f"""
   <article class="post p-{pack}">
     <header class="post-head" data-dock-after>
-      <nav class="crumbs" aria-label="Навігація"><a href="v2.html">Головна</a><span aria-hidden="true">/</span><a href="blog.html">Блог</a><span aria-hidden="true">/</span><a href="blog.html?cat={a['cat']}">{name}</a></nav>
+      <nav class="crumbs" aria-label="Навігація"><a href="index.html">Головна</a><span aria-hidden="true">/</span><a href="blog.html">Блог</a><span aria-hidden="true">/</span><a href="blog.html?cat={a['cat']}">{name}</a></nav>
       <span class="chip tone">{name}</span>
       <h1>{a['title']}</h1>
       <p class="lead">{a['lead']}</p>
@@ -541,7 +541,7 @@ def blog_index():
   <section class="page-hero" aria-label="Блог" data-dock-after>
     <div class="ph-in" style="min-height:0">
       <div class="info">
-        <nav class="crumbs" aria-label="Навігація"><a href="v2.html">Головна</a><span aria-hidden="true">/</span><span>Блог</span></nav>
+        <nav class="crumbs" aria-label="Навігація"><a href="index.html">Головна</a><span aria-hidden="true">/</span><span>Блог</span></nav>
         <span class="kicker">Блог HUMESS</span>
         <h1>Чому ми різні — і що з цим робити</h1>
         <p class="lead">Пояснюємо простою мовою, як гени впливають на харчування, тіло і самопочуття. Статті пише генетик.</p>
@@ -589,7 +589,7 @@ def build():
         article_page(a)
     blog_index()
     pages = [
-        ("v2.html", "HUMESS · ДНК-тести", "ДНК-тести HUMESS: Wellness, Disease, Complex. Зразок слини вдома, звіт і консультація лікаря.", "home", "home"),
+        ("index.html", "HUMESS · ДНК-тести", "ДНК-тести HUMESS: Wellness, Disease, Complex. Зразок слини вдома, звіт і консультація лікаря.", "home", "home"),
         ("pricing.html", "Ціни на ДНК-тести · HUMESS", "Ціни на ДНК-тести HUMESS, оплата частинами, доставка.", "pricing", "pricing"),
         ("about.html", "Про нас · HUMESS", "Команда HUMESS: науковці й лікарі з Данії та України.", "about", "about"),
         ("laboratories.html", "Лабораторії · HUMESS", "Лабораторія-партнер Eurofins Genomics Denmark, ISO 15189:2022.", "labs", "laboratories"),
