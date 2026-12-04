@@ -107,6 +107,10 @@ body.menu-open{overflow:hidden}
 .crumbs a{color:var(--ink-2)}
 .crumbs span[aria-hidden]{opacity:.6}
 
+/* Дві колонки «заголовок | вміст»: на телефоні — стовпчиком з відступом */
+.split{display:grid;gap:20px}
+.split>div>.sub:last-child{margin-bottom:0}
+
 /* Горизонтальна стрічка (телефон): свайп з «примагнічуванням» */
 .rail{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;margin:0 -16px;padding:4px 16px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .rail::-webkit-scrollbar{display:none}
