@@ -9,6 +9,7 @@
 """
 from pathlib import Path
 import html
+import re
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
@@ -56,10 +57,14 @@ I = {
 NAV = [("home", "index.html#packs", "Продукти"), ("pricing", "pricing.html", "Ціни"), ("about", "about.html", "Про нас"),
        ("labs", "laboratories.html", "Лабораторії"), ("blog", "blog.html", "Блог"), ("contacts", "contacts.html", "Контакти")]
 
+def thumb(img):
+    """Маленька копія коробки (112 px) для меню і врізок."""
+    return img.replace('.webp', '-s.webp')
+
 # ---------- дані продуктів ----------
 PRODUCTS = {
     "wellness": dict(
-        name="Wellness", n="238 показників", img="assets/b/wellness.png", price="16 900", old=None, inst="5 634",
+        name="Wellness", n="238 показників", img="assets/b/wellness.webp", price="16 900", old=None, inst="5 634",
         h1='Харчування, вітаміни і спорт <em>під вашу ДНК</em>',
         lead="ДНК-тест для тих, хто хоче персоналізувати харчування, підібрати вітаміни та налаштувати тренування.",
         short="Харчування, вітаміни та тренування під ваш генотип.",
@@ -80,7 +85,7 @@ PRODUCTS = {
         faq=[],
     ),
     "disease": dict(
-        name="Disease", n="124–128 показників", img="assets/b/disease.png", price="16 900", old=None, inst="5 634",
+        name="Disease", n="124–128 показників", img="assets/b/disease.webp", price="16 900", old=None, inst="5 634",
         h1='Генетична схильність <em>до&nbsp;захворювань</em>',
         lead="Один тест, щоб оцінити ризики заздалегідь і разом із лікарем скласти план обстежень і профілактики.",
         short="Генетична схильність до розвитку захворювань.",
@@ -99,7 +104,7 @@ PRODUCTS = {
              ("Чи треба повторювати тест?", "Ні, ДНК не змінюється — тест робиться один раз на все життя.")],
     ),
     "complex": dict(
-        name="Complex", n="361–365 показників", img="assets/b/complex.png", price="23 600", old="33 800", inst="7 867",
+        name="Complex", n="361–365 показників", img="assets/b/complex.webp", price="23 600", old="33 800", inst="7 867",
         h1='Повна картина <em>вашої ДНК</em>',
         lead="Wellness і Disease в одному пакеті: харчування, спорт, довголіття та генетичні ризики захворювань.",
         short="Wellness + Disease — усі генетичні дані в одному пакеті.",
@@ -118,6 +123,10 @@ PRODUCTS["complex"]["groups"] = [("Частина Wellness", PRODUCTS["wellness"
 ORDER = ["wellness", "disease", "complex"]
 
 # ---------- спільні частини ----------
+# Montserrat лежить у assets/fonts (одна змінна гарнітура 400–800 на алфавіт, без запитів до Google)
+FONTS = (ROOT / "assets" / "fonts.css").read_text(encoding="utf-8")
+FONTS = '<link rel="preload" href="assets/fonts/montserrat-cyrillic.woff2" as="font" type="font/woff2" crossorigin>\n<style>' + re.sub(r"\s+", " ", re.sub(r"/\*.*?\*/", "", FONTS)).replace("url(fonts/", "url(assets/fonts/").strip() + "</style>"
+
 def head(title, desc, extra_css="", extra_head=""):
     return f"""<!doctype html>
 <html lang="uk">
@@ -128,9 +137,7 @@ def head(title, desc, extra_css="", extra_head=""):
 <meta name="theme-color" content="#ffffff">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+{FONTS}
 <link rel="stylesheet" href="assets/site.css">
 {f'<style>{extra_css}</style>' if extra_css else ''}
 {extra_head}
@@ -142,7 +149,7 @@ def header(active):
     nav = "".join(f'<a href="{h}"{CUR if k == active else ""}>{t}</a>' for k, h, t in NAV)
     return f"""<div class="frame">
   <header class="top">
-    <a href="index.html" aria-label="HUMESS — на головну"><img class="logo" src="assets/humess-logo-brand-web.png" alt="HUMESS" width="120" height="30"></a>
+    <a href="index.html" aria-label="HUMESS — на головну"><img class="logo" src="assets/humess-logo-brand.webp" alt="HUMESS" width="120" height="30"></a>
     <nav aria-label="Основна навігація">{nav}</nav>
     <div class="tel"><a href="tel:{TEL}">{PHONE}</a><small>{HOURS}</small></div>
     <a class="btn primary head-cta" href="#consult">Безкоштовна консультація</a>
@@ -153,7 +160,7 @@ def header(active):
 
 def menu(active):
     prods = "".join(
-        f'<a class="prod p-{k}" href="{k}.html"><img src="{PRODUCTS[k]["img"]}" alt=""><span><b>{PRODUCTS[k]["name"]}</b>'
+        f'<a class="prod p-{k}" href="{k}.html"><img src="{thumb(PRODUCTS[k]["img"])}" alt="" width="48" height="48" loading="lazy"><span><b>{PRODUCTS[k]["name"]}</b>'
         f'<small>{PRODUCTS[k]["n"].upper()}</small></span>{I["chev"]}</a>' for k in ORDER)
     prods += f'<a class="prod p-care" href="care.html"><span class="sw"></span><span><b>Ведення з лікарем</b><small>ПРОГРАМА ~2 МІСЯЦІ</small></span>{I["chev"]}</a>'
     links = [("pricing", "pricing.html", "Ціни"), ("about", "about.html", "Про нас"), ("labs", "laboratories.html", "Лабораторії"),
@@ -162,7 +169,7 @@ def menu(active):
     return f"""
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Меню" aria-hidden="true">
   <div class="bar">
-    <img class="logo" src="assets/humess-logo-brand-web.png" alt="HUMESS" width="96" height="24">
+    <img class="logo" src="assets/humess-logo-brand.webp" alt="HUMESS" width="96" height="24">
     <button class="icon-btn" id="menuClose" aria-label="Закрити меню">{I['close']}</button>
   </div>
   <p class="label">Продукти</p>
@@ -208,7 +215,7 @@ FOOTER = f"""
 <footer class="footer" id="contacts">
   <div class="frame">
     <div class="contacts">
-      <img class="logo" src="assets/humess-logo-white-web.png" alt="HUMESS" width="104" height="26">
+      <img class="logo" src="assets/humess-logo-white.webp" alt="HUMESS" width="104" height="26">
       <a class="ph" href="tel:{TEL}">{PHONE}</a>
       <span>{HOURS}</span>
       <a href="mailto:health@humess.com">health@humess.com</a>
@@ -406,17 +413,17 @@ ARTICLES = [
          title="Гістамін і харчування: чому ті самі продукти переносяться по-різному",
          lead="Сир, вино чи квашена капуста одним не шкодять, а в інших викликають головний біль і почервоніння. Розбираємося, до чого тут гістамін і ферменти, що його розщеплюють.",
          cover="Ферментовані продукти на кухонному столі: квашена капуста, соління, соуси",
-         img="https://www.humess.com/images/blog/histamin-i-kharchuvannya-vid-choho-zalezhyt-indyvidualna-perenosymist-produktiv/image3-73fe897740262a82.png"),
+         img="assets/blog/histamin-i-kharchuvannya-vid-choho-zalezhyt-indyvidualna-perenosymist-produktiv.webp"),
     dict(slug="blog-temniye-v-ochakh", cat="body", product="complex", date="2026-12-01", updated="2026-12-04",
          title="Чому темніє в очах, коли різко встаєш",
          lead="Кілька секунд «мушок» і запаморочення після підйому з ліжка — знайоме багатьом. Пояснюємо, що відбувається з тиском і коли це привід піти до лікаря.",
          cover="Жінка сидить на ліжку і тримається за голову після різкого підйому",
-         img="https://www.humess.com/images/blog/chomu-pislya-rizkoho-pidyomu-z-lizhka-temniye-v-ochakh/image4-eeb0f473eb32336f.png"),
+         img="assets/blog/chomu-pislya-rizkoho-pidyomu-z-lizhka-temniye-v-ochakh.webp"),
     dict(slug="blog-povtoryty-dnk-test", cat="dna", product="complex", date="2026-11-28", updated="2026-12-04",
          title="Чи потрібно повторювати ДНК-тест?",
          lead="Аналіз крові здають регулярно, а ДНК-тест — один раз. Чому так і що робити з результатами, коли змінюються ваші цілі.",
          cover="Пробірка зі зразком слини в руці, поруч набір HUMESS",
-         img="assets/b/tube.jpg"),
+         img="assets/b/tube.webp"),
 ]
 # Інші статті зі списку блогу клієнта (лише заголовки — ведуть на оригінал)
 ORIGINAL_POSTS = [  # (заголовок, категорія, дата, slug на humess.com, фото, alt)
@@ -429,7 +436,7 @@ ORIGINAL_POSTS = [  # (заголовок, категорія, дата, slug н
 ]
 def original_item(t):
     title, cat, date, slug, img, alt = t
-    return dict(title=title, cat=cat, date=date, href=f"{SITE}/blog/{slug}/", img=f"https://www.humess.com/images/blog/{slug}/{img}", cover=alt)
+    return dict(title=title, cat=cat, date=date, href=f"{SITE}/blog/{slug}/", img=f"assets/blog/{slug}.webp", cover=alt)
 
 def read_minutes(html_text):
     words = len(re.sub(r"<[^>]+>", " ", html_text).split())
@@ -455,7 +462,7 @@ def post_card(a, big=False):
 
 def product_callout(k, topic):
     p = PRODUCTS[k]
-    return (f'<aside class="post-product p-{k}"><img src="{p["img"]}" alt="Упаковка HUMESS {p["name"]}" width="80" height="80" loading="lazy">'
+    return (f'<aside class="post-product p-{k}"><img src="{thumb(p["img"])}" alt="Упаковка HUMESS {p["name"]}" width="80" height="80" loading="lazy">'
             f'<div><span class="kicker" style="color:var(--tone)">Що покаже ДНК-тест</span><b>{p["name"]} · {p["n"]}</b>'
             f'<p>{topic}</p><a class="btn primary sm" href="{k}.html">Детальніше про {p["name"]}</a></div></aside>')
 

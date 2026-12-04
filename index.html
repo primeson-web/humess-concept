@@ -7,9 +7,8 @@
 <meta name="theme-color" content="#ffffff">
 <title>HUMESS · ДНК-тести</title>
 <meta name="description" content="ДНК-тести HUMESS: Wellness, Disease, Complex. Зразок слини вдома, звіт і консультація лікаря.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/montserrat-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(assets/fonts/montserrat-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; } @font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(assets/fonts/montserrat-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; } @font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(assets/fonts/montserrat-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; } @font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(assets/fonts/montserrat-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }</style>
 <link rel="stylesheet" href="assets/site.css">
 <style>/* Головна: hero з 3D-коробкою, вкладками пакетів і живим фоном */
 .hero{position:relative;border-radius:24px;overflow:hidden;isolation:isolate;background:var(--mist)}
@@ -108,7 +107,7 @@
 <body>
 <div class="frame">
   <header class="top">
-    <a href="index.html" aria-label="HUMESS — на головну"><img class="logo" src="assets/humess-logo-brand-web.png" alt="HUMESS" width="120" height="30"></a>
+    <a href="index.html" aria-label="HUMESS — на головну"><img class="logo" src="assets/humess-logo-brand.webp" alt="HUMESS" width="120" height="30"></a>
     <nav aria-label="Основна навігація"><a href="index.html#packs" aria-current="page">Продукти</a><a href="pricing.html">Ціни</a><a href="about.html">Про нас</a><a href="laboratories.html">Лабораторії</a><a href="blog.html">Блог</a><a href="contacts.html">Контакти</a></nav>
     <div class="tel"><a href="tel:+380984045533">+380 (98) 404 55 33</a><small>Пн–Пт з 10:00 до 18:30</small></div>
     <a class="btn primary head-cta" href="#consult">Безкоштовна консультація</a>
@@ -137,7 +136,7 @@
         <div class="box" id="box" aria-hidden="true">
           <div class="face front">
             <span class="tag" data-f="tag"></span>
-            <img class="blogo" src="assets/humess-logo-white-web.png" alt="">
+            <img class="blogo" src="assets/humess-logo-white.webp" alt="">
             <div class="slogan">ОДИН ТЕСТ – ЗМІНИ НА ВСЕ ЖИТТЯ</div>
             <svg class="strands"></svg>
             <div class="gloss"></div>
@@ -171,19 +170,19 @@
     <p class="sub">Оберіть своє питання — підкажемо, який пакет на нього відповість.</p>
     <div class="rail">
       <a class="goal p-complex" href="complex.html">
-        <div class="photo"><img src="assets/b/kit.jpg" alt="Набір HUMESS у руках" loading="lazy" width="360" height="480"><span class="chip">COMPLEX</span></div>
+        <div class="photo"><img src="assets/b/kit.webp" alt="Набір HUMESS у руках" loading="lazy" width="360" height="480"><span class="chip">COMPLEX</span></div>
         <div class="body"><h3>Що моя ДНК може розповісти про здоров’я?</h3><span class="go">Повна картина · Complex <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></div></a>
       <a class="goal p-wellness" href="wellness.html">
-        <div class="photo"><img src="assets/b/vitamins.jpg" alt="Вітаміни на долоні" loading="lazy" width="360" height="480"><span class="chip">WELLNESS</span></div>
+        <div class="photo"><img src="assets/b/vitamins.webp" alt="Вітаміни на долоні" loading="lazy" width="360" height="480"><span class="chip">WELLNESS</span></div>
         <div class="body"><h3>Хочу розібратися з вітамінами</h3><span class="go">Що покаже Wellness <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></div></a>
       <a class="goal p-wellness" href="wellness.html">
-        <div class="photo"><img src="assets/b/weight.jpg" alt="Контроль ваги" loading="lazy" width="360" height="480"><span class="chip">WELLNESS</span></div>
+        <div class="photo"><img src="assets/b/weight.webp" alt="Контроль ваги" loading="lazy" width="360" height="480"><span class="chip">WELLNESS</span></div>
         <div class="body"><h3>Хочу схуднути або набрати вагу</h3><span class="go">Що покаже Wellness <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></div></a>
       <a class="goal p-wellness" href="wellness.html">
-        <div class="photo"><img src="assets/b/sport.jpg" alt="Тренування" loading="lazy" width="360" height="480"><span class="chip">WELLNESS</span></div>
+        <div class="photo"><img src="assets/b/sport.webp" alt="Тренування" loading="lazy" width="360" height="480"><span class="chip">WELLNESS</span></div>
         <div class="body"><h3>Хочу підібрати навантаження під себе</h3><span class="go">Що покаже Wellness <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></div></a>
       <a class="goal p-disease" href="disease.html">
-        <div class="photo"><img src="assets/b/tube.jpg" alt="Пробірка зі зразком слини" loading="lazy" width="1240" height="1120"><span class="chip">DISEASE</span></div>
+        <div class="photo"><img src="assets/b/tube.webp" alt="Пробірка зі зразком слини" loading="lazy" width="1240" height="1120"><span class="chip">DISEASE</span></div>
         <div class="body"><h3>У родині були хвороби. Що це означає для мене?</h3><span class="go">Що покаже Disease <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></div></a>
     </div>
     <div class="pager" aria-hidden="true"></div>
@@ -192,7 +191,7 @@
   <section class="sec" id="packs">
     <h2>Три пакети — три кольори</h2>
     <p class="sub">Кожен продукт впізнається за кольором упаковки.</p>
-    <div class="packs"><a class="pack p-wellness" href="wellness.html"><div class="shot"><img src="assets/b/wellness.png" alt="Упаковка HUMESS Wellness" loading="lazy" width="320" height="320"></div><div class="txt"><h3>Wellness</h3><span class="n">238 ПОКАЗНИКІВ</span><p>Харчування, вітаміни та тренування під ваш генотип.</p><span class="price">16 900 грн</span></div><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="btn primary cta">Детальніше</span></a><a class="pack p-disease" href="disease.html"><div class="shot"><img src="assets/b/disease.png" alt="Упаковка HUMESS Disease" loading="lazy" width="320" height="320"></div><div class="txt"><h3>Disease</h3><span class="n">124–128 ПОКАЗНИКІВ</span><p>Генетична схильність до розвитку захворювань.</p><span class="price">16 900 грн</span></div><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="btn primary cta">Детальніше</span></a><a class="pack p-complex" href="complex.html"><div class="shot"><img src="assets/b/complex.png" alt="Упаковка HUMESS Complex" loading="lazy" width="320" height="320"></div><div class="txt"><h3>Complex</h3><span class="n">361–365 ПОКАЗНИКІВ</span><p>Wellness + Disease — усі генетичні дані в одному пакеті.</p><span class="price">23 600 грн</span></div><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="btn primary cta">Детальніше</span></a></div>
+    <div class="packs"><a class="pack p-wellness" href="wellness.html"><div class="shot"><img src="assets/b/wellness.webp" alt="Упаковка HUMESS Wellness" loading="lazy" width="320" height="320"></div><div class="txt"><h3>Wellness</h3><span class="n">238 ПОКАЗНИКІВ</span><p>Харчування, вітаміни та тренування під ваш генотип.</p><span class="price">16 900 грн</span></div><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="btn primary cta">Детальніше</span></a><a class="pack p-disease" href="disease.html"><div class="shot"><img src="assets/b/disease.webp" alt="Упаковка HUMESS Disease" loading="lazy" width="320" height="320"></div><div class="txt"><h3>Disease</h3><span class="n">124–128 ПОКАЗНИКІВ</span><p>Генетична схильність до розвитку захворювань.</p><span class="price">16 900 грн</span></div><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="btn primary cta">Детальніше</span></a><a class="pack p-complex" href="complex.html"><div class="shot"><img src="assets/b/complex.webp" alt="Упаковка HUMESS Complex" loading="lazy" width="320" height="320"></div><div class="txt"><h3>Complex</h3><span class="n">361–365 ПОКАЗНИКІВ</span><p>Wellness + Disease — усі генетичні дані в одному пакеті.</p><span class="price">23 600 грн</span></div><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="btn primary cta">Детальніше</span></a></div>
   </section>
 
   <section class="sec" id="how">
@@ -269,7 +268,7 @@
 <footer class="footer" id="contacts">
   <div class="frame">
     <div class="contacts">
-      <img class="logo" src="assets/humess-logo-white-web.png" alt="HUMESS" width="104" height="26">
+      <img class="logo" src="assets/humess-logo-white.webp" alt="HUMESS" width="104" height="26">
       <a class="ph" href="tel:+380984045533">+380 (98) 404 55 33</a>
       <span>Пн–Пт з 10:00 до 18:30</span>
       <a href="mailto:health@humess.com">health@humess.com</a>
@@ -297,11 +296,11 @@
 
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Меню" aria-hidden="true">
   <div class="bar">
-    <img class="logo" src="assets/humess-logo-brand-web.png" alt="HUMESS" width="96" height="24">
+    <img class="logo" src="assets/humess-logo-brand.webp" alt="HUMESS" width="96" height="24">
     <button class="icon-btn" id="menuClose" aria-label="Закрити меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <p class="label">Продукти</p>
-  <div class="prods"><a class="prod p-wellness" href="wellness.html"><img src="assets/b/wellness.png" alt=""><span><b>Wellness</b><small>238 ПОКАЗНИКІВ</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="prod p-disease" href="disease.html"><img src="assets/b/disease.png" alt=""><span><b>Disease</b><small>124–128 ПОКАЗНИКІВ</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="prod p-complex" href="complex.html"><img src="assets/b/complex.png" alt=""><span><b>Complex</b><small>361–365 ПОКАЗНИКІВ</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="prod p-care" href="care.html"><span class="sw"></span><span><b>Ведення з лікарем</b><small>ПРОГРАМА ~2 МІСЯЦІ</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
+  <div class="prods"><a class="prod p-wellness" href="wellness.html"><img src="assets/b/wellness-s.webp" alt="" width="48" height="48" loading="lazy"><span><b>Wellness</b><small>238 ПОКАЗНИКІВ</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="prod p-disease" href="disease.html"><img src="assets/b/disease-s.webp" alt="" width="48" height="48" loading="lazy"><span><b>Disease</b><small>124–128 ПОКАЗНИКІВ</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="prod p-complex" href="complex.html"><img src="assets/b/complex-s.webp" alt="" width="48" height="48" loading="lazy"><span><b>Complex</b><small>361–365 ПОКАЗНИКІВ</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="prod p-care" href="care.html"><span class="sw"></span><span><b>Ведення з лікарем</b><small>ПРОГРАМА ~2 МІСЯЦІ</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
   <nav class="links" aria-label="Меню"><a href="pricing.html">Ціни<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a href="about.html">Про нас<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a href="laboratories.html">Лабораторії<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a href="blog.html">Блог<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a href="index.html#faq">Питання та відповіді<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a href="contacts.html">Контакти<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></nav>
   <div class="foot">
     <a class="btn primary" href="#consult">Безкоштовна консультація</a>
@@ -318,6 +317,11 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  // економний режим: «Заощадження трафіку», повільний інтернет або слабкий телефон —
+  // фон не рухається і перемальовується лише під час зміни пакета
+  const net = navigator.connection || {};
+  const calm = reduce || net.saveData === true || /(^|-)2g$/.test(net.effectiveType || '') || (navigator.deviceMemory || 8) <= 2;
+  let dirty = true;
 
   const STATES = {
     complex: {
@@ -408,6 +412,7 @@
   const ctx = cv.getContext('2d');
   let W = 0, H = 0, dpr = 1, mob = true, sTop = .5, sBot = .8;
   function resize(){
+    dirty = true;
     mob = innerWidth < 1000;
     dpr = Math.min(devicePixelRatio || 1, mob ? 1.5 : 2);
     W = hero.clientWidth; H = hero.clientHeight;
@@ -458,7 +463,7 @@
       const u = i / (o.n - 1);
       const x = o.x0 + (o.x1 - o.x0) * u, yc = o.y0 + (o.y1 - o.y0) * u;
       const t = o.phase + i * .38, s = Math.sin(t), dpt = Math.cos(t);
-      const sway = reduce ? 0 : Math.sin(now * .0008 + i * .5) * 3;
+      const sway = calm ? 0 : Math.sin(now * .0008 + i * .5) * 3;
       const [ax, ay] = displace(x + sway, yc + o.A * s, now);
       const [bx, by] = displace(x - sway * .5, yc - o.A * s, now);
       const k = (dpt + 1) / 2;
@@ -504,16 +509,17 @@
     if (visible){
       const sp = Math.min(1, (now - spinStart) / SPIN_MS);
       const spin = sp < 1 ? 360 * ease(sp) * spinDir : 0;
-      const fl = reduce ? 0 : Math.sin(now / 1500) * 6;
-      const idle = (reduce || finePointer) ? 0 : Math.sin(now / 2600) * 9;
+      const fl = calm ? 0 : Math.sin(now / 1500) * 6;
+      const idle = (calm || finePointer) ? 0 : Math.sin(now / 2600) * 9;
       box.style.transform = `translateY(${fl}px) rotateX(${-9 - mouse.ny * 8}deg) rotateY(${-24 + idle + mouse.nx * 14 + spin}deg)`;
     }
 
-    while (ripples.length && now - ripples[0].t > 1400) ripples.shift();
+    while (ripples.length && now - ripples[0].t > 1400){ ripples.shift(); dirty = true; }
 
     // телефон: фон ~30 кадрів/с — економія батареї
     if (!visible || !W || (mob && now - lastDraw < 32)) return;
-    lastDraw = now;
+    if (calm && k >= 1 && !ripples.length && !dirty) return;
+    dirty = false; lastDraw = now;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const g = mob ? ctx.createLinearGradient(0, H * sTop, W, H * sBot) : ctx.createLinearGradient(0, H * .2, W, H * .8);
     [0, .3, .55, .76, 1].forEach((p, i) => g.addColorStop(p, rgb(cur[i])));
@@ -544,13 +550,13 @@
 
     ctx.fillStyle = '#fff';
     for (const p of parts){
-      if (!reduce){ p.y -= p.v * dt * (mob ? 2 : 1); if (p.y < -.02){ p.y = 1.02; p.x = Math.random(); } }
+      if (!calm){ p.y -= p.v * dt * (mob ? 2 : 1); if (p.y < -.02){ p.y = 1.02; p.x = Math.random(); } }
       const vis = mob ? (p.y > sTop && p.y < sBot ? 1 : 0) : (p.x > .45 ? 1 : 0);
-      if (vis) dot(p.x * W + Math.sin(now * .0006 + p.r * 9) * 8, p.y * H, p.r, p.a);
+      if (vis) dot(p.x * W + (calm ? 0 : Math.sin(now * .0006 + p.r * 9) * 8), p.y * H, p.r, p.a);
     }
     ctx.globalAlpha = 1;
 
-    const ph = reduce ? 0 : now;
+    const ph = calm ? 0 : now;
     if (mob){
       const yc = H * (sTop + sBot) / 2;
       helix({x0: -W * .1, y0: yc + H * .06, x1: W * 1.1, y1: yc - H * .07, n: 22, A: H * .045, phase: ph * .00035, alpha: .85, lw: 1.4, s: .75, fadeFrom: -1}, now);

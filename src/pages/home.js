@@ -2,6 +2,11 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  // економний режим: «Заощадження трафіку», повільний інтернет або слабкий телефон —
+  // фон не рухається і перемальовується лише під час зміни пакета
+  const net = navigator.connection || {};
+  const calm = reduce || net.saveData === true || /(^|-)2g$/.test(net.effectiveType || '') || (navigator.deviceMemory || 8) <= 2;
+  let dirty = true;
 
   const STATES = {
     complex: {
@@ -92,6 +97,7 @@
   const ctx = cv.getContext('2d');
   let W = 0, H = 0, dpr = 1, mob = true, sTop = .5, sBot = .8;
   function resize(){
+    dirty = true;
     mob = innerWidth < 1000;
     dpr = Math.min(devicePixelRatio || 1, mob ? 1.5 : 2);
     W = hero.clientWidth; H = hero.clientHeight;
@@ -142,7 +148,7 @@
       const u = i / (o.n - 1);
       const x = o.x0 + (o.x1 - o.x0) * u, yc = o.y0 + (o.y1 - o.y0) * u;
       const t = o.phase + i * .38, s = Math.sin(t), dpt = Math.cos(t);
-      const sway = reduce ? 0 : Math.sin(now * .0008 + i * .5) * 3;
+      const sway = calm ? 0 : Math.sin(now * .0008 + i * .5) * 3;
       const [ax, ay] = displace(x + sway, yc + o.A * s, now);
       const [bx, by] = displace(x - sway * .5, yc - o.A * s, now);
       const k = (dpt + 1) / 2;
@@ -188,16 +194,17 @@
     if (visible){
       const sp = Math.min(1, (now - spinStart) / SPIN_MS);
       const spin = sp < 1 ? 360 * ease(sp) * spinDir : 0;
-      const fl = reduce ? 0 : Math.sin(now / 1500) * 6;
-      const idle = (reduce || finePointer) ? 0 : Math.sin(now / 2600) * 9;
+      const fl = calm ? 0 : Math.sin(now / 1500) * 6;
+      const idle = (calm || finePointer) ? 0 : Math.sin(now / 2600) * 9;
       box.style.transform = `translateY(${fl}px) rotateX(${-9 - mouse.ny * 8}deg) rotateY(${-24 + idle + mouse.nx * 14 + spin}deg)`;
     }
 
-    while (ripples.length && now - ripples[0].t > 1400) ripples.shift();
+    while (ripples.length && now - ripples[0].t > 1400){ ripples.shift(); dirty = true; }
 
     // телефон: фон ~30 кадрів/с — економія батареї
     if (!visible || !W || (mob && now - lastDraw < 32)) return;
-    lastDraw = now;
+    if (calm && k >= 1 && !ripples.length && !dirty) return;
+    dirty = false; lastDraw = now;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const g = mob ? ctx.createLinearGradient(0, H * sTop, W, H * sBot) : ctx.createLinearGradient(0, H * .2, W, H * .8);
     [0, .3, .55, .76, 1].forEach((p, i) => g.addColorStop(p, rgb(cur[i])));
@@ -228,13 +235,13 @@
 
     ctx.fillStyle = '#fff';
     for (const p of parts){
-      if (!reduce){ p.y -= p.v * dt * (mob ? 2 : 1); if (p.y < -.02){ p.y = 1.02; p.x = Math.random(); } }
+      if (!calm){ p.y -= p.v * dt * (mob ? 2 : 1); if (p.y < -.02){ p.y = 1.02; p.x = Math.random(); } }
       const vis = mob ? (p.y > sTop && p.y < sBot ? 1 : 0) : (p.x > .45 ? 1 : 0);
-      if (vis) dot(p.x * W + Math.sin(now * .0006 + p.r * 9) * 8, p.y * H, p.r, p.a);
+      if (vis) dot(p.x * W + (calm ? 0 : Math.sin(now * .0006 + p.r * 9) * 8), p.y * H, p.r, p.a);
     }
     ctx.globalAlpha = 1;
 
-    const ph = reduce ? 0 : now;
+    const ph = calm ? 0 : now;
     if (mob){
       const yc = H * (sTop + sBot) / 2;
       helix({x0: -W * .1, y0: yc + H * .06, x1: W * 1.1, y1: yc - H * .07, n: 22, A: H * .045, phase: ph * .00035, alpha: .85, lw: 1.4, s: .75, fadeFrom: -1}, now);
