@@ -6,7 +6,7 @@
  * - Стилі, скрипти, шрифти, картинки: одразу з кешу, оновлення у фоні.
  * - Нова збірка = нова VERSION: старий кеш видаляється, базові файли завантажуються наново.
  */
-const VERSION = '04a4b2ff13';
+const VERSION = '2aecd247be';
 const CACHE = 'humess-' + VERSION;
 const PRECACHE = ["./", "index.html", "offline.html", "wellness.html", "disease.html", "complex.html", "contacts.html", "assets/site.css", "assets/site.js", "assets/fonts/montserrat-cyrillic.woff2", "assets/fonts/montserrat-latin.woff2", "assets/humess-logo-brand.webp", "assets/humess-logo-white.webp", "assets/b/wellness.webp", "assets/b/wellness-s.webp", "assets/b/disease.webp", "assets/b/disease-s.webp", "assets/b/complex.webp", "assets/b/complex-s.webp"];
 const NET_TIMEOUT = 3000;

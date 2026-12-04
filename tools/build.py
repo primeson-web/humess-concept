@@ -648,7 +648,7 @@ PRECACHE = ["./", "index.html", "offline.html", "wellness.html", "disease.html",
 def service_worker():
     import hashlib
     h = hashlib.sha1()
-    for f in sorted(list(ROOT.glob("*.html")) + [x for x in (ROOT / "assets").rglob("*") if x.is_file()]):
+    for f in sorted(list(ROOT.glob("*.html")) + [x for x in (ROOT / "assets").rglob("*") if x.is_file()] + [ROOT / "tools" / "sw.template.js"]):
         h.update(f.name.encode()); h.update(f.read_bytes())
     for u in PRECACHE:
         assert u == "./" or (ROOT / u).exists(), u
