@@ -405,31 +405,40 @@ ARTICLES = [
     dict(slug="blog-histamin", cat="food", product="wellness", date="2026-12-02", updated="2026-12-04",
          title="Гістамін і харчування: чому ті самі продукти переносяться по-різному",
          lead="Сир, вино чи квашена капуста одним не шкодять, а в інших викликають головний біль і почервоніння. Розбираємося, до чого тут гістамін і ферменти, що його розщеплюють.",
-         cover="Ілюстрація до статті про гістамін: нитки ДНК на зеленому фоні Wellness"),
+         cover="Ферментовані продукти на кухонному столі: квашена капуста, соління, соуси",
+         img="https://www.humess.com/images/blog/histamin-i-kharchuvannya-vid-choho-zalezhyt-indyvidualna-perenosymist-produktiv/image3-73fe897740262a82.png"),
     dict(slug="blog-temniye-v-ochakh", cat="body", product="complex", date="2026-12-01", updated="2026-12-04",
          title="Чому темніє в очах, коли різко встаєш",
          lead="Кілька секунд «мушок» і запаморочення після підйому з ліжка — знайоме багатьом. Пояснюємо, що відбувається з тиском і коли це привід піти до лікаря.",
-         cover="Ілюстрація до статті про запаморочення: нитки ДНК на кольоровому фоні"),
+         cover="Жінка сидить на ліжку і тримається за голову після різкого підйому",
+         img="https://www.humess.com/images/blog/chomu-pislya-rizkoho-pidyomu-z-lizhka-temniye-v-ochakh/image4-eeb0f473eb32336f.png"),
     dict(slug="blog-povtoryty-dnk-test", cat="dna", product="complex", date="2026-11-28", updated="2026-12-04",
          title="Чи потрібно повторювати ДНК-тест?",
          lead="Аналіз крові здають регулярно, а ДНК-тест — один раз. Чому так і що робити з результатами, коли змінюються ваші цілі.",
-         cover="Ілюстрація до статті про ДНК-тест: нитки ДНК на фоні кольорів Complex"),
+         cover="Пробірка зі зразком слини в руці, поруч набір HUMESS",
+         img="assets/b/tube.jpg"),
 ]
 # Інші статті зі списку блогу клієнта (лише заголовки — ведуть на оригінал)
-ORIGINAL_POSTS = [
-    ("Чому деякі люди частіше прокидаються від власного хропіння?", "risk", "2026-12-03"),
-    ("Чому запах парфумів для одних приємний, а для інших нестерпний?", "body", "2026-11-24"),
-    ("Чому деякі люди частіше стискають щелепи, навіть не помічаючи цього?", "risk", "2026-11-23"),
-    ("Гостра їжа: чому в одних людей виникає відчуття жару, а в інших — ні?", "food", "2026-11-19"),
-    ("Чому після однакових фізичних навантажень одні люди більше пітніють?", "body", "2026-11-18"),
-    ("Чому одні люди краще розрізняють відтінки кольорів?", "risk", "2026-11-12"),
+ORIGINAL_POSTS = [  # (заголовок, категорія, дата, slug на humess.com, фото, alt)
+    ("Чому деякі люди частіше прокидаються від власного хропіння?", "risk", "2026-12-03", "chomu-deyaki-lyudy-chastishe-prokydayutsya-vid-vlasnoho-khropinnya", "image4-47c5e29e11de82d8.png", "Чоловік спить на спині з відкритим ротом і хропе"),
+    ("Чому запах парфумів для одних приємний, а для інших нестерпний?", "body", "2026-11-24", "chomu-zapakh-parfumiv-dlya-odnykh-pryyemnyy-a-dlya-inshykh-nesterpnyy", "image3-cec3446f15a62781.png", "Вітрина магазину парфумів з флаконами на полицях"),
+    ("Чому деякі люди частіше стискають щелепи, навіть не помічаючи цього?", "risk", "2026-11-23", "chomu-deyaki-lyudy-chastishe-styskayut-shchelepy-navit-ne-pomichayuchy-tsoho", "image3-bac4fc9f730fd6c4.png", "Жінка тримається руками за щелепу від болю"),
+    ("Гостра їжа: чому в одних людей виникає відчуття жару, а в інших — ні?", "food", "2026-11-19", "hostra-yizha-chomu-v-odnykh-lyudey-vynykaye-vidchuttya-zharu-a-v-inshykh-ni", "image2-326a8d4c94cf5403.webp", "Руки нарізають гострий перець чилі на дошці"),
+    ("Чому після однакових фізичних навантажень одні люди більше пітніють?", "body", "2026-11-18", "chomu-pislya-odnakovykh-fizychnykh-navantazhen-odni-lyudy-bilshe-pitniyut", "image1-828687f31f850b6d.webp", "Чоловік після пробіжки витирає піт рушником на стадіоні"),
+    ("Чому одні люди краще розрізняють відтінки кольорів?", "risk", "2026-11-12", "chomu-odni-lyudy-krashche-rozriznyayut-vidtinky-koloriv", "image1-986f0782193f4c7d.png", "Жінка розглядає палітру зелених відтінків"),
 ]
+def original_item(t):
+    title, cat, date, slug, img, alt = t
+    return dict(title=title, cat=cat, date=date, href=f"{SITE}/blog/{slug}/", img=f"https://www.humess.com/images/blog/{slug}/{img}", cover=alt)
 
 def read_minutes(html_text):
     words = len(re.sub(r"<[^>]+>", " ", html_text).split())
     return max(1, math.ceil(words / 180))
 
-def cover(pack, label, cls="cover"):
+def cover(pack, label, cls="cover", img=None, eager=False):
+    if img:
+        load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+        return f'<div class="{cls} photo p-{pack}"><img src="{img}" alt="{html.escape(label)}" {load} decoding="async"></div>'
     return f'<div class="{cls} p-{pack}" role="img" aria-label="{html.escape(label)}"><svg class="strands" aria-hidden="true"></svg></div>'
 
 def post_card(a, big=False):
@@ -440,7 +449,7 @@ def post_card(a, big=False):
     badge = '<span class="chip ext">humess.com</span>' if ext else ""
     tgt = ' target="_blank" rel="noopener"' if ext else ""
     return (f'<a class="post-card{" feat" if big else ""}" href="{a.get("href", a.get("slug", "") + ".html")}"{tgt} data-cat="{a["cat"]}" data-title="{html.escape(a["title"].lower())}">'
-            f'{cover(pack, a.get("cover", a["title"]))}'
+            f'{cover(pack, a.get("cover", a["title"]), img=a.get("img"))}'
             f'<div class="pc-body"><span class="chip tone p-{pack}">{name}</span>{badge}<h3>{a["title"]}</h3>'
             f'{"<p>" + a["lead"] + "</p>" if a.get("lead") else ""}<span class="pc-meta">{meta}</span></div></a>')
 
@@ -467,7 +476,7 @@ def article_page(a):
     others = [o for o in ARTICLES if o["slug"] != a["slug"]]
     for o in others:
         o.setdefault("mins", read_minutes((SRC / "articles" / f"{o['slug']}.html").read_text(encoding="utf-8")))
-    rel = [dict(o) for o in others] + [dict(title=ORIGINAL_POSTS[0][0], cat=ORIGINAL_POSTS[0][1], date=ORIGINAL_POSTS[0][2], href=f"{SITE}/blog/")]
+    rel = [dict(o) for o in others] + [original_item(ORIGINAL_POSTS[0])]
     url = f"https://primeson-web.github.io/humess-concept/{a['slug']}.html"
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["lead"],
           "datePublished": a["date"], "dateModified": a["updated"], "inLanguage": "uk", "articleSection": name,
@@ -486,7 +495,7 @@ def article_page(a):
         <span class="dates"><span>Опубліковано: <time datetime="{a['date']}">{ua_date(a['date'])}</time></span><span>Оновлено: <time datetime="{a['updated']}">{ua_date(a['updated'])}</time></span><span>{mins} хв читання</span></span>
       </div>
     </header>
-    <figure class="post-cover">{cover(pack, a['cover'], 'cover wide')}<figcaption>{a['cover']}</figcaption></figure>
+    <figure class="post-cover">{cover(pack, a['cover'], 'cover wide', img=a.get('img'), eager=True)}<figcaption>{a['cover']}</figcaption></figure>
     <div class="post-grid">
       <aside class="post-toc">
         <details open><summary>Зміст статті<i></i></summary><ol>{toc}</ol></details>
@@ -520,7 +529,7 @@ def article_page(a):
 def blog_index():
     for a in ARTICLES:
         a["mins"] = read_minutes((SRC / "articles" / f"{a['slug']}.html").read_text(encoding="utf-8"))
-    items = [dict(a) for a in ARTICLES] + [dict(title=t, cat=c, date=d, href=f"{SITE}/blog/") for t, c, d in ORIGINAL_POSTS]
+    items = [dict(a) for a in ARTICLES] + [original_item(t) for t in ORIGINAL_POSTS]
     items.sort(key=lambda x: x["date"], reverse=True)
     counts = {k: sum(1 for i in items if i["cat"] == k) for k in BLOG_CATS}
     chips = f'<button class="fchip" data-f="all" aria-pressed="true">Усі статті <b>{len(items)}</b></button>' + "".join(
@@ -548,7 +557,7 @@ def blog_index():
       {''.join(post_card(r) for r in rest)}
     </div>
     <p class="empty" id="empty" hidden>Нічого не знайшли. Спробуйте інше слово або <button type="button" id="reset">покажіть усі статті</button>.</p>
-    <p class="demo-note">Прототип: 3 статті перенесено як приклад (з позначкою часу читання). Решта — заголовки з поточного блогу, ведуть на humess.com.</p>
+    <p class="demo-note">Прототип: 3 статті зроблено в новому шаблоні (з часом читання). Решта — статті з поточного блогу з їхніми фото, ведуть на humess.com.</p>
   </section>
 """
     js = """

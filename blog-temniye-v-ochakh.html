@@ -15,7 +15,12 @@
 .cover{position:relative;overflow:hidden;background:var(--g);aspect-ratio:16/10}
 .cover::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0) 40%)}
 .cover .strands{position:absolute;left:0;right:0;bottom:0;width:100%;height:62%}
-.cover.wide{aspect-ratio:16/7;border-radius:var(--r-card)}
+.cover.wide{aspect-ratio:16/9;border-radius:var(--r-card)}
+.cover.photo{background:#EEF2F5}
+.cover.photo::before{display:none}
+.cover.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover.photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--g)}
+.cover.wide.photo::after{display:none}
 
 /* ---------- Список ---------- */
 .search{display:flex;align-items:center;gap:10px;margin-top:18px;height:52px;padding:0 16px;border-radius:var(--r-pill);background:#fff;border:1.5px solid var(--edge);max-width:520px}
@@ -113,6 +118,7 @@
   .post-head{padding-top:28px}
   .post-head h1{font-size:46px}
   .post-head .lead{font-size:18px}
+  .cover.wide{aspect-ratio:21/9}
   .post-meta{grid-template-columns:auto 1fr;align-items:center}
   .dates{justify-content:flex-end}
   .post-grid{grid-template-columns:260px minmax(0,720px);gap:56px;margin-top:36px}
@@ -145,7 +151,7 @@
         <span class="dates"><span>Опубліковано: <time datetime="2026-12-01">1 грудня 2026</time></span><span>Оновлено: <time datetime="2026-12-04">4 грудня 2026</time></span><span>2 хв читання</span></span>
       </div>
     </header>
-    <figure class="post-cover"><div class="cover wide p-wellness" role="img" aria-label="Ілюстрація до статті про запаморочення: нитки ДНК на кольоровому фоні"><svg class="strands" aria-hidden="true"></svg></div><figcaption>Ілюстрація до статті про запаморочення: нитки ДНК на кольоровому фоні</figcaption></figure>
+    <figure class="post-cover"><div class="cover wide photo p-wellness"><img src="https://www.humess.com/images/blog/chomu-pislya-rizkoho-pidyomu-z-lizhka-temniye-v-ochakh/image4-eeb0f473eb32336f.png" alt="Жінка сидить на ліжку і тримається за голову після різкого підйому" fetchpriority="high" decoding="async"></div><figcaption>Жінка сидить на ліжку і тримається за голову після різкого підйому</figcaption></figure>
     <div class="post-grid">
       <aside class="post-toc">
         <details open><summary>Зміст статті<i></i></summary><ol><li><a href="#shcho-vidbuvayetsya">Що відбувається з тиском</a></li><li><a href="#chomu-chastishe">Чому в одних людей це буває частіше</a></li><li><a href="#yak-vstavaty">Як вставати, щоб не темніло в очах</a></li><li><a href="#likar">Коли звернутися до лікаря</a></li></ol></details>
@@ -197,7 +203,7 @@
 
   <section class="sec">
     <h2>Читайте також</h2>
-    <div class="rail posts" style="--cols:3;margin-top:20px"><a class="post-card" href="blog-histamin.html" data-cat="food" data-title="гістамін і харчування: чому ті самі продукти переносяться по-різному"><div class="cover p-wellness" role="img" aria-label="Ілюстрація до статті про гістамін: нитки ДНК на зеленому фоні Wellness"><svg class="strands" aria-hidden="true"></svg></div><div class="pc-body"><span class="chip tone p-wellness">Харчування і травлення</span><h3>Гістамін і харчування: чому ті самі продукти переносяться по-різному</h3><p>Сир, вино чи квашена капуста одним не шкодять, а в інших викликають головний біль і почервоніння. Розбираємося, до чого тут гістамін і ферменти, що його розщеплюють.</p><span class="pc-meta">2 грудня 2026 · 2 хв читання</span></div></a><a class="post-card" href="blog-povtoryty-dnk-test.html" data-cat="dna" data-title="чи потрібно повторювати днк-тест?"><div class="cover p-complex" role="img" aria-label="Ілюстрація до статті про ДНК-тест: нитки ДНК на фоні кольорів Complex"><svg class="strands" aria-hidden="true"></svg></div><div class="pc-body"><span class="chip tone p-complex">Про ДНК-тест</span><h3>Чи потрібно повторювати ДНК-тест?</h3><p>Аналіз крові здають регулярно, а ДНК-тест — один раз. Чому так і що робити з результатами, коли змінюються ваші цілі.</p><span class="pc-meta">28 листопада 2026 · 2 хв читання</span></div></a><a class="post-card" href="https://www.humess.com/blog/" target="_blank" rel="noopener" data-cat="risk" data-title="чому деякі люди частіше прокидаються від власного хропіння?"><div class="cover p-disease" role="img" aria-label="Чому деякі люди частіше прокидаються від власного хропіння?"><svg class="strands" aria-hidden="true"></svg></div><div class="pc-body"><span class="chip tone p-disease">Ризики та схильності</span><span class="chip ext">humess.com</span><h3>Чому деякі люди частіше прокидаються від власного хропіння?</h3><span class="pc-meta">3 грудня 2026</span></div></a></div>
+    <div class="rail posts" style="--cols:3;margin-top:20px"><a class="post-card" href="blog-histamin.html" data-cat="food" data-title="гістамін і харчування: чому ті самі продукти переносяться по-різному"><div class="cover photo p-wellness"><img src="https://www.humess.com/images/blog/histamin-i-kharchuvannya-vid-choho-zalezhyt-indyvidualna-perenosymist-produktiv/image3-73fe897740262a82.png" alt="Ферментовані продукти на кухонному столі: квашена капуста, соління, соуси" loading="lazy" decoding="async"></div><div class="pc-body"><span class="chip tone p-wellness">Харчування і травлення</span><h3>Гістамін і харчування: чому ті самі продукти переносяться по-різному</h3><p>Сир, вино чи квашена капуста одним не шкодять, а в інших викликають головний біль і почервоніння. Розбираємося, до чого тут гістамін і ферменти, що його розщеплюють.</p><span class="pc-meta">2 грудня 2026 · 2 хв читання</span></div></a><a class="post-card" href="blog-povtoryty-dnk-test.html" data-cat="dna" data-title="чи потрібно повторювати днк-тест?"><div class="cover photo p-complex"><img src="assets/b/tube.jpg" alt="Пробірка зі зразком слини в руці, поруч набір HUMESS" loading="lazy" decoding="async"></div><div class="pc-body"><span class="chip tone p-complex">Про ДНК-тест</span><h3>Чи потрібно повторювати ДНК-тест?</h3><p>Аналіз крові здають регулярно, а ДНК-тест — один раз. Чому так і що робити з результатами, коли змінюються ваші цілі.</p><span class="pc-meta">28 листопада 2026 · 2 хв читання</span></div></a><a class="post-card" href="https://www.humess.com/blog/chomu-deyaki-lyudy-chastishe-prokydayutsya-vid-vlasnoho-khropinnya/" target="_blank" rel="noopener" data-cat="risk" data-title="чому деякі люди частіше прокидаються від власного хропіння?"><div class="cover photo p-disease"><img src="https://www.humess.com/images/blog/chomu-deyaki-lyudy-chastishe-prokydayutsya-vid-vlasnoho-khropinnya/image4-47c5e29e11de82d8.png" alt="Чоловік спить на спині з відкритим ротом і хропе" loading="lazy" decoding="async"></div><div class="pc-body"><span class="chip tone p-disease">Ризики та схильності</span><span class="chip ext">humess.com</span><h3>Чому деякі люди частіше прокидаються від власного хропіння?</h3><span class="pc-meta">3 грудня 2026</span></div></a></div>
     <div class="pager" aria-hidden="true"></div>
   </section>
 
