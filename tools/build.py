@@ -613,5 +613,51 @@ def build():
         page(out, title, desc, active, body, extra_css=css, extra_js=js,
              with_consult=(name != "design-system"), chrome=(name != "design-system"))
 
+# ---------- офлайн ----------
+OFFLINE_BODY = f"""
+  <main class="offline">
+    <section class="wrap" style="padding:48px 0 64px;max-width:560px">
+      <h1>Немає з’єднання</h1>
+      <p class="lead">Схоже, інтернет зник або дуже повільний. Сторінки, які ви вже відкривали, працюють і без мережі.</p>
+      <div class="offline-actions" style="display:grid;gap:10px;margin:24px 0">
+        <button class="btn primary" type="button" onclick="location.reload()">Спробувати ще раз</button>
+        <a class="btn soft" href="tel:{TEL}">{I['phone']}Зателефонувати {PHONE}</a>
+      </div>
+      <h2 style="font-size:20px;margin-top:32px">Доступні без інтернету</h2>
+      <ul id="saved" style="padding-left:18px;line-height:2"></ul>
+    </section>
+  </main>"""
+OFFLINE_JS = """
+(async () => {
+  const ul = document.getElementById('saved'); if (!ul || !('caches' in window)) return;
+  const names = {'':'Головна','index.html':'Головна','wellness.html':'Wellness','disease.html':'Disease','complex.html':'Complex',
+    'pricing.html':'Ціни','contacts.html':'Контакти','about.html':'Про нас','laboratories.html':'Лабораторії','care.html':'Ведення з лікарем','blog.html':'Блог','dna-finder.html':'Підбір тесту'};
+  const seen = new Set();
+  for (const k of await caches.keys()) for (const r of await (await caches.open(k)).keys()){
+    const f = new URL(r.url).pathname.split('/').pop();
+    if (!(f in names) || f === 'offline.html' || seen.has(names[f])) continue;
+    seen.add(names[f]); const li = document.createElement('li'); li.innerHTML = '<a href="' + (f || './') + '">' + names[f] + '</a>'; ul.appendChild(li);
+  }
+})();"""
+
+PRECACHE = ["./", "index.html", "offline.html", "wellness.html", "disease.html", "complex.html", "contacts.html",
+            "assets/site.css", "assets/site.js", "assets/fonts/montserrat-cyrillic.woff2", "assets/fonts/montserrat-latin.woff2",
+            "assets/humess-logo-brand.webp", "assets/humess-logo-white.webp"] + \
+           [f"assets/b/{k}{s}.webp" for k in ("wellness", "disease", "complex") for s in ("", "-s")]
+
+def service_worker():
+    import hashlib
+    h = hashlib.sha1()
+    for f in sorted(list(ROOT.glob("*.html")) + [x for x in (ROOT / "assets").rglob("*") if x.is_file()]):
+        h.update(f.name.encode()); h.update(f.read_bytes())
+    for u in PRECACHE:
+        assert u == "./" or (ROOT / u).exists(), u
+    sw = (ROOT / "tools" / "sw.template.js").read_text(encoding="utf-8")
+    sw = sw.replace("__VERSION__", h.hexdigest()[:10]).replace("__PRECACHE__", json.dumps(PRECACHE))
+    (ROOT / "sw.js").write_text(sw, encoding="utf-8")
+    print("built sw.js")
+
 if __name__ == "__main__":
     build()
+    page("offline.html", "Немає з’єднання · HUMESS", "Сторінка без інтернету.", "", OFFLINE_BODY, extra_js=OFFLINE_JS, with_consult=False)
+    service_worker()

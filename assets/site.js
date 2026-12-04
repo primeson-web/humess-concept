@@ -104,5 +104,10 @@
     try { await navigator.clipboard.writeText(location.href.split('#')[0]); const t = b.textContent; b.textContent = 'Скопійовано'; setTimeout(() => b.textContent = t, 1400); } catch(e){}
   }));
 
+  /* ---------- Офлайн-кеш: сторінки відкриваються й без інтернету (sw.js) ---------- */
+  if ('serviceWorker' in navigator && location.protocol === 'https:'){
+    addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+
   window.HUMESS = {drawStrands, setMenu, reduce};
 })();
