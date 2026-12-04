@@ -43,6 +43,13 @@
 .right::after{content:"";position:absolute;inset:0;background:rgba(0,20,40,.28)}
 .topf{width:var(--bw);height:var(--bd);top:calc((var(--bh) - var(--bd))/2);transform:rotateX(90deg) translateZ(calc(var(--bh)/2));background:linear-gradient(90deg,var(--a),var(--b))}
 .topf::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.25)}
+/* Невидимі в спокої грані — потрібні, щоб під час оберту коробка не була «порожньою» */
+.back{inset:0;transform:rotateY(180deg) translateZ(calc(var(--bd)/2));background:linear-gradient(225deg,var(--a) 0%,var(--b) 30%,var(--c) 55%,var(--d) 76%,var(--e) 100%);border-radius:4px}
+.back::after{content:"";position:absolute;inset:0;background:rgba(0,20,40,.18)}
+.left{width:var(--bd);height:var(--bh);left:calc((var(--bw) - var(--bd))/2);transform:rotateY(-90deg) translateZ(calc(var(--bw)/2));background:linear-gradient(180deg,var(--a),var(--c))}
+.left::after{content:"";position:absolute;inset:0;background:rgba(0,20,40,.12)}
+.bottom{width:var(--bw);height:var(--bd);top:calc((var(--bh) - var(--bd))/2);transform:rotateX(-90deg) translateZ(calc(var(--bh)/2));background:linear-gradient(90deg,var(--d),var(--e))}
+.bottom::after{content:"";position:absolute;inset:0;background:rgba(0,20,40,.35)}
 .front .gloss{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,0) 40%);pointer-events:none}
 .front .tag{position:absolute;right:10px;top:10px;background:#fff;color:var(--ink);font-size:6px;font-weight:800;letter-spacing:.12em;padding:3px 6px;border-radius:8px}
 .front .blogo{position:absolute;left:50%;top:40px;transform:translateX(-50%);width:76px}
@@ -134,8 +141,11 @@
             <svg class="strands"></svg>
             <div class="gloss"></div>
           </div>
+          <div class="face back"></div>
           <div class="face right"></div>
+          <div class="face left"></div>
           <div class="face topf"></div>
+          <div class="face bottom"></div>
         </div>
         <button class="nav-arrow next" id="next" aria-label="Наступний пакет"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
