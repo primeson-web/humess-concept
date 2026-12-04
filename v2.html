@@ -5,15 +5,15 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>HUMESS · Головна v2 (mobile-first)</title>
+<title>HUMESS · ДНК-тести</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* v2 — та сама дизайн-система V5, але верстка спершу під телефон (90% трафіку) */
+/* Дизайн-система HUMESS V5, верстка спершу під телефон (90% трафіку) */
 :root{
-  --ink:#003F70; --ink-2:#53687D; --ink-3:#8798A8;
-  --accent-dark:#16714B; --accent:#1E8F5E; --edge:#E4E8EC;
+  --ink:#003F70; --ink-2:#53687D; --ink-3:#8798A8; --navy:#0E2A44;
+  --accent-dark:#16714B; --accent:#1E8F5E; --edge:#E4E8EC; --mist:#F3F6FA;
   --brand-gradient:linear-gradient(96deg,#16714B 0%,#2AA872 52%,#85C776 100%);
   --ease:cubic-bezier(.16,1,.3,1);
   --a:#3A70A9; --b:#13A1C8; --c:#19945F; --d:#7FB13B; --e:#E29915;
@@ -25,38 +25,57 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{font:400 15px/1.6 Montserrat,system-ui,Arial,sans-serif;color:var(--ink-2);background:#fff;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,p{margin:0}
-button{font-family:inherit}
+button,input{font-family:inherit}
+svg{display:block}
 .frame{max-width:1400px;margin:0 auto;padding:0 16px}
-
-.concept{background:#003F70;color:#fff;text-align:center;font:700 11px/1.3 Montserrat,Arial,sans-serif;letter-spacing:.04em;padding:7px 12px}
-.concept a{text-decoration:underline;text-underline-offset:3px;opacity:.85}
+section[id],footer[id]{scroll-margin-top:12px}
 
 /* ---------- Шапка ---------- */
-.top{display:flex;align-items:center;gap:12px;height:60px;padding:0 4px}
+.top{display:flex;align-items:center;gap:10px;height:64px;padding:0 4px}
 .top .logo{height:24px;width:auto;display:block}
-.top nav{display:none}
-.top .tel{display:none}
-.top .call{margin-left:auto;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--edge);color:var(--ink)}
-.top .burger{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--edge);background:#fff;color:var(--ink);padding:0}
-.top svg{width:18px;height:18px}
+.top nav,.top .tel{display:none}
+.top .call{margin-left:auto}
+.icon-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--edge);background:#fff;color:var(--ink);padding:0;cursor:pointer}
+.icon-btn svg{width:18px;height:18px}
+.icon-btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
-/* ---------- HERO (мобільний за замовчуванням) ---------- */
-.hero{position:relative;border-radius:24px;overflow:hidden;isolation:isolate;background:#f3f6fa}
+/* ---------- Мобільне меню ---------- */
+.menu{position:fixed;inset:0;z-index:60;background:#fff;display:flex;flex-direction:column;padding:0 16px calc(16px + var(--safe-b));overflow-y:auto;overscroll-behavior:contain;
+  opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s ease,transform .35s var(--ease),visibility 0s linear .35s}
+.menu.open{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .35s var(--ease),visibility 0s}
+.menu .bar{display:flex;align-items:center;gap:10px;height:64px;padding:0 4px;flex:none}
+.menu .bar .icon-btn{margin-left:auto}
+.menu .label{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:14px 4px 10px}
+.menu .prods{display:grid;gap:8px}
+.menu .prod{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:18px;background:var(--mist)}
+.menu .prod img{width:48px;height:48px;border-radius:10px;object-fit:cover;flex:none}
+.menu .prod b{display:block;color:var(--ink);font-size:16px;font-weight:800;line-height:1.2}
+.menu .prod small{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--tone)}
+.menu .prod svg{margin-left:auto;width:16px;height:16px;color:var(--ink)}
+.menu .links{display:grid;margin-top:8px}
+.menu .links a{display:flex;align-items:center;justify-content:space-between;padding:15px 4px;border-bottom:1px solid var(--edge);color:var(--ink);font-size:18px;font-weight:700}
+.menu .links a svg{width:16px;height:16px;color:var(--ink-3)}
+.menu .foot{margin-top:auto;padding-top:22px;display:grid;gap:10px}
+.menu .foot .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.menu .hours{text-align:center;font-size:12px;color:var(--ink-3)}
+body.menu-open{overflow:hidden}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;border-radius:24px;overflow:hidden;isolation:isolate;background:var(--mist)}
 #bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
 .hero-in{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"tabs" "copy" "stage" "actions";padding:16px 18px 20px}
 
 .tabs{grid-area:tabs;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:4px;border-radius:40px;background:rgba(255,255,255,.8);border:1px solid var(--edge);box-shadow:0 6px 18px rgba(0,63,112,.06);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.tab{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border:0;background:transparent;color:var(--ink);font:700 13px Montserrat,Arial;padding:0 8px;border-radius:30px;cursor:pointer;transition:background .25s,color .25s}
+.tab{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border:0;background:transparent;color:var(--ink);font:700 13px Montserrat,Arial;padding:0 8px;border-radius:30px;cursor:pointer;transition:background .25s,color .25s}
 .tab .dot{flex:none;width:11px;height:11px;border-radius:50%}
 .tab[data-k=complex] .dot{background:var(--g-complex)}
 .tab[data-k=wellness] .dot{background:var(--g-wellness)}
 .tab[data-k=disease] .dot{background:var(--g-disease)}
 .tab[aria-selected=true]{background:var(--ink);color:#fff}
-.tab .bar{position:absolute;left:14px;right:14px;bottom:4px;height:2px;border-radius:2px;background:rgba(255,255,255,.6);transform-origin:left;transform:scaleX(0)}
 .tab:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
 .copy{grid-area:copy;padding-top:18px}
@@ -69,7 +88,6 @@ button{font-family:inherit}
 .lead{font-size:15px;line-height:1.5;color:var(--ink-2)}
 .lead .full{display:none}
 
-/* 3D коробка */
 .stage{grid-area:stage;position:relative;height:236px;display:grid;place-items:center;perspective:1100px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .box{--bw:168px;--bh:192px;--bd:48px;position:relative;width:var(--bw);height:var(--bh);transform-style:preserve-3d;will-change:transform}
 .face{position:absolute;backface-visibility:hidden;overflow:hidden}
@@ -89,36 +107,32 @@ button{font-family:inherit}
 .nav-arrow.prev{left:-4px}.nav-arrow.next{right:-4px}
 .nav-arrow:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
-.actions{grid-area:actions;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:6px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 22px;border-radius:100px;font:800 15px/1.2 Montserrat,Arial;cursor:pointer;border:1.5px solid transparent;text-align:center;transition:transform .25s var(--ease),box-shadow .25s}
-.btn.primary{background:var(--brand-gradient);color:#fff;box-shadow:0 10px 24px rgba(22,113,75,.25)}
+/* Кнопки. background-origin:border-box — щоб градієнт не повторювався під прозорою рамкою (той «обрізок» справа) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 22px;border-radius:100px;font:800 15px/1.2 Montserrat,Arial;cursor:pointer;border:1.5px solid transparent;background-origin:border-box;text-align:center;transition:transform .25s var(--ease),box-shadow .25s}
+.btn.primary{background-image:var(--brand-gradient);background-color:#2AA872;color:#fff;border:0;box-shadow:0 10px 24px rgba(22,113,75,.25)}
 .btn.ghost{border-color:var(--ink);color:var(--ink);background:#fff}
 .btn.soft{min-height:46px;padding:0 10px;font-size:13px;white-space:nowrap;letter-spacing:-.01em;background:rgba(255,255,255,.92);border-color:var(--edge);color:var(--ink)}
+.btn.light{background:#fff;color:var(--ink)}
+.btn.tg{background:#fff;color:var(--ink);border-color:var(--edge)}
 .btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn svg{width:18px;height:18px;flex:none}
+.actions{grid-area:actions;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:6px}
 .actions .primary{grid-column:1/-1}
 .spark{flex:none;width:10px;height:10px;border-radius:50%;background:var(--g-complex);box-shadow:0 0 0 3px rgba(19,161,200,.15)}
 
-/* Стрічка довіри: 2×2 на телефоні */
 .trust{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-top:1px solid var(--edge)}
-.trust div{display:flex;gap:10px;align-items:flex-start;padding:14px 14px;font-size:12.5px;line-height:1.35;color:var(--ink);font-weight:700}
+.trust div{display:flex;gap:10px;align-items:flex-start;padding:14px;font-size:12.5px;line-height:1.35;color:var(--ink);font-weight:700}
 .trust div:nth-child(even){border-left:1px solid var(--edge)}
 .trust div:nth-child(n+3){border-top:1px solid var(--edge)}
 .trust small{display:block;font-weight:500;color:var(--ink-3);font-size:11.5px;margin-top:2px}
 .trust svg{flex:none;width:20px;height:20px;color:var(--accent);margin-top:1px}
 
 /* ---------- Секції ---------- */
-.sec{padding:52px 0 0}
-.sec h2{font-size:27px;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
-.sec .sub{font-size:15px;line-height:1.5;margin:8px 0 18px}
-.sec-head{display:flex;flex-direction:column;gap:0}
+.sec{padding:56px 0 0}
+.sec h2{font-size:27px;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--ink);text-wrap:balance}
+.sec .sub{font-size:15px;line-height:1.5;margin:8px 0 20px}
+.kicker{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
 
-/* Перемикач вигляду карток (для показу клієнту) */
-.look{display:inline-flex;gap:3px;padding:4px;border-radius:30px;background:#F3F6FA;margin:0 0 16px;font:700 12px Montserrat,Arial}
-.look span{padding:0 6px 0 10px;align-self:center;color:var(--ink-3);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
-.look button{border:0;background:transparent;color:var(--ink);padding:8px 14px;border-radius:30px;cursor:pointer;font:inherit;min-height:36px}
-.look button[aria-pressed=true]{background:#fff;box-shadow:0 2px 8px rgba(0,30,60,.1)}
-
-/* Стрічка-карусель (телефон): свайп з «примагнічуванням», видно край наступної */
 .rail{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;margin:0 -16px;padding:4px 16px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .rail::-webkit-scrollbar{display:none}
 .rail>*{scroll-snap-align:start}
@@ -126,107 +140,160 @@ button{font-family:inherit}
 .pager i{width:6px;height:6px;border-radius:6px;background:#D5DDE5;transition:width .3s var(--ease),background .3s}
 .pager i.on{width:20px;background:var(--ink)}
 
-/* Картка цілі — спільне */
-.goal{position:relative;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;min-height:300px;transition:transform .25s var(--ease),box-shadow .25s}
-.goal h3{font-size:21px;font-weight:800;line-height:1.2;letter-spacing:-.02em}
-.goal .chip{align-self:flex-start;font-size:10px;font-weight:800;letter-spacing:.1em;background:#fff;color:var(--ink);padding:5px 10px;border-radius:12px}
-.goal .go{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:800}
-.goal .arr{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%}
-.goal .arr svg{width:16px;height:16px}
-.goal .photo,.goal .strands-wrap{display:none}
-.p-complex{--g:var(--g-complex);--tone:#13A1C8}
+/* Картки цілей — фото */
+.p-complex{--g:var(--g-complex);--tone:#1D86B5}
 .p-wellness{--g:var(--g-wellness);--tone:#1E8F5E}
-.p-disease{--g:var(--g-disease);--tone:#DE7B1C}
+.p-disease{--g:var(--g-disease);--tone:#D06D12}
+.goal{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:#fff;border:1px solid var(--edge);transition:transform .25s var(--ease),box-shadow .25s}
+.goal .photo{position:relative;aspect-ratio:4/3;background:#EEF2F5}
+.goal .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.goal .photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--g)}
+.goal .chip{position:absolute;left:12px;top:12px;font-size:10px;font-weight:800;letter-spacing:.1em;background:#fff;color:var(--ink);padding:5px 10px;border-radius:12px}
+.goal .body{padding:16px;display:flex;flex-direction:column;gap:14px;flex:1}
+.goal h3{font-size:19px;font-weight:800;line-height:1.22;letter-spacing:-.02em;color:var(--ink)}
+.goal .go{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;font-size:13.5px;font-weight:800;color:var(--ink)}
+.arr{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--g);color:#fff}
+.arr svg{width:16px;height:16px}
 
-/* Вигляд 1 — «Колір»: вся картка в кольорі пакета, як коробка */
-[data-look=color] .goal{background:var(--g);color:#fff;padding:18px 18px 18px}
-[data-look=color] .goal .strands-wrap{display:block;position:absolute;left:0;right:0;bottom:70px;height:34%;opacity:.85;pointer-events:none}
-[data-look=color] .goal .go{border-top:1px solid rgba(255,255,255,.35);padding-top:14px}
-[data-look=color] .goal .strands-wrap svg{width:100%;height:100%;display:block}
-[data-look=color] .goal::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,25,50,.12),rgba(0,25,50,0) 45%,rgba(0,25,50,.18));pointer-events:none}
-[data-look=color] .goal>*{position:relative;z-index:1}
-[data-look=color] .goal h3{color:#fff;margin:16px 0 auto;text-shadow:0 1px 12px rgba(0,30,60,.18)}
-[data-look=color] .goal .go{color:#fff;margin-top:18px}
-[data-look=color] .goal .arr{background:#fff;color:var(--ink)}
-
-/* Вигляд 2 — «Фото»: живе фото + кольорова смуга пакета */
-[data-look=photo] .goal{background:#fff;border:1px solid var(--edge)}
-[data-look=photo] .goal .photo{display:block;position:relative;aspect-ratio:4/3;background:#EEF2F5}
-[data-look=photo] .goal .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-[data-look=photo] .goal .photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--g)}
-[data-look=photo] .goal .photo .chip{position:absolute;left:12px;top:12px}
-[data-look=photo] .goal>.chip{display:none}
-[data-look=photo] .goal .body{padding:16px 16px 16px;display:flex;flex-direction:column;gap:14px;flex:1}
-[data-look=photo] .goal h3{color:var(--ink);font-size:19px}
-[data-look=photo] .goal .go{color:var(--ink);margin-top:auto}
-[data-look=photo] .goal .arr{background:var(--g);color:#fff}
-[data-look=color] .goal .body{display:contents}
-
-/* Пакети: компактні рядки на телефоні */
+/* Пакети */
 .packs{display:grid;gap:12px}
 .pack{display:grid;grid-template-columns:92px 1fr auto;align-items:center;gap:14px;padding:12px 14px 12px 12px;border-radius:22px;background:#fff;border:1px solid var(--edge);position:relative;overflow:hidden}
 .pack::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--g)}
-.pack .shot{width:92px;height:92px;border-radius:14px;overflow:hidden;background:var(--shelf)}
+.pack .shot{width:92px;height:92px;border-radius:14px;overflow:hidden}
 .pack .shot img{width:100%;height:100%;object-fit:cover;display:block}
-.p-complex .shot{--shelf:linear-gradient(115deg,#EDF7FB 0%,#EDF9F3 53%,#FFF2E5 100%)}
 .pack h3{font-size:19px;line-height:1.1;font-weight:800;color:var(--ink);letter-spacing:-.02em}
-.pack .n{display:block;margin:4px 0 4px;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--tone)}
+.pack .n{display:block;margin:4px 0;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--tone)}
 .pack p{font-size:12.5px;line-height:1.4}
-.pack .arr{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--g);color:#fff}
-.pack .arr svg{width:16px;height:16px}
 .pack .cta{display:none}
 
+/* Як це працює */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:s}
+.steps li{position:relative;display:grid;grid-template-columns:44px 1fr;gap:14px;padding-bottom:22px}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;font-size:16px;position:relative;z-index:1}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:linear-gradient(var(--edge),var(--edge)) }
+.steps li:last-child::before{background:var(--brand-gradient)}
+.steps h3{font-size:17px;font-weight:800;color:var(--ink);line-height:1.25;margin:10px 0 4px}
+.steps p{font-size:14px;line-height:1.5}
+.steps .tagline{display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--accent-dark);background:#E9F8F0;border-radius:10px;padding:4px 8px}
+
+/* Чому HUMESS */
+.why{display:grid;gap:10px}
+.why div{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:16px;border-radius:20px;background:var(--mist)}
+.why .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#fff;color:var(--accent)}
+.why .ic svg{width:22px;height:22px}
+.why h3{font-size:16px;font-weight:800;color:var(--ink);line-height:1.25;margin-bottom:4px}
+.why p{font-size:13.5px;line-height:1.5}
+.why b.big{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1}
+
 /* Банер підбору */
-.finder-banner{margin-top:40px;display:grid;gap:14px;padding:22px 20px;border-radius:24px;background:#0E2A44;color:#fff;position:relative;overflow:hidden}
+.finder-banner{margin-top:40px;display:grid;gap:14px;padding:22px 20px;border-radius:24px;background:var(--navy);color:#fff;position:relative;overflow:hidden}
 .finder-banner::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:var(--g-complex);opacity:.35;filter:blur(30px)}
 .finder-banner>*{position:relative;z-index:1}
 .finder-banner h2{color:#fff;font-size:23px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
-.finder-banner p{color:rgba(255,255,255,.75);font-size:14px;line-height:1.5}
-.finder-banner .btn{justify-self:start;background:#fff;color:var(--ink)}
+.finder-banner p{color:rgba(255,255,255,.75);font-size:14px;line-height:1.5;margin-top:6px}
+.finder-banner .btn{justify-self:start}
 
-.note{padding:40px 0 40px;color:var(--ink-3);font-size:12px;line-height:1.5}
-.note a{text-decoration:underline;text-underline-offset:3px}
+/* FAQ */
+.faq{display:grid;gap:8px}
+.faq details{border:1px solid var(--edge);border-radius:18px;background:#fff;overflow:hidden}
+.faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 16px;cursor:pointer;color:var(--ink);font-weight:800;font-size:15px;line-height:1.35}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;position:relative;width:28px;height:28px;border-radius:50%;background:var(--mist)}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:2px;margin:-1px 0 0 -5.5px;background:var(--ink);border-radius:2px;transition:transform .25s var(--ease)}
+.faq summary i::after{transform:rotate(90deg)}
+.faq details[open] summary i::after{transform:rotate(0)}
+.faq details[open]{border-color:#CFE7DA;background:#FBFEFC}
+.faq .ans{padding:0 16px 16px;font-size:14px;line-height:1.55}
+.faq summary:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;border-radius:18px}
+.more{display:inline-flex;margin-top:14px;font-weight:800;font-size:14px;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 
-/* Липка панель знизу (лише телефон) */
+/* Консультація */
+.consult{margin-top:56px;border-radius:26px;overflow:hidden;background:var(--g-complex);position:relative;isolation:isolate}
+.consult::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,40,80,.15),rgba(0,40,80,.35));z-index:-1}
+.consult-in{display:grid;gap:20px;padding:26px 18px 18px}
+.consult h2{color:#fff;font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.12}
+.consult .copyc p{color:rgba(255,255,255,.88);font-size:14.5px;line-height:1.5;margin-top:8px}
+.consult ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.consult li{display:flex;gap:10px;align-items:center;color:#fff;font-weight:700;font-size:13.5px}
+.consult li svg{width:18px;height:18px;flex:none}
+.form{background:#fff;border-radius:20px;padding:18px;display:grid;gap:12px}
+.form label{display:grid;gap:6px;font-size:12px;font-weight:700;color:var(--ink)}
+.form input{height:52px;border-radius:14px;border:1.5px solid var(--edge);padding:0 16px;font-size:16px;color:var(--ink);background:#fff;outline:none;transition:border-color .2s}
+.form input:focus{border-color:var(--accent)}
+.form .btn{width:100%}
+.form .or{text-align:center;font-size:12px;color:var(--ink-3)}
+.form .legal{font-size:11px;line-height:1.45;color:var(--ink-3)}
+.form .legal a{text-decoration:underline}
+.form .done{display:none;text-align:center;padding:18px 6px}
+.form .done b{display:block;color:var(--ink);font-size:18px;margin:10px 0 4px}
+.form .done svg{width:44px;height:44px;margin:0 auto;color:var(--accent)}
+.form.sent>*:not(.done){display:none}
+.form.sent .done{display:block}
+
+/* Підвал */
+.footer{margin-top:56px;background:var(--navy);color:rgba(255,255,255,.72);padding:36px 0 calc(28px + var(--safe-b))}
+.footer .frame{display:grid;gap:28px}
+.footer .logo{height:26px;width:auto}
+.footer .contacts{display:grid;gap:6px;font-size:14px}
+.footer .contacts a.ph{color:#fff;font-size:20px;font-weight:800}
+.footer .soc{display:flex;flex-wrap:wrap;gap:8px}
+.footer .soc a{padding:9px 14px;border-radius:30px;border:1px solid rgba(255,255,255,.2);color:#fff;font-size:13px;font-weight:700}
+.footer .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px}
+.footer h4{margin:0 0 10px;color:#fff;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.footer .cols a{display:block;padding:5px 0;font-size:14px}
+.footer .cols a:hover{color:#fff}
+.footer .legal{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;font-size:11.5px;line-height:1.5;display:grid;gap:6px}
+body.has-dock .footer{padding-bottom:calc(96px + var(--safe-b))}
+
+/* Липка панель (телефон) */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:auto 1fr;gap:8px;padding:10px 12px calc(10px + var(--safe-b));background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--edge);transform:translateY(110%);transition:transform .35s var(--ease)}
 .dock.on{transform:none}
 .dock .btn{min-height:48px;font-size:14px}
 .dock .soft{padding:0 16px}
-body.has-dock .note{padding-bottom:110px}
 
-/* ---------- Планшет і десктоп ---------- */
+/* ---------- Планшет ---------- */
 @media (min-width:700px){
   .frame{padding:0 28px}
   .hero h1{font-size:40px}
   .lead .short{display:none}.lead .full{display:inline}
-  .rail{grid-auto-columns:42%;margin:0 -28px;padding:4px 28px 8px;scroll-padding:0 28px}
+  .rail{grid-auto-columns:40%;margin:0 -28px;padding:4px 28px 8px;scroll-padding:0 28px}
   .trust{grid-template-columns:repeat(4,1fr)}
   .trust div:nth-child(n+3){border-top:0}
   .trust div+div{border-left:1px solid var(--edge)}
   .packs{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
   .pack{grid-template-columns:1fr;align-items:stretch;padding:0;gap:0}
   .pack::before{display:none}
-  .pack .shot{width:auto;height:220px;border-radius:0;display:grid;place-items:center}
+  .pack .shot{width:auto;height:220px;border-radius:0;display:grid;place-items:center;background:var(--mist)}
   .pack .shot img{width:170px;height:170px;border-radius:6px;box-shadow:0 18px 34px rgba(0,30,60,.2);transform:rotate(-5deg);transition:transform .4s var(--ease)}
   .pack:hover .shot img{transform:rotate(-1deg) translateY(-6px)}
   .pack .txt{padding:22px 24px 0}
-  .pack .arr{display:none}
+  .pack>.arr{display:none}
   .pack .cta{display:inline-flex;margin:18px 24px 24px;align-self:start;justify-self:start}
   .pack h3{font-size:24px}
+  .steps{grid-template-columns:repeat(4,1fr);gap:20px}
+  .steps li{grid-template-columns:1fr;gap:6px;padding:0}
+  .steps li:not(:last-child)::after{left:52px;right:-14px;top:21px;bottom:auto;width:auto;height:2px}
+  .why{grid-template-columns:1fr 1fr;gap:14px}
   .finder-banner{grid-template-columns:1fr auto;align-items:center;padding:34px 40px}
-  .finder-banner .btn{justify-self:end}
+  .consult-in{grid-template-columns:1fr minmax(320px,420px);align-items:center;gap:40px;padding:44px}
+  .consult h2{font-size:clamp(28px,3.2vw,42px)}
+  .footer .frame{grid-template-columns:1.2fr 2fr;gap:40px}
+  .footer .cols{grid-template-columns:repeat(3,1fr)}
+  .footer .legal{grid-column:1/-1}
   .dock{display:none}
-  body.has-dock .note{padding-bottom:60px}
+  body.has-dock .footer{padding-bottom:28px}
 }
+/* ---------- Десктоп ---------- */
 @media (min-width:1000px){
-  .top{height:76px;gap:28px;padding:0 8px}
+  .top{height:80px;gap:28px;padding:0 8px}
   .top .logo{height:30px}
   .top nav{display:flex;gap:26px;font-size:14px;font-weight:600;color:var(--ink);margin-left:18px}
   .top nav a:hover{text-decoration:underline;text-underline-offset:4px}
   .top .tel{display:block;margin-left:auto;text-align:right;font-weight:700;font-size:14px;color:var(--ink)}
   .top .tel small{display:block;font-weight:500;font-size:11px;color:var(--ink-3)}
   .top .call,.top .burger{display:none}
-  .hero{margin-top:8px;border-radius:26px}
+  .top .head-cta{display:inline-flex;min-height:46px;font-size:14px;padding:0 20px}
+  .hero{border-radius:26px}
   .hero-in{min-height:640px;grid-template-columns:minmax(0,640px) 1fr;grid-template-rows:auto auto 1fr;grid-template-areas:"tabs stage" "copy stage" "actions stage";column-gap:20px;padding:64px 40px 56px 72px;align-content:center}
   .tabs{justify-self:start;display:inline-grid;grid-template-columns:repeat(3,auto);padding:5px}
   .tab{font-size:14px;padding:0 18px;min-height:42px}
@@ -243,44 +310,50 @@ body.has-dock .note{padding-bottom:110px}
   .nav-arrow{display:none}
   .actions{display:flex;flex-wrap:wrap;gap:14px;padding-top:30px;align-self:start}
   .actions .primary{padding:0 30px}
-  .btn.soft{min-height:54px;padding:0 22px;font-size:14px}
+  .actions .btn.soft{min-height:54px;padding:0 22px;font-size:14px}
   .btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(22,113,75,.32)}
   .trust div{padding:18px 26px;font-size:13px}
-  .sec{padding-top:88px}
+  .sec{padding-top:96px}
   .sec h2{font-size:clamp(30px,3.4vw,46px)}
-  .sec .sub{font-size:17px;margin:12px 0 24px}
-  .rail{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;margin:0;padding:0;gap:20px}
+  .sec .sub{font-size:17px;margin:12px 0 28px}
+  .rail{grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible;margin:0;padding:0;gap:18px}
   .pager{display:none}
-  .goal{min-height:340px}
   .goal:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(0,63,112,.14)}
+  .why{grid-template-columns:repeat(4,1fr)}
+  .why div{grid-template-columns:1fr;padding:24px}
+  .faq-wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:48px;align-items:start}
+  .consult{margin-top:96px}
+  .footer{margin-top:96px}
 }
+.top .head-cta{display:none}
+@media (min-width:1000px){.top .head-cta{display:inline-flex}}
 @media (prefers-reduced-motion:reduce){
-  .swap,.goal,.btn,.dock,.pack .shot img{transition:none}
+  html{scroll-behavior:auto}
+  .swap,.goal,.btn,.dock,.menu,.pack .shot img{transition:none}
 }
 </style>
 </head>
 <body>
 
-<div class="concept" role="note">Концепт v2 · не офіційний сайт HUMESS</div>
-
 <div class="frame">
   <header class="top">
     <a href="#"><img class="logo" src="assets/humess-logo-brand-web.png" alt="HUMESS" width="120" height="30"></a>
     <nav aria-label="Основна навігація">
-      <a href="#">Продукти</a><a href="#">Ціни</a><a href="#">Про нас</a><a href="#">Лабораторії</a><a href="#">Контакти</a>
+      <a href="#packs">Продукти</a><a href="#packs">Ціни</a><a href="#why">Про нас</a><a href="#why">Лабораторії</a><a href="#contacts">Контакти</a>
     </nav>
-    <div class="tel">+380 (67) 497 04 17<small>Пн–Пт з 10:00 до 18:30</small></div>
-    <a class="call" href="tel:+380674970417" aria-label="Зателефонувати"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
-    <button class="burger" aria-label="Меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div class="tel"><a href="tel:+380984045533">+380 (98) 404 55 33</a><small>Пн–Пт з 10:00 до 18:30</small></div>
+    <a class="btn primary head-cta" href="#consult">Безкоштовна консультація</a>
+    <a class="icon-btn call" href="tel:+380984045533" aria-label="Зателефонувати"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+    <button class="icon-btn burger" id="menuOpen" aria-label="Відкрити меню" aria-controls="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </header>
 
   <section class="hero" id="hero" aria-label="Головний екран">
     <canvas id="bg" aria-hidden="true"></canvas>
     <div class="hero-in">
       <div class="tabs" role="tablist" aria-label="Пакети">
-        <button class="tab" role="tab" data-k="complex" aria-selected="true"><span class="dot"></span>Complex<i class="bar"></i></button>
-        <button class="tab" role="tab" data-k="wellness" aria-selected="false"><span class="dot"></span>Wellness<i class="bar"></i></button>
-        <button class="tab" role="tab" data-k="disease" aria-selected="false"><span class="dot"></span>Disease<i class="bar"></i></button>
+        <button class="tab" role="tab" data-k="complex" aria-selected="true"><span class="dot"></span>Complex</button>
+        <button class="tab" role="tab" data-k="wellness" aria-selected="false"><span class="dot"></span>Wellness</button>
+        <button class="tab" role="tab" data-k="disease" aria-selected="false"><span class="dot"></span>Disease</button>
       </div>
 
       <div class="copy swap">
@@ -307,8 +380,8 @@ body.has-dock .note{padding-bottom:110px}
       </div>
 
       <div class="actions swap" id="heroActions">
-        <a class="btn primary" href="#packs" data-f="cta"></a>
-        <a class="btn soft" href="#">Приклад звіту</a>
+        <a class="btn primary" href="#consult" data-f="cta"></a>
+        <a class="btn soft" href="#faq">Приклад звіту</a>
         <a class="btn soft" href="dna-finder.html"><span class="spark"></span>Підібрати тест</a>
       </div>
     </div>
@@ -321,39 +394,27 @@ body.has-dock .note{padding-bottom:110px}
     </div>
   </section>
 
-  <section class="sec" id="goals" data-look="color">
-    <div class="sec-head">
-      <h2>З чого почати саме вам?</h2>
-      <p class="sub">Оберіть своє питання — підкажемо, який пакет на нього відповість.</p>
-    </div>
-    <div class="look" role="group" aria-label="Вигляд карток (для обговорення)">
-      <span>Вигляд</span>
-      <button data-look="color" aria-pressed="true">Колір</button>
-      <button data-look="photo" aria-pressed="false">Фото</button>
-    </div>
+  <section class="sec" id="goals">
+    <h2>З чого почати саме вам?</h2>
+    <p class="sub">Оберіть своє питання — підкажемо, який пакет на нього відповість.</p>
     <div class="rail" id="goalRail">
       <a class="goal p-complex" href="#" data-go="complex">
-        <div class="photo"><img src="assets/b/kit.jpg" alt="Набір HUMESS Complex у руках" loading="lazy" width="360" height="480"><span class="chip">COMPLEX</span></div>
-        <span class="chip">COMPLEX</span>
-        <div class="strands-wrap" aria-hidden="true"><svg class="strands"></svg></div>
+        <div class="photo"><img src="assets/b/kit.jpg" alt="Набір HUMESS у руках" loading="lazy" width="360" height="480"><span class="chip">COMPLEX</span></div>
         <div class="body"><h3>Що моя ДНК може розповісти про здоров’я?</h3><span class="go">Повна картина · Complex <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></div></a>
       <a class="goal p-wellness" href="#" data-go="wellness">
         <div class="photo"><img src="assets/b/vitamins.jpg" alt="Вітаміни на долоні" loading="lazy" width="360" height="480"><span class="chip">WELLNESS</span></div>
-        <span class="chip">WELLNESS</span>
-        <div class="strands-wrap" aria-hidden="true"><svg class="strands"></svg></div>
         <div class="body"><h3>Хочу розібратися з вітамінами</h3><span class="go">Що покаже Wellness <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></div></a>
       <a class="goal p-wellness" href="#" data-go="wellness">
+        <div class="photo"><img src="assets/b/weight.jpg" alt="Контроль ваги" loading="lazy" width="360" height="480"><span class="chip">WELLNESS</span></div>
+        <div class="body"><h3>Хочу схуднути або набрати вагу</h3><span class="go">Що покаже Wellness <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></div></a>
+      <a class="goal p-wellness" href="#" data-go="wellness">
         <div class="photo"><img src="assets/b/sport.jpg" alt="Тренування" loading="lazy" width="360" height="480"><span class="chip">WELLNESS</span></div>
-        <span class="chip">WELLNESS</span>
-        <div class="strands-wrap" aria-hidden="true"><svg class="strands"></svg></div>
         <div class="body"><h3>Хочу підібрати навантаження під себе</h3><span class="go">Що покаже Wellness <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></div></a>
       <a class="goal p-disease" href="#" data-go="disease">
-        <div class="photo"><img src="assets/b/tube.jpg" alt="Пробірка зі зразком" loading="lazy" width="1240" height="1120"><span class="chip">DISEASE</span></div>
-        <span class="chip">DISEASE</span>
-        <div class="strands-wrap" aria-hidden="true"><svg class="strands"></svg></div>
+        <div class="photo"><img src="assets/b/tube.jpg" alt="Пробірка зі зразком слини" loading="lazy" width="1240" height="1120"><span class="chip">DISEASE</span></div>
         <div class="body"><h3>У родині були хвороби. Що це означає для мене?</h3><span class="go">Що покаже Disease <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></div></a>
     </div>
-    <div class="pager" id="goalPager" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    <div class="pager" id="goalPager" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
   </section>
 
   <section class="sec" id="packs">
@@ -362,33 +423,151 @@ body.has-dock .note{padding-bottom:110px}
     <div class="packs">
       <a class="pack p-wellness" href="#" data-go="wellness">
         <div class="shot"><img src="assets/b/wellness.png" alt="Упаковка HUMESS Wellness" loading="lazy" width="320" height="320"></div>
-        <div class="txt"><h3>Wellness</h3><span class="n">238 ПОКАЗНИКІВ</span><p>Харчування, вітаміни та фізична активність.</p></div>
+        <div class="txt"><h3>Wellness</h3><span class="n">238 ПОКАЗНИКІВ</span><p>Харчування, вітаміни та спортивні тренування під ваш генотип.</p></div>
         <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         <span class="btn primary cta">Обрати Wellness</span></a>
       <a class="pack p-disease" href="#" data-go="disease">
         <div class="shot"><img src="assets/b/disease.png" alt="Упаковка HUMESS Disease" loading="lazy" width="320" height="320"></div>
-        <div class="txt"><h3>Disease</h3><span class="n">124–128 ПОКАЗНИКІВ</span><p>Спадкові схильності — щоб обговорити сімейну історію з лікарем.</p></div>
+        <div class="txt"><h3>Disease</h3><span class="n">124–128 ПОКАЗНИКІВ</span><p>Генетична схильність до розвитку захворювань.</p></div>
         <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         <span class="btn primary cta">Обрати Disease</span></a>
       <a class="pack p-complex" href="#" data-go="complex">
         <div class="shot"><img src="assets/b/complex.png" alt="Упаковка HUMESS Complex" loading="lazy" width="320" height="320"></div>
-        <div class="txt"><h3>Complex</h3><span class="n">361–365 ПОКАЗНИКІВ</span><p>Wellness + Disease — повна картина в одному пакеті.</p></div>
+        <div class="txt"><h3>Complex</h3><span class="n">361–365 ПОКАЗНИКІВ</span><p>Wellness + Disease — усі генетичні дані в одному пакеті.</p></div>
         <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         <span class="btn primary cta">Обрати Complex</span></a>
+    </div>
+  </section>
+
+  <section class="sec" id="how">
+    <span class="kicker">Як це працює</span>
+    <h2>Чотири кроки — і ви знаєте свою ДНК</h2>
+    <p class="sub">Не виходячи з дому. Без крові та болю.</p>
+    <ol class="steps">
+      <li><div><h3>Залишаєте заявку</h3><p>Оберіть пакет на сайті або отримайте безкоштовну консультацію.</p></div></li>
+      <li><div><h3>Отримуєте набір поштою</h3><p>Пробірка GeneFix для слини, інструкція і пакет для відправки.</p></div></li>
+      <li><div><h3>Здаєте слину вдома</h3><p>Збираєте зразок за інструкцією і відправляєте назад. Далі працює лабораторія.</p><span class="tagline">5–7 ТИЖНІВ</span></div></li>
+      <li><div><h3>Звіт і розмова з лікарем</h3><p>PDF-звіт і безкоштовна консультація лікаря телефоном або відео.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="why">
+    <span class="kicker">Чому HUMESS</span>
+    <h2>Точність, якій можна довіряти</h2>
+    <p class="sub">Науковці й лікарі з Данії та України, обладнання Illumina.</p>
+    <div class="why">
+      <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><span><b class="big">99%</b><h3>точність результатів</h3><p>Лабораторія-партнер у Данії акредитована за ISO 15189:2022.</p></span></div>
+      <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span><h3>Триетапна перевірка</h3><p>Дані обробляють генетики в Данії, перевіряють британські лікарі, а потім — українські спеціалісти.</p></span></div>
+      <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg></span><span><h3>Медичний стандарт</h3><p>Пробірка GeneFix GFX-01 (Велика Британія) з декларацією відповідності в Україні.</p></span></div>
+      <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span><h3>Дані захищені</h3><p>Шифрування, відповідність GDPR. Тест можна пройти анонімно.</p></span></div>
     </div>
 
     <div class="finder-banner">
       <div><h2>Не знаєте, що обрати?</h2><p>Дайте відповідь на кілька запитань — підберемо тест за 30 секунд.</p></div>
-      <a class="btn" href="dna-finder.html"><span class="spark"></span>Підібрати тест</a>
+      <a class="btn light" href="dna-finder.html"><span class="spark"></span>Підібрати тест</a>
     </div>
   </section>
 
-  <p class="note">Концепт v2 для обговорення, верстка спершу під телефон. Токени, типографіка й кнопки — за дизайн-системою HUMESS V5. <a href="./">Попередня версія (A)</a></p>
+  <section class="sec" id="faq">
+    <div class="faq-wrap">
+      <div>
+        <span class="kicker">Питання та відповіді</span>
+        <h2>Часті запитання</h2>
+        <p class="sub">Не знайшли відповідь? Напишіть нам у Telegram — відповімо в робочий час.</p>
+      </div>
+      <div class="faq">
+        <details><summary>Як це працює?<i></i></summary><div class="ans">Ви залишаєте заявку, отримуєте поштою набір з інструкцією, збираєте слину і відправляєте зразок назад. Через кілька тижнів отримуєте результати електронним файлом і безкоштовну консультацію лікаря.</div></details>
+        <details><summary>Скільки чекати результати?<i></i></summary><div class="ans">Від 5 до 7 тижнів з моменту збору зразка.</div></details>
+        <details><summary>Наскільки точні аналізи?<i></i></summary><div class="ans">Перші 3 тижні зразок обробляють спеціалісти в Данії, ще 2 тижні результати перевіряють генетики, дієтологи та фізіологи, наприкінці — українські фахівці. На цьому ґрунтується гарантія точності 99%.</div></details>
+        <details><summary>Навіщо ДНК-тест, якщо є аналіз крові?<i></i></summary><div class="ans">Показники крові змінюються навіть протягом дня, а ДНК — ні. Тест робиться один раз на все життя.</div></details>
+        <details><summary>Чи буде консультація після результатів?<i></i></summary><div class="ans">Так, кожен клієнт отримує безкоштовну консультацію лікаря телефоном або відео.</div></details>
+        <details><summary>Чи можна здавати тест дитині?<i></i></summary><div class="ans">Так, з народження. Якщо дитина ще не вміє спльовувати, ми надішлемо інший набір.</div></details>
+        <details><summary>Наскільки захищені мої дані?<i></i></summary><div class="ans">Дані зашифровані й анонімні навіть для компанії, обробка відповідає GDPR. Тест можна пройти анонімно.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="consult" id="consult">
+    <div class="consult-in">
+      <div class="copyc">
+        <h2>Безкоштовна консультація</h2>
+        <p>Розкажемо, який тест підходить саме вам, і відповімо на запитання.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Передзвонимо в робочий час</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Працюємо по всій Україні</li>
+        </ul>
+      </div>
+      <form class="form" id="leadForm" novalidate>
+        <label>Ім’я<input name="name" autocomplete="given-name" placeholder="Ваше ім’я" required></label>
+        <label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380" required></label>
+        <button class="btn primary" type="submit">Залишити заявку</button>
+        <div class="or">або</div>
+        <a class="btn tg" href="https://t.me/humess_dna" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.3 2.9 11.5c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.1c.3-1.3-.5-1.9-1.8-1.6zM8.3 14.1l9.6-6.1c.5-.3.9-.1.5.2l-8 7.3-.3 3.3-1.8-4.7z"/></svg>Написати в Telegram</a>
+        <p class="legal">Натискаючи кнопку, ви погоджуєтесь з <a href="#">політикою конфіденційності</a>.</p>
+        <div class="done" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-7"/></svg><b>Дякуємо!</b>Ми зателефонуємо вам найближчим часом.</div>
+      </form>
+    </div>
+  </section>
 </div>
+
+<footer class="footer" id="contacts">
+  <div class="frame">
+    <div class="contacts">
+      <img class="logo" src="assets/humess-logo-white-web.png" alt="HUMESS" width="104" height="26">
+      <a class="ph" href="tel:+380984045533" style="margin-top:14px">+380 (98) 404 55 33</a>
+      <span>Пн–Пт з 10:00 до 18:30</span>
+      <a href="mailto:health@humess.com">health@humess.com</a>
+      <span>м. Львів, вул. Залізнична, 7</span>
+      <div class="soc" style="margin-top:12px">
+        <a href="https://t.me/humess_dna" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://instagram.com/humess_ukraine/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://facebook.com/humess.ukraine" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://youtube.com/@HumessTeam" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+    <div class="cols">
+      <div><h4>ДНК-тести</h4><a href="#packs">Wellness</a><a href="#packs">Disease</a><a href="#packs">Complex</a><a href="#packs">Ціни</a></div>
+      <div><h4>Компанія</h4><a href="#why">Про нас</a><a href="#why">Лабораторії</a><a href="#">Блог</a><a href="#contacts">Контакти</a></div>
+      <div><h4>Клієнтам</h4><a href="#">Оплата та доставка</a><a href="#">Публічна оферта</a><a href="#">Ліцензія</a><a href="#">Політика конфіденційності</a></div>
+    </div>
+    <div class="legal">
+      <span>Результати ДНК-тестування мають інформаційний характер і не є медичним діагнозом.</span>
+      <span>HUMESS © 2022–2026</span>
+    </div>
+  </div>
+</footer>
 
 <div class="dock" id="dock" aria-hidden="true">
   <a class="btn soft" href="dna-finder.html" tabindex="-1"><span class="spark"></span>Підібрати</a>
-  <a class="btn primary" href="#packs" tabindex="-1">Обрати тест</a>
+  <a class="btn primary" href="#consult" tabindex="-1">Консультація</a>
+</div>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Меню" aria-hidden="true">
+  <div class="bar">
+    <img class="logo" src="assets/humess-logo-brand-web.png" alt="HUMESS" width="96" height="24" style="height:24px;width:auto">
+    <button class="icon-btn" id="menuClose" aria-label="Закрити меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <p class="label">ДНК-тести</p>
+  <div class="prods">
+    <a class="prod p-wellness" href="#packs" data-go-menu="wellness"><img src="assets/b/wellness.png" alt=""><span><b>Wellness</b><small>238 ПОКАЗНИКІВ</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+    <a class="prod p-disease" href="#packs" data-go-menu="disease"><img src="assets/b/disease.png" alt=""><span><b>Disease</b><small>124–128 ПОКАЗНИКІВ</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+    <a class="prod p-complex" href="#packs" data-go-menu="complex"><img src="assets/b/complex.png" alt=""><span><b>Complex</b><small>361–365 ПОКАЗНИКІВ</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+  </div>
+  <nav class="links" aria-label="Меню">
+    <a href="#how">Як це працює<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+    <a href="#packs">Ціни<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+    <a href="#why">Про нас і лабораторії<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+    <a href="#faq">Питання та відповіді<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+    <a href="#contacts">Контакти<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+  </nav>
+  <div class="foot">
+    <a class="btn primary" href="#consult">Безкоштовна консультація</a>
+    <div class="row">
+      <a class="btn soft" href="tel:+380984045533">Зателефонувати</a>
+      <a class="btn soft" href="https://t.me/humess_dna" target="_blank" rel="noopener">Telegram</a>
+    </div>
+    <p class="hours">+380 (98) 404 55 33 · Пн–Пт з 10:00 до 18:30</p>
+  </div>
 </div>
 
 <script>
@@ -448,10 +627,8 @@ body.has-dock .note{padding-bottom:110px}
     document.querySelectorAll('[data-f]').forEach(el => { el.innerHTML = s[el.dataset.f]; });
     root.style.setProperty('--hl', s.hl);
   }
-  function stopAuto(){ auto = false; tabs.forEach(t => t.querySelector('.bar').style.transform = 'scaleX(0)'); }
-
   function setState(k, byUser, dir){
-    if (byUser) stopAuto();
+    if (byUser) auto = false;
     autoT = 0;
     if (k === current) return;
     spinDir = dir || (ORDER.indexOf(k) > ORDER.indexOf(current) ? 1 : -1);
@@ -470,7 +647,6 @@ body.has-dock .note{padding-bottom:110px}
   document.getElementById('prev').addEventListener('click', () => step(-1));
   document.getElementById('next').addEventListener('click', () => step(1));
 
-  // свайп по коробці
   let sx = null, sy = 0;
   stage.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; sx = e.clientX; sy = e.clientY; });
   addEventListener('pointerup', e => {
@@ -480,12 +656,40 @@ body.has-dock .note{padding-bottom:110px}
   });
   addEventListener('pointercancel', () => { sx = null; });
 
-  // картки та пакети перемикають hero
   document.querySelectorAll('[data-go]').forEach(el => el.addEventListener('click', e => {
     e.preventDefault();
     setState(el.dataset.go, true);
     hero.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
   }));
+
+  /* ---------- меню ---------- */
+  const menu = document.getElementById('menu');
+  const openBtn = document.getElementById('menuOpen');
+  function setMenu(open){
+    menu.classList.toggle('open', open);
+    menu.setAttribute('aria-hidden', !open);
+    openBtn.setAttribute('aria-expanded', open);
+    document.body.classList.toggle('menu-open', open);
+    if (open) setTimeout(() => document.getElementById('menuClose').focus(), 50); else openBtn.focus({preventScroll: true});
+  }
+  openBtn.addEventListener('click', () => setMenu(true));
+  document.getElementById('menuClose').addEventListener('click', () => setMenu(false));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) setMenu(false); });
+  menu.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => {
+    if (a.dataset.goMenu) setState(a.dataset.goMenu, true);
+    setMenu(false);
+  }));
+  addEventListener('resize', () => { if (innerWidth >= 1000 && menu.classList.contains('open')) setMenu(false); });
+
+  /* ---------- форма (прототип: нікуди не надсилає) ---------- */
+  const form = document.getElementById('leadForm');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const bad = [...form.querySelectorAll('input')].find(i => !i.value.trim());
+    if (bad){ bad.focus(); bad.style.borderColor = '#DE7B1C'; return; }
+    form.classList.add('sent');
+  });
+  form.querySelectorAll('input').forEach(i => i.addEventListener('input', () => i.style.borderColor = ''));
 
   /* ---------- нитки ДНК з упаковки (SVG) ---------- */
   function strandsSVG(svg, seed){
@@ -508,38 +712,27 @@ body.has-dock .note{padding-bottom:110px}
   let rsT, lastW = innerWidth;
   addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rsT); rsT = setTimeout(drawStrands, 150); });
 
-  /* ---------- вигляд карток: Колір / Фото ---------- */
-  const goals = document.getElementById('goals');
-  const lookBtns = [...document.querySelectorAll('.look button')];
-  function setLook(v){
-    goals.dataset.look = v;
-    lookBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.look === v));
-    requestAnimationFrame(drawStrands);
-  }
-  lookBtns.forEach(b => b.addEventListener('click', () => setLook(b.dataset.look)));
-  const qLook = new URLSearchParams(location.search).get('cards');
-  if (qLook === 'photo') setLook('photo');
-
-  // пагінатор каруселі
+  /* ---------- пагінатор каруселі ---------- */
   const rail = document.getElementById('goalRail');
   const dots = [...document.querySelectorAll('#goalPager i')];
   rail.addEventListener('scroll', () => {
     const items = [...rail.children];
-    const left = rail.scrollLeft;
     let best = 0, bd = 1e9;
-    items.forEach((it, i) => { const d = Math.abs(it.offsetLeft - rail.offsetLeft - 16 - left); if (d < bd){ bd = d; best = i; } });
+    items.forEach((it, i) => { const d = Math.abs(it.offsetLeft - items[0].offsetLeft - rail.scrollLeft); if (d < bd){ bd = d; best = i; } });
     if (rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4) best = items.length - 1;
     dots.forEach((d, i) => d.classList.toggle('on', i === best));
   }, {passive: true});
 
-  /* ---------- липка панель: з'являється, коли кнопка hero пішла з екрана ---------- */
+  /* ---------- липка панель ---------- */
   const dock = document.getElementById('dock');
   const heroActions = document.getElementById('heroActions');
+  const consult = document.getElementById('consult');
   document.body.classList.add('has-dock');
   let dockOn = false, dockQ = false;
   function checkDock(){
     dockQ = false;
-    const on = heroActions.getBoundingClientRect().bottom < 0;
+    const cr = consult.getBoundingClientRect();
+    const on = heroActions.getBoundingClientRect().bottom < 0 && !(cr.top < innerHeight && cr.bottom > 0);
     if (on === dockOn) return;
     dockOn = on;
     dock.classList.toggle('on', on);
@@ -563,7 +756,6 @@ body.has-dock .note{padding-bottom:110px}
   }
   new ResizeObserver(resize).observe(hero);
 
-  // курсор — лише там, де він є (десктоп). На телефоні — тап дає хвилю.
   const mouse = {x: -9999, y: -9999, tx: -9999, ty: -9999, nx: 0, ny: 0, tnx: 0, tny: 0};
   if (finePointer){
     hero.addEventListener('pointermove', e => {
@@ -636,11 +828,10 @@ body.has-dock .note{padding-bottom:110px}
     cur = from.map((c, i) => c.map((v, j) => v + (to[i][j] - v) * k));
     ['--a','--b','--c','--d','--e'].forEach((v,i) => root.style.setProperty(v, rgb(cur[i])));
 
-    if (auto && visible){
+    // автозміна пакетів (без індикатора), зупиняється після дії користувача або коли відкрите меню
+    if (auto && visible && !menu.classList.contains('open')){
       autoT += dt;
-      const bar = tabs.find(t => t.dataset.k === current).querySelector('.bar');
-      bar.style.transform = `scaleX(${Math.min(1, autoT / AUTO_MS)})`;
-      if (autoT >= AUTO_MS){ bar.style.transform = 'scaleX(0)'; setState(ORDER[(ORDER.indexOf(current) + 1) % 3], false, 1); }
+      if (autoT >= AUTO_MS) setState(ORDER[(ORDER.indexOf(current) + 1) % 3], false, 1);
     }
 
     const sm = Math.min(1, (1 - Math.pow(.001, dt / 1000)) * 6);
@@ -648,7 +839,6 @@ body.has-dock .note{padding-bottom:110px}
     mouse.nx += (mouse.tnx - mouse.nx) * sm * .5;
     mouse.ny += (mouse.tny - mouse.ny) * sm * .5;
 
-    // коробка: оберт при зміні пакета; на телефоні — повільне «дихання» замість реакції на курсор
     if (visible){
       const sp = Math.min(1, (now - spinStart) / SPIN_MS);
       const spin = sp < 1 ? 360 * ease(sp) * spinDir : 0;
@@ -659,7 +849,6 @@ body.has-dock .note{padding-bottom:110px}
 
     while (ripples.length && now - ripples[0].t > 1400) ripples.shift();
 
-    // телефон: ~30 кадрів/с для фону — помітно економить батарею
     if (!visible || !W || (mob && now - lastDraw < 32)) return;
     lastDraw = now;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -667,10 +856,8 @@ body.has-dock .note{padding-bottom:110px}
     [0, .3, .55, .76, 1].forEach((p, i) => g.addColorStop(p, rgb(cur[i])));
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
-    // «світліше біля тексту, насиченіше біля коробки»
     let l;
     if (mob){
-      // колір зосереджений за коробкою; текст і кнопки — на світлому
       l = ctx.createLinearGradient(0, 0, 0, H);
       const a = Math.max(.05, sTop), b = Math.min(.98, sBot);
       l.addColorStop(0, 'rgba(255,255,255,.96)');
