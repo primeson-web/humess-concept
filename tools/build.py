@@ -449,7 +449,7 @@ def post_card(a, big=False):
     badge = '<span class="chip ext">humess.com</span>' if ext else ""
     tgt = ' target="_blank" rel="noopener"' if ext else ""
     return (f'<a class="post-card{" feat" if big else ""}" href="{a.get("href", a.get("slug", "") + ".html")}"{tgt} data-cat="{a["cat"]}" data-title="{html.escape(a["title"].lower())}">'
-            f'{cover(pack, a.get("cover", a["title"]), img=a.get("img"))}'
+            f'{cover(pack, a.get("cover", a["title"]), img=a.get("img"), eager=big)}'
             f'<div class="pc-body"><span class="chip tone p-{pack}">{name}</span>{badge}<h3>{a["title"]}</h3>'
             f'{"<p>" + a["lead"] + "</p>" if a.get("lead") else ""}<span class="pc-meta">{meta}</span></div></a>')
 

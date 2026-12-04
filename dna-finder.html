@@ -158,8 +158,10 @@ function read(){const max=document.documentElement.scrollHeight-innerHeight;P=ma
 S=read();ui();
 try{
 const T=THREE,cv=document.getElementById('c'),small=Math.min(innerWidth,innerHeight)<600;
+// light mode: phones, touch screens and weak devices get a cheaper picture and ~30 fps at rest
+const lite=small||matchMedia('(pointer: coarse)').matches||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;
 const R=new T.WebGLRenderer({canvas:cv,antialias:false,powerPreference:'high-performance'});
-let ratio=Math.min(devicePixelRatio,small?1.4:1.6);
+let ratio=Math.min(devicePixelRatio,lite?1.25:1.6);const minRatio=lite?.7:.8;
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,100);
 const U={uFocus:{value:22},uGlow:{value:0},uT:{value:0},uSel:{value:0}};
 const vs=`varying vec3 vN,vW,vC;varying float vZ,vY,vL;
@@ -197,7 +199,7 @@ const glass=mk(0),core=mk(1);
 const tilt=new T.Group(),spin=new T.Group();scene.add(tilt);tilt.add(spin);
 const N=72,RISE=.43,STEP=Math.PI*2/10.5,OFF=2.45,RAD=1.85,H=(N-1)*RISE;
 const at=(i,o)=>new T.Vector3(Math.sin(i*STEP+o)*RAD,i*RISE-H/2,Math.cos(i*STEP+o)*RAD);
-const sph=new T.SphereGeometry(1,28,18),cyl=new T.CylinderGeometry(1,1,1,24,1,true);
+const sph=lite?new T.SphereGeometry(1,16,10):new T.SphereGeometry(1,28,18),cyl=new T.CylinderGeometry(1,1,1,lite?12:24,1,true);
 for(const o of[0,OFF]){const pts=[];for(let k=0;k<=(N-1)*5;k++)pts.push(at(k/5,o));
  spin.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),N*14,.2,small?14:22),glass));}
 const beads=new T.InstancedMesh(sph,glass,N*2),rods=new T.InstancedMesh(cyl,core,N*2),tips=new T.InstancedMesh(sph,core,N*2);
@@ -223,8 +225,8 @@ const motes=new T.Points(pg,new T.ShaderMaterial({transparent:true,depthWrite:fa
  vertexShader:`attribute float aS;uniform float uPx,uT,uS;varying float s;void main(){s=aS;vec3 p=position;p.y=mod(p.y+uS*(2.+aS*7.)+uT*.12*(.4+aS)+10.,20.)-10.;vec4 m=modelViewMatrix*vec4(p,1.);gl_PointSize=uPx*(2.+pow(aS,3.)*38.)*22./-m.z;gl_Position=projectionMatrix*m;}`,
  fragmentShader:`varying float s;void main(){float r=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(.8,.92,1.,smoothstep(1.,.65,r)*(.34-.29*s));}`}));
 motes.frustumCulled=false;fx.add(motes);
-const rt=new T.WebGLRenderTarget(1,1,{samples:4,type:T.HalfFloatType});
-const postM=new T.ShaderMaterial({depthWrite:false,depthTest:false,defines:{N:small?28:48},
+const rt=new T.WebGLRenderTarget(1,1,{samples:lite?0:4,type:T.HalfFloatType});
+const postM=new T.ShaderMaterial({depthWrite:false,depthTest:false,defines:{N:lite?16:48},
  uniforms:{uMap:{value:rt.texture},uPx:{value:new T.Vector2()},uR:{value:14}},
  vertexShader:bg.material.vertexShader,
  fragmentShader:`uniform sampler2D uMap;uniform vec2 uPx;uniform float uR;varying vec2 v;
@@ -252,10 +254,11 @@ const nodes=goals.map((g,i)=>{const s=i+1,y=-(s/(goals.length+1)-.5)*(H-15),rot=
 rows.forEach((r,i)=>{r.addEventListener('mouseenter',()=>U.uSel.value=i+1);r.addEventListener('mouseleave',()=>U.uSel.value=0);r.addEventListener('focusin',()=>U.uSel.value=i+1);});
 const nv=new T.Vector3();
 anchor=i=>{spin.updateWorldMatrix(true,false);nv.copy(nodes[i]).applyMatrix4(spin.matrixWorld).project(cam);return[(nv.x+1)/2*innerWidth,(1-nv.y)/2*(cv.clientHeight||innerHeight)];};
-let cur=read(),last=performance.now(),acc=0,cnt=0;
+let cur=read(),last=performance.now(),acc=0,cnt=0,skip=false;
 (function frame(now){now=now||last;const dt=Math.max(0,Math.min(.05,(now-last)/1000));acc+=Math.min(100,now-last);last=now;
- if(++cnt===40){if(acc/cnt>24&&ratio>.8){ratio=Math.max(.8,ratio-.2);size();}acc=cnt=0;}
+ if(++cnt===40){if(acc/cnt>(lite?28:24)&&ratio>minRatio){ratio=Math.max(minRatio,ratio-.15);size();}acc=cnt=0;}
  const goal=read();cur+=(goal-cur)*(1-Math.exp(-dt*7));if(Math.abs(goal-cur)<.0005)cur=goal;S=cur;
+ if(lite&&cur===goal&&(skip=!skip)){acc=cnt=0;requestAnimationFrame(frame);return;}
  const q=S/(goals.length+1),y=-(q-.5)*(H-15);
  // everything about the helix depends on scroll only
  spin.position.y=y;spin.rotation.y=S*1.9+.5;U.uGlow.value=y;U.uT.value=still?0:now/1000;
