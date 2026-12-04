@@ -54,7 +54,7 @@ I = {
 }
 
 NAV = [("home", "v2.html#packs", "Продукти"), ("pricing", "pricing.html", "Ціни"), ("about", "about.html", "Про нас"),
-       ("labs", "laboratories.html", "Лабораторії"), ("contacts", "contacts.html", "Контакти")]
+       ("labs", "laboratories.html", "Лабораторії"), ("blog", "blog.html", "Блог"), ("contacts", "contacts.html", "Контакти")]
 
 # ---------- дані продуктів ----------
 PRODUCTS = {
@@ -118,7 +118,7 @@ PRODUCTS["complex"]["groups"] = [("Частина Wellness", PRODUCTS["wellness"
 ORDER = ["wellness", "disease", "complex"]
 
 # ---------- спільні частини ----------
-def head(title, desc, extra_css=""):
+def head(title, desc, extra_css="", extra_head=""):
     return f"""<!doctype html>
 <html lang="uk">
 <head>
@@ -133,6 +133,7 @@ def head(title, desc, extra_css=""):
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 {f'<style>{extra_css}</style>' if extra_css else ''}
+{extra_head}
 </head>
 <body>
 """
@@ -156,7 +157,7 @@ def menu(active):
         f'<small>{PRODUCTS[k]["n"].upper()}</small></span>{I["chev"]}</a>' for k in ORDER)
     prods += f'<a class="prod p-care" href="care.html"><span class="sw"></span><span><b>Ведення з лікарем</b><small>ПРОГРАМА ~2 МІСЯЦІ</small></span>{I["chev"]}</a>'
     links = [("pricing", "pricing.html", "Ціни"), ("about", "about.html", "Про нас"), ("labs", "laboratories.html", "Лабораторії"),
-             ("faq", "v2.html#faq", "Питання та відповіді"), ("contacts", "contacts.html", "Контакти")]
+             ("blog", "blog.html", "Блог"), ("faq", "v2.html#faq", "Питання та відповіді"), ("contacts", "contacts.html", "Контакти")]
     lk = "".join(f'<a href="{h}"{CUR if k == active else ""}>{t}{I["chev"]}</a>' for k, h, t in links)
     return f"""
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Меню" aria-hidden="true">
@@ -221,7 +222,7 @@ FOOTER = f"""
     </div>
     <div class="cols">
       <div><h4>ДНК-тести</h4><a href="wellness.html">Wellness</a><a href="disease.html">Disease</a><a href="complex.html">Complex</a><a href="care.html">Ведення з лікарем</a><a href="pricing.html">Ціни</a></div>
-      <div><h4>Компанія</h4><a href="about.html">Про нас</a><a href="laboratories.html">Лабораторії</a><a href="{SITE}/blog/" target="_blank" rel="noopener">Блог</a><a href="contacts.html">Контакти</a></div>
+      <div><h4>Компанія</h4><a href="about.html">Про нас</a><a href="laboratories.html">Лабораторії</a><a href="blog.html">Блог</a><a href="contacts.html">Контакти</a></div>
       <div><h4>Клієнтам</h4><a href="pricing.html#pay">Оплата та доставка</a><a href="{SITE}/public-contract/" target="_blank" rel="noopener">Публічна оферта</a><a href="{SITE}/pdf/liczenziya-tov-humess.pdf" target="_blank" rel="noopener">Ліцензія</a><a href="{SITE}/privacy-policy/" target="_blank" rel="noopener">Політика конфіденційності</a><a href="design-system.html">Дизайн-стратегія</a></div>
     </div>
     <div class="legal">
@@ -242,9 +243,9 @@ def dock(kind, product=None):
         right = '<a class="btn primary" href="#consult" tabindex="-1">Консультація</a>'
     return f'\n<div class="dock" id="dock" aria-hidden="true">{left}{right}</div>\n'
 
-def page(out, title, desc, active, body, extra_css="", extra_js="", dock_kind="default", product=None, with_consult=True, chrome=True):
+def page(out, title, desc, active, body, extra_css="", extra_js="", dock_kind="default", product=None, with_consult=True, chrome=True, extra_head=""):
     """chrome=False — сторінка без шапки, меню, підвалу й липкої панелі (дизайн-система)."""
-    doc = head(title, desc, extra_css) + (header(active) if chrome else '<div class="frame">\n') + body
+    doc = head(title, desc, extra_css, extra_head) + (header(active) if chrome else '<div class="frame">\n') + body
     if with_consult:
         doc += consult()
     doc += "</div>\n"
@@ -384,9 +385,200 @@ def product_page(k):
     page(f"{k}.html", f"HUMESS {p['name']} · {p['n']} — ДНК-тест", p["lead"], "product", body,
          extra_css=css, dock_kind="product", product=k)
 
+# ---------- блог ----------
+import re, json, math
+
+BLOG_CATS = {  # ключ: (назва, колір пакета)
+    "dna": ("Про ДНК-тест", "complex"),
+    "food": ("Харчування і травлення", "wellness"),
+    "body": ("Тіло і самопочуття", "wellness"),
+    "risk": ("Ризики та схильності", "disease"),
+    "mind": ("Розум і характер", "care"),
+}
+UA_MONTHS = ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"]
+def ua_date(iso):
+    y, m, d = map(int, iso.split("-"))
+    return f"{d} {UA_MONTHS[m-1]} {y}"
+
+# Демо-статті (тексти написані для прототипу; у бойовій версії — статті з блогу клієнта)
+ARTICLES = [
+    dict(slug="blog-histamin", cat="food", product="wellness", date="2026-12-02", updated="2026-12-04",
+         title="Гістамін і харчування: чому ті самі продукти переносяться по-різному",
+         lead="Сир, вино чи квашена капуста одним не шкодять, а в інших викликають головний біль і почервоніння. Розбираємося, до чого тут гістамін і ферменти, що його розщеплюють.",
+         cover="Ілюстрація до статті про гістамін: нитки ДНК на зеленому фоні Wellness"),
+    dict(slug="blog-temniye-v-ochakh", cat="body", product="complex", date="2026-12-01", updated="2026-12-04",
+         title="Чому темніє в очах, коли різко встаєш",
+         lead="Кілька секунд «мушок» і запаморочення після підйому з ліжка — знайоме багатьом. Пояснюємо, що відбувається з тиском і коли це привід піти до лікаря.",
+         cover="Ілюстрація до статті про запаморочення: нитки ДНК на кольоровому фоні"),
+    dict(slug="blog-povtoryty-dnk-test", cat="dna", product="complex", date="2026-11-28", updated="2026-12-04",
+         title="Чи потрібно повторювати ДНК-тест?",
+         lead="Аналіз крові здають регулярно, а ДНК-тест — один раз. Чому так і що робити з результатами, коли змінюються ваші цілі.",
+         cover="Ілюстрація до статті про ДНК-тест: нитки ДНК на фоні кольорів Complex"),
+]
+# Інші статті зі списку блогу клієнта (лише заголовки — ведуть на оригінал)
+ORIGINAL_POSTS = [
+    ("Чому деякі люди частіше прокидаються від власного хропіння?", "risk", "2026-12-03"),
+    ("Чому запах парфумів для одних приємний, а для інших нестерпний?", "body", "2026-11-24"),
+    ("Чому деякі люди частіше стискають щелепи, навіть не помічаючи цього?", "risk", "2026-11-23"),
+    ("Гостра їжа: чому в одних людей виникає відчуття жару, а в інших — ні?", "food", "2026-11-19"),
+    ("Чому після однакових фізичних навантажень одні люди більше пітніють?", "body", "2026-11-18"),
+    ("Чому одні люди краще розрізняють відтінки кольорів?", "risk", "2026-11-12"),
+]
+
+def read_minutes(html_text):
+    words = len(re.sub(r"<[^>]+>", " ", html_text).split())
+    return max(1, math.ceil(words / 180))
+
+def cover(pack, label, cls="cover"):
+    return f'<div class="{cls} p-{pack}" role="img" aria-label="{html.escape(label)}"><svg class="strands" aria-hidden="true"></svg></div>'
+
+def post_card(a, big=False):
+    name, pack = BLOG_CATS[a["cat"]]
+    mins = a.get("mins")
+    meta = ua_date(a["date"]) + (f" · {mins} хв читання" if mins else "")
+    ext = a.get("href", "").startswith("http")
+    badge = '<span class="chip ext">humess.com</span>' if ext else ""
+    tgt = ' target="_blank" rel="noopener"' if ext else ""
+    return (f'<a class="post-card{" feat" if big else ""}" href="{a.get("href", a.get("slug", "") + ".html")}"{tgt} data-cat="{a["cat"]}" data-title="{html.escape(a["title"].lower())}">'
+            f'{cover(pack, a.get("cover", a["title"]))}'
+            f'<div class="pc-body"><span class="chip tone p-{pack}">{name}</span>{badge}<h3>{a["title"]}</h3>'
+            f'{"<p>" + a["lead"] + "</p>" if a.get("lead") else ""}<span class="pc-meta">{meta}</span></div></a>')
+
+def product_callout(k, topic):
+    p = PRODUCTS[k]
+    return (f'<aside class="post-product p-{k}"><img src="{p["img"]}" alt="Упаковка HUMESS {p["name"]}" width="80" height="80" loading="lazy">'
+            f'<div><span class="kicker" style="color:var(--tone)">Що покаже ДНК-тест</span><b>{p["name"]} · {p["n"]}</b>'
+            f'<p>{topic}</p><a class="btn primary sm" href="{k}.html">Детальніше про {p["name"]}</a></div></aside>')
+
+PRODUCT_TOPICS = {
+    "blog-histamin": "У звіті Wellness — алергії, чутливість до природних сполук і здоров’я травної системи. З лікарем ви розберете, на що звернути увагу саме вам.",
+    "blog-temniye-v-ochakh": "Серце і судини є і в Wellness, і в Disease. Complex поєднує обидва звіти — один зразок слини.",
+    "blog-povtoryty-dnk-test": "Complex — 361–365 показників одним тестом: харчування, спорт, довголіття і генетичні ризики.",
+}
+
+def article_page(a):
+    raw = (SRC / "articles" / f"{a['slug']}.html").read_text(encoding="utf-8")
+    name, pack = BLOG_CATS[a["cat"]]
+    mins = read_minutes(raw)
+    a["mins"] = mins
+    heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', raw)
+    toc = "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in heads)
+    body = raw.replace("{{product}}", product_callout(a["product"], PRODUCT_TOPICS[a["slug"]]))
+    others = [o for o in ARTICLES if o["slug"] != a["slug"]]
+    for o in others:
+        o.setdefault("mins", read_minutes((SRC / "articles" / f"{o['slug']}.html").read_text(encoding="utf-8")))
+    rel = [dict(o) for o in others] + [dict(title=ORIGINAL_POSTS[0][0], cat=ORIGINAL_POSTS[0][1], date=ORIGINAL_POSTS[0][2], href=f"{SITE}/blog/")]
+    url = f"https://primeson-web.github.io/humess-concept/{a['slug']}.html"
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["lead"],
+          "datePublished": a["date"], "dateModified": a["updated"], "inLanguage": "uk", "articleSection": name,
+          "author": {"@type": "Organization", "name": "HUMESS"},
+          "publisher": {"@type": "Organization", "name": "HUMESS", "url": SITE}, "mainEntityOfPage": url}
+    extra_head = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
+    page_body = f"""
+  <article class="post p-{pack}">
+    <header class="post-head" data-dock-after>
+      <nav class="crumbs" aria-label="Навігація"><a href="v2.html">Головна</a><span aria-hidden="true">/</span><a href="blog.html">Блог</a><span aria-hidden="true">/</span><a href="blog.html?cat={a['cat']}">{name}</a></nav>
+      <span class="chip tone">{name}</span>
+      <h1>{a['title']}</h1>
+      <p class="lead">{a['lead']}</p>
+      <div class="post-meta">
+        <span class="author"><span class="av" aria-hidden="true">H</span><span><b>Редакція HUMESS</b><small>Демо-текст для прототипу</small></span></span>
+        <span class="dates"><span>Опубліковано: <time datetime="{a['date']}">{ua_date(a['date'])}</time></span><span>Оновлено: <time datetime="{a['updated']}">{ua_date(a['updated'])}</time></span><span>{mins} хв читання</span></span>
+      </div>
+    </header>
+    <figure class="post-cover">{cover(pack, a['cover'], 'cover wide')}<figcaption>{a['cover']}</figcaption></figure>
+    <div class="post-grid">
+      <aside class="post-toc">
+        <details open><summary>Зміст статті<i></i></summary><ol>{toc}</ol></details>
+      </aside>
+      <div class="post-body">
+{body}
+        <section class="post-sources" aria-label="Джерела">
+          <h2 id="dzherela">Джерела</h2>
+          <p>У бойовій версії тут — нумерований список наукових джерел з посиланнями на DOI або PubMed, <b>без службових хвостів</b> на кшталт <code>?utm_source=…</code>. У прототипі джерел немає, бо це демо-текст.</p>
+        </section>
+        <div class="share">
+          <b>Поділитися</b>
+          <a class="tag" href="https://t.me/share/url?url={url}" target="_blank" rel="noopener">Telegram</a>
+          <a class="tag" href="viber://forward?text={url}">Viber</a>
+          <button class="tag" type="button" data-copy-url>Скопіювати посилання</button>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <section class="sec">
+    <h2>Читайте також</h2>
+    <div class="rail posts" style="--cols:3;margin-top:20px">{''.join(post_card(r) for r in rel[:3])}</div>
+    <div class="pager" aria-hidden="true"></div>
+  </section>
+"""
+    toc_js = "if (innerWidth < 1000) document.querySelectorAll('.post-toc details').forEach(d => d.open = false);"
+    page(f"{a['slug']}.html", f"{a['title']} · Блог HUMESS", a["lead"], "blog", page_body,
+         extra_css=(SRC / "pages" / "blog.css").read_text(encoding="utf-8"), extra_head=extra_head, extra_js=toc_js)
+
+def blog_index():
+    for a in ARTICLES:
+        a["mins"] = read_minutes((SRC / "articles" / f"{a['slug']}.html").read_text(encoding="utf-8"))
+    items = [dict(a) for a in ARTICLES] + [dict(title=t, cat=c, date=d, href=f"{SITE}/blog/") for t, c, d in ORIGINAL_POSTS]
+    items.sort(key=lambda x: x["date"], reverse=True)
+    counts = {k: sum(1 for i in items if i["cat"] == k) for k in BLOG_CATS}
+    chips = f'<button class="fchip" data-f="all" aria-pressed="true">Усі статті <b>{len(items)}</b></button>' + "".join(
+        f'<button class="fchip p-{pack}" data-f="{k}" aria-pressed="false"><i></i>{name} <b>{counts[k]}</b></button>'
+        for k, (name, pack) in BLOG_CATS.items() if counts[k])
+    featured = next(i for i in items if "slug" in i)  # головна картка — завжди наша стаття
+    rest = [i for i in items if i is not featured]
+    body = f"""
+  <section class="page-hero" aria-label="Блог" data-dock-after>
+    <div class="ph-in" style="min-height:0">
+      <div class="info">
+        <nav class="crumbs" aria-label="Навігація"><a href="v2.html">Головна</a><span aria-hidden="true">/</span><span>Блог</span></nav>
+        <span class="kicker">Блог HUMESS</span>
+        <h1>Чому ми різні — і що з цим робити</h1>
+        <p class="lead">Пояснюємо простою мовою, як гени впливають на харчування, тіло і самопочуття. Статті пише генетик.</p>
+        <label class="search"><span class="sr-only">Пошук статей</span>{I['target']}<input id="q" type="search" placeholder="Пошук: гістамін, сон, тиск…" autocomplete="off"></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:20px">
+    <div class="fchips" role="group" aria-label="Категорії">{chips}</div>
+    <div class="posts-grid" id="posts">
+      {post_card(featured, big=True)}
+      {''.join(post_card(r) for r in rest)}
+    </div>
+    <p class="empty" id="empty" hidden>Нічого не знайшли. Спробуйте інше слово або <button type="button" id="reset">покажіть усі статті</button>.</p>
+    <p class="demo-note">Прототип: 3 статті перенесено як приклад (з позначкою часу читання). Решта — заголовки з поточного блогу, ведуть на humess.com.</p>
+  </section>
+"""
+    js = """
+(() => {
+  const q = document.getElementById('q'), cards = [...document.querySelectorAll('#posts .post-card')];
+  const chips = [...document.querySelectorAll('.fchip')], empty = document.getElementById('empty');
+  let cat = new URLSearchParams(location.search).get('cat') || 'all';
+  function apply(){
+    const t = q.value.trim().toLowerCase(); let n = 0;
+    cards.forEach(c => { const ok = (cat === 'all' || c.dataset.cat === cat) && (!t || c.dataset.title.includes(t)); c.hidden = !ok; if (ok) n++; });
+    chips.forEach(ch => ch.setAttribute('aria-pressed', ch.dataset.f === cat));
+    empty.hidden = n > 0;
+    requestAnimationFrame(() => window.HUMESS && window.HUMESS.drawStrands());
+  }
+  chips.forEach(ch => ch.addEventListener('click', () => { cat = ch.dataset.f; history.replaceState(null, '', cat === 'all' ? 'blog.html' : 'blog.html?cat=' + cat); apply(); }));
+  q.addEventListener('input', apply);
+  document.getElementById('reset').addEventListener('click', () => { q.value = ''; cat = 'all'; apply(); });
+  apply();
+})();
+"""
+    page("blog.html", "Блог HUMESS — гени, харчування, самопочуття", "Статті генетика про те, як ДНК впливає на харчування, тіло і самопочуття.", "blog", body,
+         extra_css=(SRC / "pages" / "blog.css").read_text(encoding="utf-8"), extra_js=js)
+
+
 def build():
     for k in ORDER:
         product_page(k)
+    for a in ARTICLES:
+        article_page(a)
+    blog_index()
     pages = [
         ("v2.html", "HUMESS · ДНК-тести", "ДНК-тести HUMESS: Wellness, Disease, Complex. Зразок слини вдома, звіт і консультація лікаря.", "home", "home"),
         ("pricing.html", "Ціни на ДНК-тести · HUMESS", "Ціни на ДНК-тести HUMESS, оплата частинами, доставка.", "pricing", "pricing"),

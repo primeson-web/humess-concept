@@ -99,5 +99,10 @@
     try { await navigator.clipboard.writeText(text); const t = b.textContent; b.textContent = 'Скопійовано'; setTimeout(() => b.textContent = t, 1400); } catch(e){}
   }));
 
+  /* ---------- Скопіювати посилання на сторінку ---------- */
+  document.querySelectorAll('[data-copy-url]').forEach(b => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(location.href.split('#')[0]); const t = b.textContent; b.textContent = 'Скопійовано'; setTimeout(() => b.textContent = t, 1400); } catch(e){}
+  }));
+
   window.HUMESS = {drawStrands, setMenu, reduce};
 })();
