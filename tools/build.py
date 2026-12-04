@@ -222,7 +222,7 @@ FOOTER = f"""
     <div class="cols">
       <div><h4>ДНК-тести</h4><a href="wellness.html">Wellness</a><a href="disease.html">Disease</a><a href="complex.html">Complex</a><a href="care.html">Ведення з лікарем</a><a href="pricing.html">Ціни</a></div>
       <div><h4>Компанія</h4><a href="about.html">Про нас</a><a href="laboratories.html">Лабораторії</a><a href="{SITE}/blog/" target="_blank" rel="noopener">Блог</a><a href="contacts.html">Контакти</a></div>
-      <div><h4>Клієнтам</h4><a href="pricing.html#pay">Оплата та доставка</a><a href="{SITE}/public-contract/" target="_blank" rel="noopener">Публічна оферта</a><a href="{SITE}/pdf/liczenziya-tov-humess.pdf" target="_blank" rel="noopener">Ліцензія</a><a href="{SITE}/privacy-policy/" target="_blank" rel="noopener">Політика конфіденційності</a><a href="design-system.html">Дизайн-система</a></div>
+      <div><h4>Клієнтам</h4><a href="pricing.html#pay">Оплата та доставка</a><a href="{SITE}/public-contract/" target="_blank" rel="noopener">Публічна оферта</a><a href="{SITE}/pdf/liczenziya-tov-humess.pdf" target="_blank" rel="noopener">Ліцензія</a><a href="{SITE}/privacy-policy/" target="_blank" rel="noopener">Політика конфіденційності</a><a href="design-system.html">Дизайн-стратегія</a></div>
     </div>
     <div class="legal">
       <span>Результати ДНК-тестування мають інформаційний характер і не є медичним діагнозом.</span>
@@ -394,7 +394,7 @@ def build():
         ("laboratories.html", "Лабораторії · HUMESS", "Лабораторія-партнер Eurofins Genomics Denmark, ISO 15189:2022.", "labs", "laboratories"),
         ("contacts.html", "Контакти · HUMESS", "Телефон, Telegram, email і адреса HUMESS.", "contacts", "contacts"),
         ("care.html", "Ведення з лікарем · HUMESS", "Індивідуальна програма оздоровлення на основі аналізів крові та УЗД.", "product", "care"),
-        ("design-system.html", "Дизайн-система · HUMESS", "Кольори, типографіка, кнопки й компоненти сайту HUMESS.", "ds", "design-system"),
+        ("design-system.html", "Дизайн-стратегія · HUMESS", "Дизайн-стратегія сайту HUMESS: задача, аудиторія, тон, візуальна мова, карта сайту і дизайн-система.", "ds", "design-system"),
     ]
     for out, title, desc, active, name in pages:
         body = fill((SRC / "pages" / f"{name}.html").read_text(encoding="utf-8"))

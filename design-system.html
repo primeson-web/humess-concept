@@ -5,8 +5,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>Дизайн-система · HUMESS</title>
-<meta name="description" content="Кольори, типографіка, кнопки й компоненти сайту HUMESS.">
+<title>Дизайн-стратегія · HUMESS</title>
+<meta name="description" content="Дизайн-стратегія сайту HUMESS: задача, аудиторія, тон, візуальна мова, карта сайту і дизайн-система.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -124,42 +124,262 @@
 .ctable .bad{background:#FDE8E4;color:#A12B12}
 @media (min-width:700px){.ctable{grid-template-columns:1fr 1fr}}
 @media (min-width:1000px){.ctable{grid-template-columns:repeat(3,1fr)}}
+
+/* ---------- Стратегія ---------- */
+.fact,.hyp{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:8px;vertical-align:middle}
+.fact{background:var(--accent-soft);color:var(--accent-dark)}
+.hyp{background:#FFF3E6;color:#8A4A0B}
+.legend{margin-top:16px;font-size:13px;line-height:2;color:var(--ink-2)}
+.toc-groups{display:grid;gap:14px;margin-top:18px}
+.toc-groups b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.toc-groups .ds-toc{margin-top:8px}
+.part-break{border-top:1px solid var(--edge);margin-top:56px}
+
+.goal-hero{display:grid;gap:6px;padding:22px 20px;border-radius:var(--r-hero);background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.goal-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:var(--brand-gradient);opacity:.45;filter:blur(30px)}
+.goal-hero>*{position:relative;z-index:1}
+.goal-hero b{font-size:21px;line-height:1.25;letter-spacing:-.02em}
+.goal-hero span:last-child{color:rgba(255,255,255,.75);font-size:14px}
+.facts-grid{display:grid;gap:10px;margin-top:12px}
+.fx{padding:16px;border-radius:var(--r-tile);border:1px solid var(--edge);background:#fff}
+.fx h3{font-size:16px;font-weight:800;color:var(--ink);margin:8px 0 4px;line-height:1.25}
+.fx p{font-size:13.5px;line-height:1.5}
+
+.personas{display:grid;grid-auto-flow:column;grid-auto-columns:82%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 8px;scrollbar-width:none}
+.personas::-webkit-scrollbar{display:none}
+.persona{scroll-snap-align:start;position:relative;display:flex;flex-direction:column;gap:10px;padding:22px 16px 16px;border-radius:var(--r-card);border:1px solid var(--edge);background:#fff;overflow:hidden}
+.persona .pbar{position:absolute;left:0;right:0;top:0;height:6px;background:var(--g)}
+.persona .chip{align-self:flex-start}
+.persona h3{font-size:18px;font-weight:800;color:var(--ink);line-height:1.25;letter-spacing:-.01em}
+.persona p{font-size:13.5px;line-height:1.5}
+.persona dl{margin:auto 0 0;display:grid;gap:4px;padding-top:12px;border-top:1px solid var(--edge)}
+.persona dt{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-top:6px}
+.persona dd{margin:0;font-size:13px;line-height:1.45;color:var(--ink)}
+
+.dodont{display:grid;gap:10px;margin-top:14px}
+.dodont>div{padding:16px;border-radius:var(--r-tile);display:grid;gap:8px}
+.dodont b{font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.dodont p{font-size:14.5px;font-weight:600;line-height:1.4;color:var(--ink)}
+.dodont .do{background:var(--accent-soft)}.dodont .do b{color:var(--accent-dark)}
+.dodont .dont{background:#FDECE8}.dodont .dont b{color:#A12B12}
+.dodont .dont p{text-decoration:line-through;text-decoration-color:rgba(161,43,18,.45);color:var(--ink-2)}
+
+.vl{display:grid;gap:12px;margin-top:20px}
+.vl-item{display:grid;gap:8px}
+.vl-item h3{font-size:16px;font-weight:800;color:var(--ink)}
+.vl-item p{font-size:13.5px;line-height:1.5}
+.vl-art{position:relative;height:150px;border-radius:var(--r-card);overflow:hidden;background:var(--mist)}
+.vl-art .strands{position:absolute;left:0;right:0;bottom:0;width:100%;height:75%}
+.vl-art.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px;background:var(--mist)}
+.vl-art.three i{border-radius:12px}
+.vl-art.photo img{width:100%;height:100%;object-fit:cover}
+.vl-art.box3d{display:grid;place-items:center;perspective:600px;background:linear-gradient(180deg,var(--mist),#E7EEF5)}
+.vl-art.box3d span{width:84px;height:96px;border-radius:4px;background:var(--g-complex);transform:rotateY(-24deg) rotateX(-8deg);box-shadow:16px 14px 0 -4px rgba(0,30,60,.12),0 16px 30px rgba(0,30,60,.25)}
+
+.funnel{display:grid;gap:8px;margin-top:8px}
+.lvl,.side{display:grid;gap:8px;padding:14px;border-radius:var(--r-tile);background:var(--mist)}
+.side{background:#fff;border:1.5px dashed #C9D3DD}
+.lv{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.nodes{display:flex;flex-wrap:wrap;gap:6px}
+.node{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:100px;font-size:13.5px;font-weight:800;color:#fff;background:var(--g,var(--ink))}
+.node.soft{background:#fff;color:var(--ink);border:1px solid var(--edge)}
+.side .node.soft{background:var(--mist);border-color:transparent}
+.node.goalnode{background-image:var(--brand-gradient);background-color:#2AA872;box-shadow:var(--sh-btn)}
+.arrow-down{justify-self:center;width:2px;height:18px;background:#C9D3DD;position:relative}
+.arrow-down::after{content:"";position:absolute;left:-4px;bottom:-2px;border:5px solid transparent;border-top-color:#C9D3DD}
+
+.patterns{display:grid;gap:10px;margin-top:20px}
+.patterns div{padding:16px;border-radius:var(--r-tile);background:var(--mist)}
+.patterns b{color:var(--ink);font-size:15px}
+.patterns p{font-size:13.5px;line-height:1.5;margin-top:4px}
+
+.metrics{display:grid;gap:10px;margin-top:4px}
+.metric{padding:16px;border-radius:var(--r-tile);border:1px solid var(--edge)}
+.metric b{color:var(--ink);font-size:15px}
+.metric p{font-size:13.5px;line-height:1.5;margin-top:4px}
+.metric.main{background:var(--navy);border-color:var(--navy)}
+.metric.main b{color:#fff}.metric.main p{color:rgba(255,255,255,.78)}
+
+@media (min-width:700px){
+  .toc-groups{grid-template-columns:1fr 1fr}
+  .facts-grid{grid-template-columns:1fr 1fr}
+  .personas{grid-auto-flow:row;grid-template-columns:1fr 1fr;overflow:visible;margin:0;padding:0}
+  .dodont{grid-template-columns:1fr 1fr}
+  .vl{grid-template-columns:1fr 1fr}
+  .patterns,.metrics{grid-template-columns:1fr 1fr}
+  .funnel{grid-template-columns:1fr 260px;grid-template-rows:auto auto auto auto auto;column-gap:16px}
+  .funnel>.lvl,.funnel>.arrow-down{grid-column:1}
+  .funnel>.side{grid-column:2;grid-row:1/6;align-content:start}
+}
+@media (min-width:1000px){
+  .part-break{margin-top:96px}
+  .goal-hero{padding:34px 40px}
+  .goal-hero b{font-size:28px}
+  .facts-grid{grid-template-columns:repeat(3,1fr)}
+  .personas{grid-template-columns:repeat(3,1fr)}
+  .vl{grid-template-columns:repeat(4,1fr)}
+  .patterns{grid-template-columns:repeat(4,1fr)}
+  .metrics{grid-template-columns:repeat(3,1fr)}
+}
+/* вузли-продукти: світлий фон пакета + кольорова крапка (білий текст на жовтому нечитабельний) */
+.node.p-wellness,.node.p-disease,.node.p-complex,.node.p-care{background:var(--tint);color:var(--tone);gap:8px}
+.node.p-wellness::before,.node.p-disease::before,.node.p-complex::before,.node.p-care::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--g)}
 </style>
 </head>
 <body>
 <div class="frame">
 
-  <section class="page-hero" aria-label="Дизайн-система">
+  <section class="page-hero" aria-label="Дизайн-стратегія">
     <div class="ph-in" style="min-height:0">
       <div class="info">
-        <nav class="crumbs" aria-label="Навігація"><a href="v2.html">Головна</a><span aria-hidden="true">/</span><span>Дизайн-система</span></nav>
-        <span class="kicker">Дизайн-система · версія 1.0 · грудень 2026</span>
-        <h1>HUMESS: кольори, шрифти, кнопки й компоненти</h1>
-        <p class="lead">Усе, з чого зібраний сайт. Компоненти на цій сторінці — живі: вони працюють на тому самому файлі <code>assets/site.css</code>, що й сайт.</p>
-        <nav class="ds-toc" aria-label="Розділи">
-          <a href="#principles">Принципи</a><a href="#colors">Кольори</a><a href="#type">Типографіка</a><a href="#grid">Сітка</a>
-          <a href="#shape">Радіуси й тіні</a><a href="#buttons">Кнопки</a><a href="#chips">Чіпи</a><a href="#cards">Картки</a>
-          <a href="#forms">Форми</a><a href="#icons">Іконки</a><a href="#motion">Рух</a><a href="#mobile">Телефон</a><a href="#tokens">Токени</a>
-        </nav>
+        <nav class="crumbs" aria-label="Навігація"><a href="v2.html">Головна</a><span aria-hidden="true">/</span><span>Дизайн-стратегія</span></nav>
+        <span class="kicker">Дизайн-стратегія · версія 1.0 · грудень 2026</span>
+        <h1>Дизайн-стратегія сайту HUMESS</h1>
+        <p class="lead">Навіщо сайт, для кого він, як звучить і виглядає — і з яких деталей зібраний. Перша частина пояснює рішення, друга — дизайн-система для щоденної роботи.</p>
+        <div class="legend"><span class="fact">Факт</span> — з даних клієнта або його сайту <span class="hyp">Гіпотеза</span> — наше припущення, потребує підтвердження</div>
+        <div class="toc-groups">
+          <div><b>Стратегія</b><nav class="ds-toc" aria-label="Стратегія">
+            <a href="#goal">1 Задача</a><a href="#audience">2 Аудиторія</a><a href="#voice">3 Тон</a><a href="#principles">4 Принципи</a>
+            <a href="#visual">5 Візуальна мова</a><a href="#map">6 Карта і воронка</a><a href="#mobile">7 Телефон</a><a href="#metrics">9 Метрики</a></nav></div>
+          <div><b>8 · Дизайн-система</b><nav class="ds-toc" aria-label="Дизайн-система">
+            <a href="#colors">Кольори</a><a href="#type">Типографіка</a><a href="#grid">Сітка</a><a href="#shape">Радіуси й тіні</a>
+            <a href="#buttons">Кнопки</a><a href="#chips">Чіпи</a><a href="#cards">Картки</a><a href="#forms">Форми</a>
+            <a href="#icons">Іконки</a><a href="#motion">Рух</a><a href="#tokens">Токени</a></nav></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== Принципи ===== -->
+  <!-- ===== 1. Задача ===== -->
+  <section class="sec" id="goal">
+    <span class="kicker">01 · Задача сайту</span>
+    <h2>Довести людину від питання про здоров’я до заявки</h2>
+    <p class="sub">Сайт не продає «ДНК-тест взагалі». Він відповідає на конкретне питання відвідувача, пояснює, який пакет на нього відповість, і знімає сумніви, щоб людина залишила заявку.</p>
+    <div class="goal-hero">
+      <span class="kicker" style="color:#fff;opacity:.8">Головна дія на сайті</span>
+      <b>Заявка на безкоштовну консультацію або замовлення тесту</b>
+      <span>Усі сторінки ведуть до форми консультації, телефону або Telegram.</span>
+    </div>
+    <div class="facts-grid">
+      <div class="fx"><span class="fact">Факт</span><h3>90% відвідувачів — з телефона</h3><p>Зі слів клієнта. Тому кожен екран проєктуємо спершу на 360–390 px.</p></div>
+      <div class="fx"><span class="fact">Факт</span><h3>Покупка дорога і стосується здоров’я</h3><p>16 900–23 600 грн. Людині потрібні докази: лабораторія, ліцензія, лікар, строки.</p></div>
+      <div class="fx"><span class="fact">Факт</span><h3>Продукт впізнають за кольором коробки</h3><p>Complex, Wellness і Disease мають власні кольори упаковки — сайт їх повторює.</p></div>
+      <div class="fx"><span class="hyp">Гіпотеза</span><h3>Complex — головний продукт</h3><p>На нього знижка −30%, і він дає повну картину. Тому Complex — перший у hero і виділений у цінах.</p></div>
+      <div class="fx"><span class="hyp">Гіпотеза</span><h3>Головний бар’єр — довіра, а не ціна</h3><p>Тому блоки про лабораторію, точність і лікаря стоять одразу після продуктів.</p></div>
+      <div class="fx"><span class="hyp">Гіпотеза</span><h3>Частина людей не знає, що обрати</h3><p>Для них — карточки-питання і 3D-підбір тесту за 30 секунд.</p></div>
+    </div>
+  </section>
+
+  <!-- ===== 2. Аудиторія ===== -->
+  <section class="sec" id="audience">
+    <span class="kicker">02 · Аудиторія і сценарії</span>
+    <h2>Люди приходять з питанням, а не з назвою пакета</h2>
+    <p class="sub">Сценарії побудовані на цілях, які HUMESS називає на своєму сайті. Пріоритети між ними — <span class="hyp">Гіпотеза</span>, їх варто перевірити аналітикою.</p>
+    <div class="personas">
+      <article class="persona p-wellness"><span class="pbar"></span><span class="chip tone">WELLNESS</span><h3>«Хочу розібратися з вітамінами»</h3><p>Втома, аналізи «в нормі», а самопочуття ні. Хоче зрозуміти, чого бракує саме йому.</p><dl><dt>Шлях</dt><dd>Головна → картка цілі → Wellness → консультація</dd><dt>Що переконує</dt><dd>Приклади показників (вітамін D, B12), строки, лікар</dd></dl></article>
+      <article class="persona p-wellness"><span class="pbar"></span><span class="chip tone">WELLNESS</span><h3>«Хочу схуднути або набрати вагу»</h3><p>Пробував дієти без результату. Шукає підхід «під себе».</p><dl><dt>Шлях</dt><dd>Головна → картка цілі → Wellness</dd><dt>Що переконує</dt><dd>Реакція на дієти, метаболізм, персональний план</dd></dl></article>
+      <article class="persona p-wellness"><span class="pbar"></span><span class="chip tone">WELLNESS</span><h3>«Хочу тренуватися ефективніше»</h3><p>Займається спортом, хоче знати свій тип навантажень і відновлення.</p><dl><dt>Шлях</dt><dd>Головна → картка цілі → Wellness</dd><dt>Що переконує</dt><dd>VO₂ max, витривалість, конкретні рекомендації</dd></dl></article>
+      <article class="persona p-disease"><span class="pbar"></span><span class="chip tone">DISEASE</span><h3>«У родині були хвороби»</h3><p>Тривога за себе й дітей. Найчутливіший сценарій — тут не можна лякати.</p><dl><dt>Шлях</dt><dd>Головна → картка цілі → Disease → FAQ → консультація</dd><dt>Що переконує</dt><dd>«Схильність ≠ діагноз», план обстежень разом із лікарем</dd></dl></article>
+      <article class="persona p-complex"><span class="pbar"></span><span class="chip tone">COMPLEX</span><h3>«Хочу знати про себе все»</h3><p>Біохакінг, профілактика, довголіття. Готовий інвестувати в повну картину.</p><dl><dt>Шлях</dt><dd>Головна (hero) → Complex → ціни → заявка</dd><dt>Що переконує</dt><dd>361–365 показників, −30%, один зразок — два звіти</dd></dl></article>
+      <article class="persona p-care"><span class="pbar"></span><span class="chip tone">НЕ ЗНАЄ</span><h3>«Не знаю, що мені потрібно»</h3><p>Цікаво, але незрозуміло, з чого почати.</p><dl><dt>Шлях</dt><dd>3D-підбір тесту → рекомендований пакет → консультація</dd><dt>Що переконує</dt><dd>Коротке опитування і безкоштовна розмова з лікарем</dd></dl></article>
+    </div>
+  </section>
+
+  <!-- ===== 3. Тон ===== -->
+  <section class="sec" id="voice">
+    <span class="kicker">03 · Позиціонування і тон</span>
+    <h2>«Один тест — зміни на все життя»</h2>
+    <p class="sub">Слоган з упаковки. HUMESS — наука, яку пояснює лікар: точно, спокійно і з турботою.</p>
+    <div class="tiles">
+      <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg></span><span><h3>Науково, але просто</h3><p>Терміни — лише з поясненням. Цифри замість епітетів: «238 показників», «5–8 тижнів».</p></span></div>
+      <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.7l-1-1.1a5.5 5.5 0 1 0-7.8 7.8L12 22l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg></span><span><h3>З турботою</h3><p>Поруч завжди лікар: звіт ви не читаєте наодинці.</p></span></div>
+      <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span><h3>Без залякування</h3><p>Ризик — привід діяти вчасно, а не боятися. Схильність — не діагноз.</p></span></div>
+      <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><span><h3>Конкретно</h3><p>Ціна, строки, що в наборі, що буде далі — без дрібного шрифту.</p></span></div>
+    </div>
+    <div class="dodont">
+      <div class="do"><b>Так</b><p>«Знати наперед, діяти вчасно»</p><p>«Звіт ви обговорюєте з лікарем»</p><p>«Схильність до гіпертензії — привід перевіряти тиск частіше»</p></div>
+      <div class="dont"><b>Ні</b><p>«Дізнайтеся, які хвороби на вас чекають»</p><p>«Поставимо діагноз за ДНК»</p><p>«Революційний тест змінить ваше життя назавжди!»</p></div>
+    </div>
+  </section>
+
+  <!-- ===== 4. Принципи ===== -->
   <section class="sec" id="principles">
-    <span class="kicker">01 · Принципи</span>
+    <span class="kicker">04 · Принципи дизайну</span>
     <h2>Чотири правила, з яких усе випливає</h2>
     <div class="tiles" style="margin-top:20px">
-      <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><h3>Спершу телефон</h3><p>90% відвідувачів — з телефона. Кожен блок проєктуємо на 360–390 px, десктоп — розширення.</p></span></div>
-      <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span><span><h3>Колір = пакет</h3><p>Кольори сайту — це кольори коробок. Complex, Wellness і Disease впізнаються за градієнтом.</p></span></div>
+      <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><h3>Спершу телефон</h3><p>Кожен блок проєктуємо на 360–390 px, десктоп — розширення, а не навпаки.</p></span></div>
+      <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span><span><h3>Колір = пакет</h3><p>Кольори сайту — це кольори коробок. Продукт впізнається ще до того, як прочитали назву.</p></span></div>
       <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><span><h3>Одна головна дія</h3><p>У кожному блоці — одна зелена кнопка. Решта дій — другорядні стилі.</p></span></div>
       <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><h3>Спокійний рух</h3><p>Анімації повільні й легкі. На телефоні нічого не залежить від курсора.</p></span></div>
     </div>
   </section>
 
+  <!-- ===== 5. Візуальна мова ===== -->
+  <section class="sec" id="visual">
+    <span class="kicker">05 · Візуальна мова</span>
+    <h2>З чого складається впізнаваність</h2>
+    <div class="vl">
+      <div class="vl-item"><div class="vl-art" style="background:var(--g-complex)"><svg class="strands" aria-hidden="true"></svg></div><h3>Нитки ДНК з упаковки</h3><p>Білі «нитки» з кружечками — графіка з коробки. На сайті вони живуть у hero, на сторінках продуктів і на самій коробці.</p></div>
+      <div class="vl-item"><div class="vl-art three"><i style="background:var(--g-complex)"></i><i style="background:var(--g-wellness)"></i><i style="background:var(--g-disease)"></i></div><h3>Три кольори — три продукти</h3><p>Градієнт пакета — лише на «обличчі» продукту: коробка, шапка сторінки, смужка картки.</p></div>
+      <div class="vl-item"><div class="vl-art photo"><img src="assets/b/kit.jpg" alt="" loading="lazy" width="360" height="480"></div><h3>Живі фото з набором</h3><p>Реальні люди, денне світло, набір у руках. Без стокових «лабораторій у неоні».</p></div>
+      <div class="vl-item"><div class="vl-art box3d"><span></span></div><h3>3D-коробка як герой</h3><p>Перший екран показує сам продукт: коробка повертається і змінює колір разом із пакетом.</p></div>
+    </div>
+  </section>
+
+  <!-- ===== 6. Карта і воронка ===== -->
+  <section class="sec" id="map">
+    <span class="kicker">06 · Карта сайту і воронка</span>
+    <h2>Кожна сторінка веде до заявки</h2>
+    <p class="sub">Три рівні: вхід → вибір продукту → дія. Сторінки довіри підтримують рішення збоку.</p>
+    <div class="funnel">
+      <div class="lvl"><span class="lv">Вхід</span><div class="nodes"><a class="node" href="v2.html">Головна</a><a class="node soft" href="dna-finder.html">3D-підбір тесту</a></div></div>
+      <div class="arrow-down" aria-hidden="true"></div>
+      <div class="lvl"><span class="lv">Вибір</span><div class="nodes"><a class="node p-wellness" href="wellness.html">Wellness</a><a class="node p-disease" href="disease.html">Disease</a><a class="node p-complex" href="complex.html">Complex</a><a class="node p-care" href="care.html">Ведення з лікарем</a></div></div>
+      <div class="arrow-down" aria-hidden="true"></div>
+      <div class="lvl"><span class="lv">Дія</span><div class="nodes"><span class="node goalnode">Заявка на консультацію</span><span class="node soft">Телефон</span><span class="node soft">Telegram</span></div></div>
+      <div class="side"><span class="lv">Довіра</span><div class="nodes"><a class="node soft" href="pricing.html">Ціни</a><a class="node soft" href="about.html">Про нас</a><a class="node soft" href="laboratories.html">Лабораторії</a><a class="node soft" href="contacts.html">Контакти</a></div></div>
+    </div>
+    <h3 class="ds-h3">Де людина може залишити заявку</h3>
+    <ul class="checks ds-rules" style="margin-top:0">
+      <li><span><b>Шапка</b> — «Безкоштовна консультація» (десктоп), телефон в один дотик (телефон).</span></li>
+      <li><span><b>Перший екран</b> — «Обрати Complex / Wellness / Disease» веде на сторінку продукту.</span></li>
+      <li><span><b>Липка панель</b> на телефоні — після першого екрана; на сторінках продуктів — з ціною.</span></li>
+      <li><span><b>Форма консультації</b> — внизу кожної сторінки, з альтернативою в Telegram.</span></li>
+      <li><span><b>Меню</b> — кнопка консультації, дзвінок і Telegram унизу меню.</span></li>
+    </ul>
+  </section>
+
+  <!-- ===== 7. Телефон ===== -->
+  <section class="sec" id="mobile">
+    <span class="kicker">07 · Мобільні патерни</span>
+    <h2>Як сайт працює в руці</h2>
+    <div class="patterns">
+      <div><b>Перший екран</b><p>Вкладки пакетів → заголовок → коротко → коробка → кнопка. Усе в межах 390 × 844, без прокрутки.</p></div>
+      <div><b>Свайп</b><p>Пакети в hero — свайпом по коробці або стрілками. Картки цілей — каруселлю з краєм наступної картки.</p></div>
+      <div><b>Липка панель</b><p>З’являється після першого екрана, ховається біля форми. Дві дії: підібрати і консультація (або ціна + замовити).</p></div>
+      <div><b>Меню</b><p>На весь екран: пакети з фото коробок, розділи, консультація, дзвінок, Telegram.</p></div>
+    </div>
+    <h3 class="ds-h3">Чекліст перед публікацією</h3>
+    <ul class="checks" style="max-width:760px">
+      <li><span><b>Перший екран</b> (390 × 844) містить заголовок, продукт і головну кнопку.</span></li>
+      <li><span><b>Каруселі</b> показують край наступної картки і мають крапки-індикатор.</span></li>
+      <li><span><b>Безпечні зони</b> iPhone: <code>env(safe-area-inset-bottom)</code> для нижньої панелі й меню.</span></li>
+      <li><span><b>Без горизонтальної прокрутки</b> на 360 px.</span></li>
+      <li><span><b>Поля форм</b> — шрифт 16 px, інакше iPhone збільшує сторінку.</span></li>
+      <li><span><b>Телефон і Telegram</b> — в один дотик із шапки, меню і контактів.</span></li>
+    </ul>
+  </section>
+
+  <!-- ===== 8. Система ===== -->
+  <section class="sec part-break" id="system">
+    <span class="kicker">08 · Дизайн-система</span>
+    <h2>Деталі для щоденної роботи</h2>
+    <p class="sub">Кольори, шрифти, кнопки і компоненти. Усі приклади нижче — живі: вони працюють на тому самому файлі <code>assets/site.css</code>, що й сайт.</p>
+  </section>
+
   <!-- ===== Кольори ===== -->
   <section class="sec" id="colors">
-    <span class="kicker">02 · Кольори</span>
+    <span class="kicker">8.1 · Кольори</span>
     <h2>Палітра</h2>
     <p class="sub">Натисніть на HEX, щоб скопіювати. У коді завжди використовуйте змінну, а не HEX.</p>
 
@@ -215,7 +435,7 @@
 
   <!-- ===== Типографіка ===== -->
   <section class="sec" id="type">
-    <span class="kicker">03 · Типографіка</span>
+    <span class="kicker">8.2 · Типографіка</span>
     <h2>Montserrat</h2>
     <p class="sub">Один шрифт, ваги 400–800. Заголовки — 800 з від’ємним трекінгом, підписи — 800 великими літерами.</p>
     <div class="type-table">
@@ -237,7 +457,7 @@
 
   <!-- ===== Сітка ===== -->
   <section class="sec" id="grid">
-    <span class="kicker">04 · Сітка та відступи</span>
+    <span class="kicker">8.3 · Сітка та відступи</span>
     <h2>Три ширини екрана</h2>
     <div class="bp">
       <div><b>Телефон</b><span>0–699 px</span><small>Поля 16 px · 1 колонка · каруселі свайпом · липка панель знизу</small></div>
@@ -257,7 +477,7 @@
 
   <!-- ===== Радіуси й тіні ===== -->
   <section class="sec" id="shape">
-    <span class="kicker">05 · Радіуси й тіні</span>
+    <span class="kicker">8.4 · Радіуси й тіні</span>
     <h2>М’які форми</h2>
     <div class="shapes">
       <div><span class="shape" style="border-radius:100px;height:54px"></span><b>Pill · 100 px</b><code>--r-pill</code><small>Кнопки, вкладки, теги</small></div>
@@ -276,7 +496,7 @@
 
   <!-- ===== Кнопки ===== -->
   <section class="sec" id="buttons">
-    <span class="kicker">06 · Кнопки</span>
+    <span class="kicker">8.5 · Кнопки</span>
     <h2>Кнопки</h2>
     <p class="sub">Завжди повністю закруглені. Мінімальна зона натискання — 44 × 44 px.</p>
 
@@ -315,7 +535,7 @@
 
   <!-- ===== Чіпи ===== -->
   <section class="sec" id="chips">
-    <span class="kicker">07 · Чіпи, теги, вкладки</span>
+    <span class="kicker">8.6 · Чіпи, теги, вкладки</span>
     <h2>Дрібні елементи</h2>
     <div class="ds-panel">
       <div class="tags" style="align-items:center">
@@ -339,7 +559,7 @@
 
   <!-- ===== Картки ===== -->
   <section class="sec" id="cards">
-    <span class="kicker">08 · Картки</span>
+    <span class="kicker">8.7 · Картки</span>
     <h2>Картки та блоки</h2>
 
     <h3 class="ds-h3">Картка цілі <code>.goal</code> — фото + смужка пакета</h3>
@@ -374,7 +594,7 @@
 
   <!-- ===== Форми ===== -->
   <section class="sec" id="forms">
-    <span class="kicker">09 · Форми та FAQ</span>
+    <span class="kicker">8.8 · Форми та FAQ</span>
     <h2>Поля, форма, акордеон</h2>
     <div class="ds-cols">
       <div class="form" style="border:1px solid var(--edge)">
@@ -397,7 +617,7 @@
 
   <!-- ===== Іконки ===== -->
   <section class="sec" id="icons">
-    <span class="kicker">10 · Іконки</span>
+    <span class="kicker">8.9 · Іконки</span>
     <h2>Лінійні іконки</h2>
     <p class="sub">Сітка 24 × 24, лінія 2 px, закруглені кінці, колір — <code>currentColor</code>. Стрілки — лінія 2.4–2.6 px. Розмір на сторінці — 16–22 px.</p>
     <div class="icons">
@@ -411,7 +631,7 @@
 
   <!-- ===== Рух ===== -->
   <section class="sec" id="motion">
-    <span class="kicker">11 · Рух</span>
+    <span class="kicker">8.10 · Рух</span>
     <h2>Анімація: легко і повільно</h2>
     <div class="mtable">
       <div><b>.25 с</b><span>Кнопки, картки, наведення, кольори</span></div>
@@ -428,23 +648,9 @@
     </ul>
   </section>
 
-  <!-- ===== Телефон ===== -->
-  <section class="sec" id="mobile">
-    <span class="kicker">12 · Правила для телефона</span>
-    <h2>Чекліст перед публікацією</h2>
-    <ul class="checks" style="margin-top:20px;max-width:760px">
-      <li><span><b>Перший екран</b> (390 × 844) містить заголовок, продукт і головну кнопку.</span></li>
-      <li><span><b>Липка панель</b> з’являється після першого екрана і ховається біля форми заявки.</span></li>
-      <li><span><b>Каруселі</b> показують край наступної картки і мають крапки-індикатор.</span></li>
-      <li><span><b>Безпечні зони</b> iPhone: <code>env(safe-area-inset-bottom)</code> для нижньої панелі й меню.</span></li>
-      <li><span><b>Без горизонтальної прокрутки</b> на 360 px.</span></li>
-      <li><span><b>Телефон і Telegram</b> — в один дотик із шапки, меню і контактів.</span></li>
-    </ul>
-  </section>
-
   <!-- ===== Токени ===== -->
   <section class="sec" id="tokens">
-    <span class="kicker">13 · Токени</span>
+    <span class="kicker">8.11 · Токени</span>
     <h2>CSS-змінні</h2>
     <p class="sub">Повний набір — у <a href="assets/site.css" style="text-decoration:underline">assets/site.css</a>. Скопіюйте блок у новий проєкт.</p>
     <pre class="code" id="tokenCode">:root{
@@ -464,6 +670,30 @@
   --font:Montserrat, system-ui, Arial, sans-serif; /* 400 500 600 700 800 */
 }</pre>
     <button class="copy-btn" data-copy="#tokenCode">Скопіювати токени</button>
+  </section>
+
+  <!-- ===== 9. Метрики ===== -->
+  <section class="sec part-break" id="metrics">
+    <span class="kicker">09 · Як вимірюємо успіх</span>
+    <h2>Метрики і наступні кроки</h2>
+    <p class="sub">Цифр поточного сайту в нас немає — спершу варто зняти «точку відліку», а потім порівнювати.</p>
+    <div class="metrics">
+      <div class="metric main"><b>Конверсія в заявку</b><p>Частка відвідувачів, які залишили заявку, подзвонили або написали в Telegram. Головна метрика.</p></div>
+      <div class="metric"><b>Перехід на продукт</b><p>Скільки людей з головної відкривають сторінку пакета (hero, картки цілей, пакети).</p></div>
+      <div class="metric"><b>Використання 3D-підбору</b><p>Скільки людей пройшли підбір і скільки з них дійшли до заявки.</p></div>
+      <div class="metric"><b>Глибина прокрутки</b><p>Чи доходять до блоків довіри і форми на телефоні.</p></div>
+      <div class="metric"><b>Відкриття FAQ</b><p>Які питання відкривають найчастіше — це підказка, що додати в тексти.</p></div>
+      <div class="metric"><b>Швидкість на телефоні</b><p>Перший екран — до 2.5 с на мобільному інтернеті (LCP).</p></div>
+    </div>
+    <h3 class="ds-h3">Що потрібно від клієнта</h3>
+    <ul class="checks" style="max-width:760px">
+      <li><span><b>Аналітика поточного сайту</b> — звідки приходять, що купують, яка конверсія. Підтвердить або спростує гіпотези вище.</span></li>
+      <li><span><b>Справжні відгуки</b> — тексти, фото або відео клієнтів з дозволом на публікацію.</span></li>
+      <li><span><b>Уточнення фактів</b> — строки (5–7 чи 5–8 тижнів), точність (99% чи 99,9%), кількість показників Disease і Complex.</span></li>
+      <li><span><b>Ціна «Ведення з лікарем»</b> — зараз на сайті її немає.</span></li>
+      <li><span><b>Приклад звіту</b> — щоб кнопка «Приклад звіту» вела на справжній файл.</span></li>
+      <li><span><b>Куди надсилати заявки</b> — CRM, пошта або Telegram-бот.</span></li>
+    </ul>
   </section>
 </div>
 <script src="assets/site.js"></script>
