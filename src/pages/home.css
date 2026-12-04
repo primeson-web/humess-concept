@@ -3,7 +3,7 @@
 #bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
 .hero-in{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"tabs" "copy" "stage" "actions";padding:16px 18px 20px}
 
-.tabs{grid-area:tabs;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:4px;border-radius:40px;background:rgba(255,255,255,.8);border:1px solid var(--edge);box-shadow:0 6px 18px rgba(0,63,112,.06);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tabs{grid-area:tabs;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:4px;border-radius:40px;background:rgba(255,255,255,.8);border:1px solid var(--edge);box-shadow:0 6px 18px rgba(0,63,112,.06);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .tab{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border:0;background:transparent;color:var(--ink);font:700 13px Montserrat,Arial;padding:0 8px;border-radius:30px;cursor:pointer;transition:background .25s,color .25s}
 .tab .dot{flex:none;width:11px;height:11px;border-radius:50%}
 .tab[data-k=complex] .dot{background:var(--g-complex)}
@@ -48,7 +48,7 @@
 .nav-arrow.prev{left:-4px}.nav-arrow.next{right:-4px}
 .nav-arrow:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
-.actions{grid-area:actions;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:6px}
+.actions{grid-area:actions;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding-top:6px}
 .actions .primary{grid-column:1/-1}
 :root{--a:#3A70A9;--b:#13A1C8;--c:#19945F;--d:#7FB13B;--e:#E29915;--pack:linear-gradient(135deg,var(--a) 0%,var(--b) 30%,var(--c) 55%,var(--d) 76%,var(--e) 100%)}
 
@@ -60,6 +60,13 @@
 .trust small{display:block;font-weight:500;color:var(--ink-3);font-size:11.5px;margin-top:2px}
 .trust svg{flex:none;width:20px;height:20px;color:var(--accent);margin-top:1px}
 
+/* найвужчі телефони (320–359 px): вкладки й кнопки вміщуються в картку */
+@media (max-width:359px){
+  .tab{gap:3px;padding:0 2px;font-size:12px}
+  .tab .dot{width:8px;height:8px}
+  .actions .btn.soft{font-size:13px;padding:0 6px}
+  .actions .spark{display:none}
+}
 @media (min-width:700px){
   .hero h1{font-size:40px}
   .hero .lead .short{display:none}.hero .lead .full{display:inline}
