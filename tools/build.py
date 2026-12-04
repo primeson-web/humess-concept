@@ -242,11 +242,14 @@ def dock(kind, product=None):
         right = '<a class="btn primary" href="#consult" tabindex="-1">Консультація</a>'
     return f'\n<div class="dock" id="dock" aria-hidden="true">{left}{right}</div>\n'
 
-def page(out, title, desc, active, body, extra_css="", extra_js="", dock_kind="default", product=None, with_consult=True):
-    doc = head(title, desc, extra_css) + header(active) + body
+def page(out, title, desc, active, body, extra_css="", extra_js="", dock_kind="default", product=None, with_consult=True, chrome=True):
+    """chrome=False — сторінка без шапки, меню, підвалу й липкої панелі (дизайн-система)."""
+    doc = head(title, desc, extra_css) + (header(active) if chrome else '<div class="frame">\n') + body
     if with_consult:
         doc += consult()
-    doc += "</div>\n" + FOOTER + dock(dock_kind, product) + menu(active)
+    doc += "</div>\n"
+    if chrome:
+        doc += FOOTER + dock(dock_kind, product) + menu(active)
     doc += '<script src="assets/site.js"></script>\n'
     if extra_js:
         doc += f"<script>\n{extra_js}\n</script>\n"
@@ -400,7 +403,7 @@ def build():
         js = js_f.read_text(encoding="utf-8") if js_f.exists() else ""
         body = body.replace("{{packs}}", "".join(pack_row(k) for k in ORDER)).replace("{{steps}}", STEPS)
         page(out, title, desc, active, body, extra_css=css, extra_js=js,
-             with_consult=(name not in ("design-system",)))
+             with_consult=(name != "design-system"), chrome=(name != "design-system"))
 
 if __name__ == "__main__":
     build()

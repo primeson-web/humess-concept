@@ -22,7 +22,7 @@
     <div class="tiles" style="margin-top:20px">
       <div class="tile"><span class="ic">{{icon:phone}}</span><span><h3>Спершу телефон</h3><p>90% відвідувачів — з телефона. Кожен блок проєктуємо на 360–390 px, десктоп — розширення.</p></span></div>
       <div class="tile"><span class="ic">{{icon:box}}</span><span><h3>Колір = пакет</h3><p>Кольори сайту — це кольори коробок. Complex, Wellness і Disease впізнаються за градієнтом.</p></span></div>
-      <div class="tile"><span class="ic">{{icon:target}}</span><span><h3>Одна головна дія</h3><p>На екрані — одна зелена кнопка. Решта дій — другорядні стилі.</p></span></div>
+      <div class="tile"><span class="ic">{{icon:target}}</span><span><h3>Одна головна дія</h3><p>У кожному блоці — одна зелена кнопка. Решта дій — другорядні стилі.</p></span></div>
       <div class="tile"><span class="ic">{{icon:clock}}</span><span><h3>Спокійний рух</h3><p>Анімації повільні й легкі. На телефоні нічого не залежить від курсора.</p></span></div>
     </div>
   </section>
@@ -60,6 +60,22 @@
       <div class="pk p-disease"><span class="bar"></span><b>Disease</b><span class="stops"><i style="background:#F2C94C"></i><i style="background:#E5AB10"></i><i style="background:#E39A16"></i><i style="background:#DE7B1C"></i><i style="background:#D46A12"></i></span><small>#F2C94C · #E5AB10 · #E39A16 · #DE7B1C · #D46A12</small><span class="tt"><span class="chip tone">tone #C2620E</span><span class="chip">tint #FFF3E6</span></span></div>
       <div class="pk p-care"><span class="bar"></span><b>Ведення з лікарем</b><span class="stops"><i style="background:#0E2A44"></i><i style="background:#003F70"></i><i style="background:#1E8F5E"></i></span><small>#0E2A44 · #003F70 · #1E8F5E</small><span class="tt"><span class="chip tone">tone #003F70</span><span class="chip">tint #EAF1F8</span></span></div>
     </div>
+
+    <h3 class="ds-h3">Контраст (WCAG 2.1)</h3>
+    <p class="ds-note">Норма AA: 4.5 : 1 для звичайного тексту, 3 : 1 для великого (від 24 px або 19 px жирним) і для іконок.</p>
+    <div class="ctable">
+      <div><span class="pair" style="background:#fff;color:#003F70">Aa</span><b>Ink на білому</b><span>10.8 : 1</span><em class="ok">AA</em></div>
+      <div><span class="pair" style="background:#fff;color:#53687D">Aa</span><b>Ink 2 на білому</b><span>5.8 : 1</span><em class="ok">AA</em></div>
+      <div><span class="pair" style="background:#fff;color:#1E8F5E">Aa</span><b>Accent на білому</b><span>4.1 : 1</span><em class="mid">великий текст</em></div>
+      <div><span class="pair" style="background:#fff;color:#8798A8">Aa</span><b>Ink 3 на білому</b><span>3.0 : 1</span><em class="mid">лише підписи</em></div>
+      <div><span class="pair" style="background:#16714B;color:#fff">Aa</span><b>Білий на початку кнопки</b><span>6.0 : 1</span><em class="ok">AA</em></div>
+      <div><span class="pair" style="background:#2AA872;color:#fff">Aa</span><b>Білий у центрі кнопки</b><span>3.0 : 1</span><em class="mid">межа</em></div>
+      <div><span class="pair" style="background:#85C776;color:#fff">Aa</span><b>Білий на кінці кнопки</b><span>2.0 : 1</span><em class="bad">нижче норми</em></div>
+    </div>
+    <ul class="checks ds-rules">
+      <li><span><b>Ink 3</b> — лише для другорядних підписів (графік роботи, одиниці виміру), не для важливої інформації.</span></li>
+      <li><span>Текст головної кнопки — по центру (фон #2AA872, 3 : 1). Це межа норми: якщо потрібна повна відповідність AA, градієнт кнопки варто зробити темнішим.</span></li>
+    </ul>
     <ul class="checks ds-rules">
       <li><span><b>Градієнт пакета</b> — лише на «обличчі» продукту: коробка, шапка сторінки продукту, смужка картки, кружок зі стрілкою.</span></li>
       <li><span><b>Не</b> використовуйте градієнт пакета як фон під текстом без світлого шару — текст стає нечитабельним.</span></li>
@@ -73,7 +89,7 @@
     <h2>Montserrat</h2>
     <p class="sub">Один шрифт, ваги 400–800. Заголовки — 800 з від’ємним трекінгом, підписи — 800 великими літерами.</p>
     <div class="type-table">
-      <div class="trow"><div class="tmeta"><b>H1</b><span>30 → 40 → 58 px · 800 · −0.035em · 1.08</span></div><div class="tsample" style="font-size:clamp(30px,4.4vw,58px);font-weight:800;letter-spacing:-.035em;line-height:1.08;color:var(--ink)">Ваше здоров’я в деталях</div></div>
+      <div class="trow"><div class="tmeta"><b>H1</b><span>30 → 40 px · 58 головна / 56 інші · 800 · −0.035em · 1.08</span></div><div class="tsample" style="font-size:clamp(30px,4.4vw,58px);font-weight:800;letter-spacing:-.035em;line-height:1.08;color:var(--ink)">Ваше здоров’я в деталях</div></div>
       <div class="trow"><div class="tmeta"><b>H2</b><span>27 → 46 px · 800 · −0.03em · 1.1</span></div><div class="tsample h2">Три пакети — три кольори</div></div>
       <div class="trow"><div class="tmeta"><b>H3 картки</b><span>17–21 px · 800 · −0.02em · 1.22</span></div><div class="tsample" style="font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--ink)">Хочу розібратися з вітамінами</div></div>
       <div class="trow"><div class="tmeta"><b>Lead</b><span>15 → 17 px · 400 · 1.5–1.6</span></div><div class="tsample" style="font-size:16px;line-height:1.55">Один зразок слини — і повна картина: харчування, вітаміни, фізична активність.</div></div>
@@ -115,9 +131,9 @@
     <h2>М’які форми</h2>
     <div class="shapes">
       <div><span class="shape" style="border-radius:100px;height:54px"></span><b>Pill · 100 px</b><code>--r-pill</code><small>Кнопки, вкладки, теги</small></div>
-      <div><span class="shape" style="border-radius:24px"></span><b>Hero · 24 / 26 px</b><code>--r-hero</code><small>Перший екран, шапки сторінок</small></div>
-      <div><span class="shape" style="border-radius:22px"></span><b>Card · 22 px</b><code>--r-card</code><small>Картки цілей, пакетів, цін</small></div>
-      <div><span class="shape" style="border-radius:18px"></span><b>Tile · 18 px</b><code>--r-tile</code><small>FAQ, рядки-посилання, пункти меню</small></div>
+      <div><span class="shape" style="border-radius:24px"></span><b>Hero · 24 / 26 px</b><code>--r-hero</code><small>Перший екран, шапки сторінок, банери</small></div>
+      <div><span class="shape" style="border-radius:22px"></span><b>Card · 22 px</b><code>--r-card</code><small>Картки цілей, пакетів, цін; форма заявки</small></div>
+      <div><span class="shape" style="border-radius:18px"></span><b>Tile · 18 px</b><code>--r-tile</code><small>Плитки, цифри, FAQ, рядки-посилання, меню</small></div>
       <div><span class="shape" style="border-radius:14px"></span><b>Input · 14 px</b><code>--r-input</code><small>Поля форм, мініатюри</small></div>
       <div><span class="shape" style="border-radius:12px"></span><b>Chip · 12 px</b><code>--r-chip</code><small>Чіпи, бейджі</small></div>
     </div>
@@ -135,7 +151,7 @@
     <p class="sub">Завжди повністю закруглені. Мінімальна зона натискання — 44 × 44 px.</p>
 
     <div class="btn-table">
-      <div class="brow"><div class="demo"><a class="btn primary" href="#buttons">Замовити тест</a></div><div class="bmeta"><b>Primary</b><code>.btn.primary</code><span>54 px · градієнт бренду · тінь. Одна на екран: замовити, залишити заявку.</span></div></div>
+      <div class="brow"><div class="demo"><a class="btn primary" href="#buttons">Замовити тест</a></div><div class="bmeta"><b>Primary</b><code>.btn.primary</code><span>54 px · градієнт бренду · тінь. Одна на блок: замовити, залишити заявку.</span></div></div>
       <div class="brow"><div class="demo"><a class="btn ghost" href="#buttons">Отримати консультацію</a></div><div class="bmeta"><b>Ghost</b><code>.btn.ghost</code><span>54 px · рамка Ink. Друга за важливістю дія поруч із primary.</span></div></div>
       <div class="brow"><div class="demo"><a class="btn soft" href="#buttons"><span class="spark"></span>Підібрати тест</a></div><div class="bmeta"><b>Soft</b><code>.btn.soft</code><span>46 px · напівпрозора біла. Допоміжні дії на кольоровому фоні.</span></div></div>
       <div class="brow"><div class="demo dark"><a class="btn light" href="#buttons">Підібрати тест</a></div><div class="bmeta"><b>Light</b><code>.btn.light</code><span>54 px · біла. Лише на темних банерах.</span></div></div>
@@ -253,7 +269,7 @@
   <section class="sec" id="icons">
     <span class="kicker">10 · Іконки</span>
     <h2>Лінійні іконки</h2>
-    <p class="sub">Сітка 24 × 24, лінія 2 px, закруглені кінці, колір — <code>currentColor</code>. Розмір на сторінці — 18–22 px.</p>
+    <p class="sub">Сітка 24 × 24, лінія 2 px, закруглені кінці, колір — <code>currentColor</code>. Стрілки — лінія 2.4–2.6 px. Розмір на сторінці — 16–22 px.</p>
     <div class="icons">
       <div>{{icon:phone}}<small>phone</small></div><div>{{icon:chat}}<small>chat</small></div><div>{{icon:flask}}<small>flask</small></div><div>{{icon:shield}}<small>shield</small></div>
       <div>{{icon:home}}<small>home</small></div><div>{{icon:target}}<small>target</small></div><div>{{icon:layers}}<small>layers</small></div><div>{{icon:lock}}<small>lock</small></div>
@@ -268,9 +284,9 @@
     <span class="kicker">11 · Рух</span>
     <h2>Анімація: легко і повільно</h2>
     <div class="mtable">
-      <div><b>.25 с</b><span>Кнопки, наведення, кольори</span></div>
+      <div><b>.25 с</b><span>Кнопки, картки, наведення, кольори</span></div>
       <div><b>.28 с</b><span>Зміна тексту в hero (згасання + зсув 8 px)</span></div>
-      <div><b>.35 с</b><span>Меню, липка панель, картки</span></div>
+      <div><b>.35 с</b><span>Меню, липка панель, коробки пакетів у картках</span></div>
       <div><b>.9–1.1 с</b><span>Оберт коробки, перетікання кольору фону</span></div>
       <div><b>7 с</b><span>Автозміна пакетів у hero, зупиняється після дії користувача</span></div>
       <div><b>ease</b><span><code>cubic-bezier(.16,1,.3,1)</code> — <code>--ease</code></span></div>
